@@ -666,6 +666,8 @@ function save(){try{localStorage.setItem('pdd-st',JSON.stringify(st))}catch(e){}
 
 /* ---------- images ---------- */
 const imgP={};
+/* une image absente d'un lot en cache = lot périmé : on le retélécharge une fois (?fresh) */
+const imgFresh={};function needImg(t,i){if(IMG[t]&&!IMG[t][i]&&!imgFresh[t]&&navigator.onLine!==false){imgFresh[t]=1;delete imgP[t];imgP[t]=fetch('shards/t'+t+'.json?fresh='+Date.now(),{cache:'reload'}).then(r=>r.json()).then(d=>{IMG[t]=d;if(S&&S.view==='quiz'&&!S.done&&Q[S.list[S.i]].t===t)renderQuiz();if(S&&S.view==='daily'&&Q[S.list[S.i]]&&Q[S.list[S.i]].t===t&&typeof renderDaily==='function')renderDaily();document.querySelectorAll('img.timg[data-t="'+t+'"]').forEach(im=>{if(d[im.dataset.i])im.src=d[im.dataset.i]})}).catch(()=>{delete imgP[t];imgFresh[t]=0})}}
 function loadImg(t){if(!imgP[t])imgP[t]=fetch('shards/t'+t+'.json').then(r=>r.json()).then(d=>{IMG[t]=d;if(S&&S.view==='quiz'&&!S.done&&Q[S.list[S.i]].t===t)renderQuiz()}).catch(()=>{delete imgP[t]});return imgP[t]}
 
 /* ---------- explication en français (Claude, à la demande) ---------- */
@@ -874,7 +876,7 @@ traps(){S={view:'traps'};
   $('#trtram').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tram')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · tramways','free');
   $('#trtow').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tow')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · remorquage','free');
   app.querySelectorAll('.trlist a').forEach(a=>a.onclick=ev=>{ev.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'})});
-  app.querySelectorAll('img.timg').forEach(im=>{const t=+im.dataset.t;loadImg(t).then(()=>{if(IMG[t])im.src=IMG[t][im.dataset.i]})});
+  app.querySelectorAll('img.timg').forEach(im=>{const t=+im.dataset.t;loadImg(t).then(()=>{if(IMG[t]&&IMG[t][im.dataset.i])im.src=IMG[t][im.dataset.i];else needImg(t,im.dataset.i)})});
   app.querySelectorAll('img.timg').forEach(im=>im.onclick=()=>{if(!im.src)return;const z=document.createElement('div');z.className='tzoom';z.innerHTML=`<img src="${im.src}" alt=""><span>Touche pour fermer</span>`;z.onclick=()=>z.remove();document.body.appendChild(z)});
   app.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const p=TRAPS.find(x=>x.id===b.dataset.tp);startList(shuffle(p.q.map(trapK)),'Piège · '+p.name,'free')})},
 voix(){S={view:'voix'};const v=TTS?ruVoices().sort((a,b)=>vScore(b)-vScore(a)):[],r=+(localStorage.getItem('pdd-rate')||.95);
@@ -1177,7 +1179,7 @@ function renderQuiz(){
   <p class="q">${hlq(q.q)}${TTS?`<button class="say" data-say="q" aria-label="Lire la question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</p>
   ${fr?`<p class="fr qfr">${esc(q.fq)}</p>`:''}
   ${S.nofr&&a===undefined?`<p class="note" style="margin:6px 0 10px">Mode examen réel : pas de traduction avant ta réponse.</p>`:`<button class="frbtn" id="frb" aria-pressed="${fr}">${fr?'Masquer le français':'Voir en français'}</button>`}
-  ${q.i?`<div class="pic">${IMG[q.t]?`<img src="${IMG[q.t][q.i]}" alt="Situation de la question ${q.n}">`:''}</div>`:''}
+  ${q.i?`<div class="pic">${IMG[q.t]&&IMG[q.t][q.i]?`<img src="${IMG[q.t][q.i]}" alt="Situation de la question ${q.n}">`:(needImg(q.t,q.i),'')}</div>`:''}
   <div class="ans">${q.a.map((x,j)=>{const cls=a===undefined?'':exam?(j===a?'sel':''):j===q.c?'ok':j===a?'ko':'';return`<button data-j="${j}" class="${cls}" ${a!==undefined?'disabled':''}>${numMk(j+1,cls)}<span>${hlq(x)}${TTS?`<span class="say" role="button" tabindex="0" data-say="a${j}" aria-label="Lire la réponse ${j+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`:''}${fr?`<span class="fr">${esc(q.fa[j])}</span>`:''}</span></button>`}).join('')}</div>
   ${a!==undefined&&!exam?`${corrHead(q,a)}<div class="tip"><p>${hlq(q.h)}${TTS?`<button class="say" data-say="h" aria-label="Lire l'explication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</p>${hf?(fr?`<p class="fr">${esc(hf)}</p>`:`<p><button class="tbtn" id="tipfr" style="color:var(--fr);border-color:var(--fr);min-height:36px">Voir l'explication en français</button></p>`):S.tipBusy?'<p class="fr">Traduction en cours…</p>':sample?`<p><button id="tipb">Traduire l'explication</button>${S.tipErr?` <span style="color:var(--red);font-size:14px">${esc(S.tipErr)}</span>`:''}</p>`:''}</div></div>${corrPort(k,q,a)}</div>`:''}
   ${a!==undefined&&!exam&&q.k.length?`<div class="kw"><h3>Mots-clés de la question</h3><div id="vmw"></div>${vmDone(S.vq)?`<ul>${q.k.map(i=>`<li><b>${esc(G[i][0])}</b><span>${esc(G[i][1])}</span></li>`).join('')}</ul>`:''}</div>`:''}
@@ -1508,7 +1510,7 @@ function renderDaily(){const k=S.list[S.i],q=Q[k],p=S.pick,good=p!==null&&p===q.
   const hlq=t=>(fr||p!==null)&&q.m?hlText(t,q.m):esc(t);
   app.innerHTML=`<div class="dtop"><button class="dx" id="dqx" aria-label="Quitter">✕</button><div class="bar dbar"><i style="width:${prog}%"></i></div><span class="dcombo ${S.combo>=3?'hot':''}">${FLAME}${S.combo}</span></div>
   <div style="display:flex;align-items:center;gap:8px"><p class="dmeta" style="flex:1">${S.again[S.i]?'Question ratée, deuxième chance':'Défi du jour'} · ${S.i+1}/${n} · <b>${S.xp} XP</b></p>${favBtn(k)}</div>${qOrig(q)}
-  ${q.i?`<div class="pic">${IMG[q.t]?`<img src="${IMG[q.t][q.i]}" alt="Situation de la question">`:''}</div>`:''}
+  ${q.i?`<div class="pic">${IMG[q.t]&&IMG[q.t][q.i]?`<img src="${IMG[q.t][q.i]}" alt="Situation de la question">`:(needImg(q.t,q.i),'')}</div>`:''}
   <p class="q">${hlq(q.q)}${TTS?`<button class="say" id="dsay" aria-label="Lire la question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}</p>
   ${fr?`<p class="fr qfr">${esc(q.fq)}</p>`:''}
   <button class="frbtn" id="frb" aria-pressed="${fr}">${fr?'Masquer le français':'Voir en français'}</button>
