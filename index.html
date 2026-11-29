@@ -591,7 +591,7 @@ body:has(.hero2) .top{padding-top:clamp(118px,34vw,190px)}
 .tile b{font-size:clamp(22px,6.6vw,38px)}.rewd{font-size:clamp(18px,5.2vw,24px)}
 .dq2 .sub2,.dq2 .sub2 span,.dq2 p.dqm{font-family:var(--fn);font-weight:800;font-style:normal;font-size:clamp(16px,4.6vw,20px);text-transform:uppercase;color:#FFF4E2}
 .stk .week span i{font-family:var(--fn);font-weight:800;font-style:normal;font-size:clamp(18px,5.4vw,22px)}
-.tiles .tile b{white-space:normal;overflow-wrap:anywhere}
+.tiles .tile b,.tiles .tile .ru,.tiles .tile small{white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
 #sndbtn{background:#120A1C;border-color:rgba(244,238,230,.85);padding:0 10px;min-width:44px;display:grid;place-items:center}
 #sndbtn svg{width:24px;height:24px;color:#FFF4E2}#sndbtn.off svg{color:#FF4F7B}
 .top .plate{white-space:nowrap;font-size:clamp(14px,4.2vw,19px);padding-left:12px;padding-right:12px}.top .tbtn{padding-left:9px;padding-right:9px}.top{gap:6px}
@@ -636,7 +636,8 @@ function useEnglish(E){
   if(E.rt)ROUTE_TIP=E.rt;
   document.documentElement.lang=LANG;if(LANG==='ar')document.body.classList.add('rtl');
   const ex=E.ex,sub=E.sub,rx=E.rx.map(([a,b])=>[new RegExp(a),b]);
-  const tr=(t,at)=>{const core=t.trim();if(!core||!/[A-Za-zÀ-ÿ]/.test(core))return t;
+  const tr=(t,at)=>{const nb=t.includes('\u00a0→\u00a0');if(!nb)return tr0(t,at);return tr0(t.replace(/\u00a0→\u00a0/g,' → '),at).replace(/(\S+) → (\S+)/g,'$1\u00a0→\u00a0$2')};
+  const tr0=(t,at)=>{const core=t.trim();if(!core||!/[A-Za-zÀ-ÿ]/.test(core))return t;
     const nums=core.match(/\d+/g)||[],key=(at?'@':'')+core.replace(/\d+/g,'#');let r=ex[key];
     if(r!==undefined){let i=0;r=r.replace(/^@/,'').replace(/#/g,()=>nums[i]!==undefined?nums[i++]:'#')}
     else{r=core;for(const[a,b]of rx)if(a.test(r)){r=r.replace(a,b);break}
@@ -668,7 +669,21 @@ function fitHero(){const h=document.querySelector('.hero2');if(!h)return;
  const h1=document.getElementById('hh');
  const R=h.getBoundingClientRect().right-14;
  fit(h1,el=>{const r=document.createRange();r.selectNodeContents(el);return Math.max(...[...r.getClientRects()].map(x=>x.right))>R},26);
- const g=document.querySelector('#herogo span');fit(g,el=>el.scrollWidth>el.clientWidth+1,16)}
+ const g=document.querySelector('#herogo span');fit(g,el=>el.scrollWidth>el.clientWidth+1,16);fitTiles()}
+// Tuiles du menu : aucun mot coupé en deux, rien qui dépasse, 2 lignes max par texte, et l'image garde au moins 40 % de la tuile.
+// On réduit la police pas à pas tant qu'un de ces cas se présente (utile surtout pour le kazakh, le kirghiz, le tadjik, l'ouzbek).
+function fitTiles(){document.querySelectorAll('.tiles .tile').forEach(t=>{const tt=t.querySelector('.tt');if(!tt)return;
+ const els=[['b',3,14],['.ru',2,11],['small',2,10]].map(([q,n,m])=>[tt.querySelector(q),n,m]).filter(x=>x[0]);
+ els.forEach(([e])=>e.style.fontSize='');
+ {const w=document.createTreeWalker(tt,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/\S → \S/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/(\S+) → (\S+)/g,'$1\u00a0→\u00a0$2')}
+ const cs=getComputedStyle(tt),r=tt.getBoundingClientRect(),L=r.left+parseFloat(cs.paddingLeft)-1,R=r.right-parseFloat(cs.paddingRight)+1;
+ const bad=(e,n)=>{const g=document.createRange();g.selectNodeContents(e);const rs=[...g.getClientRects()].filter(x=>x.width>0);
+  if(rs.some(x=>x.right>R||x.left<L))return true;const tops=[];rs.forEach(x=>{if(!tops.some(y=>Math.abs(y-x.top)<x.height*.5))tops.push(x.top)});return tops.length>n};
+ const fs=e=>parseFloat(getComputedStyle(e).fontSize);
+ els.forEach(([e,n,m])=>{let f=fs(e);while(f>m&&bad(e,n)){f-=1;e.style.fontSize=f+'px'}});
+ for(let i=1;i<els.length;i++){const e=els[i][0],cap=Math.floor(fs(els[i-1][0])*.88);if(fs(e)>cap)e.style.fontSize=Math.max(els[i][2],cap)+'px'}
+ const H=t.getBoundingClientRect().height*.6;let k=40;
+ while(k--&&tt.getBoundingClientRect().height>H){let moved=false;els.forEach(([e,,m])=>{const f=fs(e);if(f>m){e.style.fontSize=(f-1)+'px';moved=true}});if(!moved)break}})}
 addEventListener('resize',()=>{clearTimeout(fitHero.t);fitHero.t=setTimeout(fitHero,150)});
 function save(){try{localStorage.setItem('pdd-st',JSON.stringify(st))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(async()=>{if(!db||!uid||saving)return;saving=true;try{await db.doc('data/users/'+uid+'/state').set(st)}catch(e){}saving=false},1500)}
@@ -781,7 +796,7 @@ home(){S={view:'home'};const s=stats(),vk=Object.keys(st.v).length,nf=Object.key
    <div><div class="brow"><span>Réussite<em class="ru">Верных ответов</em></span><span>${s.seen?pct(s.ok,s.seen):0}%</span></div><div class="bar"><i style="width:${s.seen?pct(s.ok,s.seen):0}%;background:#f2b705"></i></div></div></div>
    <p class="note" id="offst" style="margin:10px 0 0"></p></div>`;
   if(window.offStat)offStat();
-  fitHero();if(document.fonts)document.fonts.ready.then(fitHero);
+  fitHero();requestAnimationFrame(fitHero);if(document.fonts)document.fonts.ready.then(fitHero);
   $('#herogo').onclick=()=>pend.length?pend[0].go():startTicket(nextT(),'ticket');
   $('#dqgo').onclick=startDaily;
   app.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>startTicket(+b.dataset.rt,'ticket'));
