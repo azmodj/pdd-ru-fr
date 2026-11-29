@@ -1192,12 +1192,13 @@ function bindFav(k){const b=$('#favb');if(!b)return;b.onclick=()=>{st.f=st.f||{}
 function renderQuiz(){
   clearInterval(tick);
   if(S.done)return renderResult();
-  const k=S.list[S.i],q=Q[k],a=S.ans[k],exam=S.mode==='exam',fr=S.fr;
-  const strip=S.list.length<=40?`<div class="strip">${S.list.map((x,i)=>`<button data-i="${i}" class="${i===S.i?'cur ':''}${S.ans[x]!==undefined?(exam?'sel':S.ans[x]===Q[x].c?'ok':'ko'):''}">${i+1}</button>`).join('')}</div>`:'';
+  const k=S.list[S.i],q=Q[k],rv=S.mode==='review',a=S.ans[k]!==undefined?S.ans[k]:rv?-1:undefined,exam=S.mode==='exam',fr=S.fr;
+  const strip=S.list.length<=40?`<div class="strip">${S.list.map((x,i)=>`<button data-i="${i}" class="${i===S.i?'cur ':''}${S.ans[x]!==undefined?(exam?'sel':S.ans[x]===Q[x].c?'ok':'ko'):rv?'ko':''}">${i+1}</button>`).join('')}</div>`:'';
   const fails=S.list.filter(x=>S.ans[x]!==undefined&&S.ans[x]!==Q[x].c).length;
   if(a!==undefined&&!exam&&q.k.length&&!S.vq)S.vq=vmForQuestion(q.k,q);
   const hf=q.fh||HF[k],showM=(a!==undefined&&!exam)||fr,hlq=t=>showM&&q.m?hlText(t,q.m):esc(t);
   app.innerHTML=`<div class="qhead"><span class="t">${esc(S.title)} · ${S.i+1}/${S.list.length}</span>${favBtn(k)}${exam?`<span class="timer" id="tm"></span><span style="color:var(--mut);font-size:14px">${S.list.filter(x=>S.ans[x]!==undefined).length}/${S.list.length} répondues</span>`:''}</div>
+  ${rv?`<p class="note" style="margin-top:0">Tes réponses, avec la correction. <button class="tbtn" style="color:var(--fr);border-color:var(--fr);min-height:32px" id="tores">Retour aux résultats</button></p>`:''}
   ${S.resumed?`<p class="note" style="margin-top:0">Billet repris à la question ${S.i+1}, là où tu l'avais laissé. <button class="tbtn" style="color:var(--fr);border-color:var(--fr);min-height:32px" id="restart">Recommencer à zéro</button></p>`:''}
   ${S.ex&&S.ex.msg?`<p class="note" style="color:#e07b00;font-weight:700">${esc(S.ex.msg)}</p>`:''}
   ${strip}
@@ -1210,7 +1211,7 @@ function renderQuiz(){
   ${a!==undefined&&!exam&&q.k.length?`<div class="kw"><h3>Mots-clés de la question</h3><div id="vmw"></div>${vmDone(S.vq)?`<ul>${q.k.map(i=>`<li><b>${esc(G[i][0])}</b><span>${esc(G[i][1])}</span></li>`).join('')}</ul>`:''}</div>`:''}
   ${a!==undefined&&!exam?trapNote(k):''}
   ${qOrig(q)}
-  <div class="nav"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Précédente</button><button class="btn" id="next">${S.i===S.list.length-1?'Terminer':'Suivante'}</button></div>
+  <div class="nav"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Précédente</button><button class="btn" id="next">${S.i===S.list.length-1?(S.back?'Retour aux résultats':'Terminer'):'Suivante'}</button></div>
   ${exam&&S.ex?`<p class="note">Bloc : ${esc(S.ex.names[S.ex.bk[k]])}${k in S.ex.extra?' · question supplémentaire':''}. Aucune correction pendant l'examen : le résultat s'affiche à la fin. Une faute dans un bloc ajoute 5 questions de ce bloc après la question ${S.ex.main} ; 2 fautes dans un bloc, 3 fautes au total ou une faute dans les questions supplémentaires = échec.</p>`:''}`;
   if(q.i&&!IMG[q.t])loadImg(q.t);bindFav(k);
   const rs=$('#restart');if(rs)rs.onclick=()=>{if(S.th){delete st.tp[S.th];save();startThemeTicket(S.thId,S.thB)}else{delete st.p[S.t];save();startTicket(S.t,'ticket')}};
@@ -1225,7 +1226,8 @@ function renderQuiz(){
   app.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
   const tb=$('#tipb');if(tb)tb.onclick=()=>trTip(k);
   $('#prev').onclick=()=>go(S.i-1,-1);
-  $('#next').onclick=()=>{if(S.i<S.list.length-1)go(S.i+1,1);else if(S.ex)examEnd();else finish()};
+  const toRes=()=>{if(TTS)speechSynthesis.cancel();S=S.back;renderResult();scrollTo(0,0)};{const tr=$('#tores');if(tr)tr.onclick=toRes}
+  $('#next').onclick=()=>{if(S.i<S.list.length-1)go(S.i+1,1);else if(S.back)toRes();else if(S.ex)examEnd();else finish()};
   if(exam){const tm=$('#tm'),up=()=>{const r=Math.max(0,S.end-Date.now());tm.textContent=Math.floor(r/60e3)+':'+String(Math.floor(r/1e3)%60).padStart(2,'0');if(!r)finish()};up();tick=setInterval(up,1000)}
   if(db&&!(k in HF)&&a!==undefined&&!exam){HF[k]=undefined;db.doc('fh/q'+k).get().then(s=>{if(s.exists&&s.data().t){HF[k]=String(s.data().t);if(S.view==='quiz'&&S.list[S.i]===k)renderQuiz()}}).catch(()=>{})}
 }
@@ -1235,7 +1237,7 @@ function corrHead(q,a){const ok=a===q.c;
   return`<div class="corr ${ok?'ok':'ko'}" role="status"><div class="cbody"><div class="verdict">${ok
     ?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#58D89B"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#10162E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     :'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#FF7772"/><path d="M8 8l8 8M16 8l-8 8" stroke="#10162E" stroke-width="2.6" stroke-linecap="round"/></svg>'}
-    <span><b>${ok?'Bonne réponse':'Réponse incorrecte'}</b><em class="ru">${ok?'Правильно':'Неправильно'}</em>${ok?'':`<span class="note" style="display:block;margin:4px 0 0">La bonne réponse est la n° ${q.c+1}.</span>`}</span></div>`}
+    <span><b>${ok?'Bonne réponse':a<0?'Sans réponse':'Réponse incorrecte'}</b><em class="ru">${ok?'Правильно':a<0?'Нет ответа':'Неправильно'}</em>${ok?'':`<span class="note" style="display:block;margin:4px 0 0">La bonne réponse est la n° ${q.c+1}.</span>`}</span></div>`}
 function trapNote(k){const p=trapOf(k);if(!p)return'';const j=p.q.findIndex(x=>trapK(x)===k),o=trapK(p.q[1-j]);if(o<0)return'';const q=Q[o];
  const what=p.w[j]&&p.w[1-j]?`dit <mark class="trw">${esc(p.w[1-j])}</mark> au lieu de <mark class="trw">${esc(p.w[j])}</mark>`:`a la même question, mais l'image change`;
  return`<div class="trapq"><b><span class="trico trs">${TRAPICO}</span> Question piège</b><p>Sa jumelle (billet ${q.t}, question ${q.n}) ${what}, et la réponse est <b>${esc(p.ans[1-j])}</b> : « ${esc(q.a[q.c])} ».</p><p class="trmemo" style="margin:0 0 8px">${p.memo}</p><button class="tbtn" id="gotrap" data-id="${esc(p.id)}" style="color:var(--amber);border-color:var(--amber);min-height:36px">Voir les deux côte à côte</button></div>`}
@@ -1251,7 +1253,7 @@ function go(i,dir){if(TTS)speechSynthesis.cancel();S.i=i;keepPos();S.fr=false;S.
     document.querySelectorAll('.wtip').forEach(e=>e.remove());
     if(dx<0&&S.i<S.list.length-1)go(S.i+1,1);else if(dx>0&&S.i>0)go(S.i-1,-1)},{passive:true})})();
 function logAns(k,ok){st.h=st.h||[];st.h.push([k,ok?1:0,S.fr?1:0,Date.now()/1e3|0]);if(st.h.length>6000)st.h=st.h.slice(-5000)}
-function answer(k,j){if(S.ans[k]!==undefined)return;S.ans[k]=j;st.r[k]=j===Q[k].c?1:0;logAns(k,j===Q[k].c);if(S.mode==='ticket'&&S.t)st.p[S.t]={ans:{...S.ans},d:Date.now(),i:S.i};if(S.th)st.tp[S.th]={ans:{...S.ans},d:Date.now(),i:S.i};save();
+function answer(k,j){if(S.ans[k]!==undefined||S.mode==='review')return;S.ans[k]=j;st.r[k]=j===Q[k].c?1:0;logAns(k,j===Q[k].c);if(S.mode==='ticket'&&S.t)st.p[S.t]={ans:{...S.ans},d:Date.now(),i:S.i};if(S.th)st.tp[S.th]={ans:{...S.ans},d:Date.now(),i:S.i};save();
   if(S.ex){SND.play('tap');S.ex.msg='';renderQuiz();if(S.i<S.list.length-1)setTimeout(()=>{if(S.view==='quiz'&&!S.done&&S.list[S.i]===k)go(S.i+1,1)},350);return}
   SND.play(j===Q[k].c?'ok':'ko');markPop(j===Q[k].c);if(j!==Q[k].c)SND.fault();else SND.bravo();
   renderQuiz()}
@@ -1269,12 +1271,15 @@ function renderResult(){
   const pass=E?!E.fail:(S.t||S.th)?bad.length+skip<=2:null;
   app.innerHTML=`<div class="res"><p class="sub">${esc(S.title)}</p><div class="rhead">${E?PORT('mikhail-bilan','Mikhaïl, examinateur'):''}<b class="score ${pass===null?'':pass?'pass':'fail'}">${ok}/${S.list.length}</b></div>
   <p style="font-size:20px;font-weight:700">${pass===null?'Série terminée':ok===S.list.length?'Sans faute':pass?(E?'Réussi':'Réussi, avec '+(S.list.length-ok)+' faute(s)'):'Échoué'}</p>${S.t&&st.tk[S.t]?`<p class="sub">Billet ${S.t} terminé ${st.tk[S.t].n} fois · meilleur résultat : ${20-st.tk[S.t].best}/20</p>`:''}${S.th&&st.tt[S.th]?`<p class="sub">Billet terminé ${st.tt[S.th].n} fois · meilleur résultat : ${S.list.length-st.tt[S.th].best}/${S.list.length}</p>`:''}${E?`<p class="sub">${ok} bonne(s) réponse(s) · ${S.list.length-ok-skip} faute(s) · ${skip} sans réponse</p>`:skip?`<p class="sub">${skip} question(s) sans réponse</p>`:''}${E&&E.fail?`<p class="sub" style="color:var(--red)">${E.fail.split(' · ').map(esc).join('<br>')}</p>`:''}${E?`<div class="kw" style="text-align:left"><ul>${E.names.slice(0,E.nb).map((nm,b)=>{const qs=S.list.filter(x=>E.bk[x]===b&&!(x in E.extra)),xs=S.list.filter(x=>E.extra[x]===b);const f=a=>a.filter(x=>S.ans[x]===Q[x].c).length;return`<li><b>${esc(nm)}</b><span>${f(qs)}/${qs.length}${xs.length?` · supplémentaires ${f(xs)}/${xs.length}`:''}</span></li>`}).join('')}</ul></div>`:''}${revThemes(bad)}</div>
-  <div class="nav">${bad.length?'<button class="btn" id="rev">Revoir mes fautes</button>':''}${S.th&&S.thB<S.thN-1?'<button class="btn" id="nxt">Billet suivant</button>':''}<button class="btn ghost" id="back">${S.th?'Retour au thème':'Accueil'}</button></div>`;
-  {const th=S.th&&S.thId,b=S.thB,nx=$('#nxt');if(nx)nx.onclick=()=>startThemeTicket(th,b+1);$('#back').onclick=th?()=>{render.theme(th);scrollTo(0,0)}:render.home}const r=$('#rev');if(r)r.onclick=()=>startList(bad,'Fautes · '+S.title,'free');
+  <div class="nav">${bad.length?'<button class="btn" id="rev">Revoir mes fautes</button>':''}${S.list.length?`<button class="btn${bad.length?' ghost':''}" id="all">${E?"Revoir tout l'examen":'Revoir toutes les questions'}</button>`:''}${S.th&&S.thB<S.thN-1?'<button class="btn" id="nxt">Billet suivant</button>':''}<button class="btn ghost" id="back">${S.th?'Retour au thème':'Accueil'}</button></div>`;
+  {const th=S.th&&S.thId,b=S.thB,nx=$('#nxt');if(nx)nx.onclick=()=>startThemeTicket(th,b+1);$('#back').onclick=th?()=>{render.theme(th);scrollTo(0,0)}:render.home}const r=$('#rev');if(r)r.onclick=()=>startList(bad,'Fautes · '+S.title,'free');{const al=$('#all'),R0=S;if(al)al.onclick=()=>startReview(R0)}
   const isEx=!!E,n=S.list.length,perfect=!bad.length&&!skip&&!(E&&E.fail),th=S.thId,tb=S.thB,tk=S.t,tm=S.mode,lx=LASTX;
   const again=E?lx:S.th?()=>startThemeTicket(th,tb):tk?()=>startTicket(tk,tm==='free'?'ticket':tm):null;
-  if(pass&&(S.t||S.th||E))setTimeout(()=>missionWin(ok,n,isEx,perfect),300);else if(pass)setTimeout(celebrate,250);else if(pass===false)setTimeout(()=>missionFail(ok,n,isEx,bad,again,E&&E.fail),350);else if(ok===S.list.length&&S.list.length)setTimeout(()=>/^(Mes erreurs|Fautes)/.test(S.title)?copWoman('policiere-illu',FIXMSG[LANG]||FIXMSG.fr,'Молодец! Все ошибки исправлены.'):copWin(),300);
+  if(S.seen);else if(pass&&(S.t||S.th||E))setTimeout(()=>missionWin(ok,n,isEx,perfect),300);else if(pass)setTimeout(celebrate,250);else if(pass===false)setTimeout(()=>missionFail(ok,n,isEx,bad,again,E&&E.fail),350);else if(ok===S.list.length&&S.list.length)setTimeout(()=>/^(Mes erreurs|Fautes)/.test(S.title)?copWoman('policiere-illu',FIXMSG[LANG]||FIXMSG.fr,'Молодец! Все ошибки исправлены.'):copWin(),300);
+  S.seen=true;
 }
+/* revue complète après un examen ou un billet : toutes les questions, dans l'ordre, avec la réponse donnée et la correction */
+function startReview(R0){if(TTS)speechSynthesis.cancel();S={view:'quiz',list:R0.list.slice(),title:'Revue · '+R0.title,mode:'review',i:0,ans:{...R0.ans},fr:false,vq:null,end:0,done:false,back:R0};renderQuiz();scrollTo(0,0)}
 
 
 
