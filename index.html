@@ -661,6 +661,15 @@ try{const s=JSON.parse(localStorage.getItem('pdd-st')||'null');if(s&&s.r)st=norm
 
 /* ---------- sauvegarde ---------- */
 let saveT=null,saving=false;
+// Réduit la police du titre et du bouton d'accueil tant qu'un mot dépasse (langues aux mots longs : ouzbek, kazakh…).
+function fitHero(){const h=document.querySelector('.hero2');if(!h)return;
+ const fit=(el,lim,min)=>{if(!el)return;el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
+  while(f>min&&lim(el)){f-=1;el.style.fontSize=f+'px'}};
+ const h1=document.getElementById('hh');
+ const R=h.getBoundingClientRect().right-14;
+ fit(h1,el=>{const r=document.createRange();r.selectNodeContents(el);return Math.max(...[...r.getClientRects()].map(x=>x.right))>R},26);
+ const g=document.querySelector('#herogo span');fit(g,el=>el.scrollWidth>el.clientWidth+1,16)}
+addEventListener('resize',()=>{clearTimeout(fitHero.t);fitHero.t=setTimeout(fitHero,150)});
 function save(){try{localStorage.setItem('pdd-st',JSON.stringify(st))}catch(e){}
   clearTimeout(saveT);saveT=setTimeout(async()=>{if(!db||!uid||saving)return;saving=true;try{await db.doc('data/users/'+uid+'/state').set(st)}catch(e){}saving=false},1500)}
 
@@ -772,6 +781,7 @@ home(){S={view:'home'};const s=stats(),vk=Object.keys(st.v).length,nf=Object.key
    <div><div class="brow"><span>Réussite<em class="ru">Верных ответов</em></span><span>${s.seen?pct(s.ok,s.seen):0}%</span></div><div class="bar"><i style="width:${s.seen?pct(s.ok,s.seen):0}%;background:#f2b705"></i></div></div></div>
    <p class="note" id="offst" style="margin:10px 0 0"></p></div>`;
   if(window.offStat)offStat();
+  fitHero();if(document.fonts)document.fonts.ready.then(fitHero);
   $('#herogo').onclick=()=>pend.length?pend[0].go():startTicket(nextT(),'ticket');
   $('#dqgo').onclick=startDaily;
   app.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>startTicket(+b.dataset.rt,'ticket'));
