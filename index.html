@@ -619,7 +619,7 @@ window.pddView=()=>S&&S.view;
    et les textes de l'interface sont traduits à l'affichage. */
 /* langues de traduction : [code court, drapeau, nom dans la langue] — le russe reste toujours affiché */
 const LDEF={fr:['FR','🇫🇷','Français'],en:['EN','🇬🇧','English'],es:['ES','🇪🇸','Español'],it:['IT','🇮🇹','Italiano'],tr:['TR','🇹🇷','Türkçe'],hi:['HI','🇮🇳','हिन्दी'],zh:['中文','🇨🇳','中文'],ar:['عربي','🇸🇦','العربية'],kk:['KZ','🇰🇿','Қазақша'],tg:['TJ','🇹🇯','Тоҷикӣ'],ky:['KG','🇰🇬','Кыргызча'],uz:['UZ','🇺🇿','Oʻzbekcha']};
-const LFILE={en:'e.json',zh:'zh.json',ar:'ar.json',kk:'kk.json',tg:'tg.json',ky:'ky.json',uz:'uz.json'}; /* es.json, it.json, tr.json, hi.json : à ajouter ici quand ils sont prêts */
+const LFILE={en:'e.json',zh:'zh.json',ar:'ar.json',kk:'kk.json',tg:'tg.json',ky:'ky.json',uz:'uz.json',es:'es.json'}; /* it.json, tr.json, hi.json : à ajouter ici quand ils sont prêts */
 const LANGS=Object.fromEntries(Object.entries(LDEF).filter(([k])=>k==='fr'||LFILE[k]).map(([k,v])=>[k,v[0]]));
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 const LANG=LANGS[localStorage.getItem('pdd-lang')]?localStorage.getItem('pdd-lang'):'fr';
