@@ -595,6 +595,7 @@ body:has(.hero2) .top{padding-top:clamp(118px,34vw,190px)}
 #sndbtn{background:#120A1C;border-color:rgba(244,238,230,.85);padding:0 10px;min-width:44px;display:grid;place-items:center}
 #sndbtn svg{width:24px;height:24px;color:#FFF4E2}#sndbtn.off svg{color:#FF4F7B}
 .top .plate{white-space:nowrap;font-size:clamp(14px,4.2vw,19px);padding-left:12px;padding-right:12px}.top .tbtn{padding-left:9px;padding-right:9px}.top{gap:6px}
+.navback{margin:0 0 8px}.navback .tbtn{color:var(--fr);border-color:var(--fr);min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -828,11 +829,9 @@ topics(){S={view:'topics'};const L=THEMES();
   {const tb=app.querySelector(".trrow");if(tb)tb.onclick=()=>{render.traps();scrollTo(0,0)}}
   $('#gotex').onclick=()=>{render.texam();scrollTo(0,0)}},
 theme(id){const T=THEMES().find(x=>x.id===id);if(!T)return render.topics();S={view:'theme',id};const bt=themeTickets(T.list);
-  app.innerHTML=`<p style="margin:0 0 6px"><button class="tbtn" id="tback" style="color:var(--fr);border-color:var(--fr);min-height:32px">‹ Thèmes</button></p>
-  <div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}, dans l'ordre des billets officiels.</p>
+  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}, dans l'ordre des billets officiels.</p>
   ${id==='ROUTE'?ROUTE_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
   <div class="grid">${bt.map((l,b)=>{const key=T.id+'|'+b,r=st.tt[key],p=st.tp[key];const cls=p?'go':r?(r.last===0?'ok':'ko'):'';const low=p?`${Object.keys(p.ans).length}/${l.length}`:r?`${l.length-r.last}/${l.length}`:`${l.length} q.`;return`<button class="tk ${cls}" data-b="${b}" aria-label="Billet ${b+1}">${r?`<i>×${r.n}</i>`:''}${b+1}<small>${low}</small></button>`}).join('')}</div>`;
-  $('#tback').onclick=()=>{render.topics();scrollTo(0,0)};
   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>startThemeTicket(id,+b.dataset.b))},
 ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
   const col=r=>r>=.85?'#1f8a3b':r>=.7?'#e07b00':'#c8372d';
@@ -886,8 +885,7 @@ texam(){S={view:'texam'};const fine=FINE_IDX(),reg=REG_IDX(),route=ROUTE_IDX(),n
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x,i=+x.slice(1);
     if(x==='f0')startList(shuffle(fine),'Amendes et retrait de permis','free');else if(x==='f1')startThemeExam(fine,'Amendes et retrait de permis');else if(x==='ro0')startList(shuffle(route),'Voies, chaussées, carrefours','free');else if(x==='ro1')startThemeExam(route,'Voies, chaussées, carrefours');else if(x==='n0')startList(shuffle(noImg).slice(0,20),'Sans image','free');else if(x==='n1')startThemeExam(noImg,'Sans image');else if(x==='i1')startThemeExam(withImg,'Avec image');else if(x==='r0')startList(shuffle(reg),'Régulateur','free');else if(x==='r1')startThemeExam(reg,'Régulateur');else if(x[0]==='g')startThemeExam(pool(TEX[i][1]),TEX[i][0]);else startThemeExam(c[th[i]],TOP[th[i]])})},
 traps(){S={view:'traps'};
-  app.innerHTML=`<p style="margin:0 0 6px"><button class="tbtn" id="trback" style="color:var(--fr);border-color:var(--fr);min-height:32px">‹ Accueil</button></p>
-  <div class="guide">${PORT('alina-main','Alina, policière')}<div class="gt"><h1 style="display:flex;align-items:center;gap:10px">Pièges<span class="trico" style="width:48px;height:48px">${TRAPICO}</span></h1><em class="ru">Вопросы-ловушки</em></div></div>
+  app.innerHTML=`<div class="guide">${PORT('alina-main','Alina, policière')}<div class="gt"><h1 style="display:flex;align-items:center;gap:10px">Pièges<span class="trico" style="width:48px;height:48px">${TRAPICO}</span></h1><em class="ru">Вопросы-ловушки</em></div></div>
   <p class="sub">${TRAPS.length} paires de questions qui se ressemblent presque mot pour mot. Le mot surligné en rouge, la couleur ou le détail de l'image est la seule différence, et la bonne réponse change.</p>
   <button class="btn" id="trall" style="width:100%;margin:4px 0 10px">Tous les pièges · ${TRAP_IDX().length} questions</button>
   <p class="note" style="margin-top:0">Les paires arrivent dans un ordre au hasard, les deux jumelles l'une après l'autre.</p>
@@ -898,7 +896,6 @@ traps(){S={view:'traps'};
   ${TRAPS.filter(p=>p.cat==='tram').map(trapCard).join('')}
   <h2 class="trh" id="tr-tow">Remorquage</h2><button class="btn" id="trtow" style="width:100%;margin:0 0 4px">Tous les pièges remorquage · ${TRAPS.filter(p=>p.cat==='tow').length*2} questions</button>
   ${TRAPS.filter(p=>p.cat==='tow').map(trapCard).join('')}`;
-  $('#trback').onclick=()=>{render.home();scrollTo(0,0)};
   $('#trall').onclick=()=>startList(trapAll(),'Pièges','free');
   $('#trtram').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tram')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · tramways','free');
   $('#trtow').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tow')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · remorquage','free');
@@ -1615,6 +1612,20 @@ render.recomp=function(){S={view:'recomp'};const d=D(),lv=level(d.xp);
 
 $('#home').onclick=()=>{clearInterval(tick);if(TTS)speechSynthesis.cancel();render.home()};
 $('#lexbtn').onclick=()=>{clearInterval(tick);render.lexique()};
+/* bouton « ‹ Retour » : revient à l'écran précédent (billets, thème, liste des thèmes…) au lieu de l'accueil.
+   Pile des écrans de menu visités depuis l'accueil ; un quiz n'y est jamais remis (on revient au menu d'où il a été lancé). */
+{const MENU=new Set(Object.keys(render)),NAME={home:'Accueil',tickets:'Billets',topics:'Thèmes',texam:'Thèmes · examen',traps:'Pièges',ana:'Analyse',voix:'Voix',lexique:'Lexique',recomp:'Récompenses'};
+  let NAV=[],CUR=null;
+  const key=s=>s.view==='theme'?'theme:'+s.id:s.view;
+  const label=t=>{if(!t)return NAME.home;if(t.v==='theme'){const T=THEMES().find(x=>x.id===t.id);return T?T.name:NAME.topics}return NAME[t.v]||'Retour'};
+  const goBack=()=>{clearInterval(tick);if(TTS)speechSynthesis.cancel();const t=NAV.pop();CUR=null;if(t&&render[t.v])render[t.v](t.id);else render.home();scrollTo(0,0)};
+  new MutationObserver(()=>{if(!S||!S.view)return;const v=S.view;
+    if(v==='home'){NAV=[];CUR=null;return}
+    if(MENU.has(v)){const k=key(S);if(!CUR||CUR.k!==k){if(CUR)NAV.push(CUR);const i=NAV.findIndex(x=>x.k===k);if(i>=0)NAV.length=i;CUR={k,v,id:S.id}}}
+    else if(CUR){NAV.push(CUR);CUR=null}
+    if(document.getElementById('navback'))return;
+    const p=document.createElement('p');p.className='navback';p.innerHTML=`<button class="tbtn" id="navback">‹ ${esc(label(NAV[NAV.length-1]))}</button>`;
+    app.prepend(p);p.firstChild.onclick=goBack}).observe(app,{childList:true})}
 /* bouton son de l'en-tête : coupe ou remet tous les sons (effets, phrases, mots lus dans le quiz de vocabulaire), à tout moment */
 function sndBtn(){const b=document.getElementById('sndbtn');if(!b)return;const on=SND.on();b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Son activé, toucher pour couper':'Son coupé, toucher pour activer');
   b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/>${on?'<path d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'}</svg>`}
