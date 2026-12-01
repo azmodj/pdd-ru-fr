@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ПДД 2026 · RU/FR</title>
 <link rel="manifest" href="manifest.json">
+<script>if(/[?&]ru\b/.test(location.search)){document.querySelector('link[rel=manifest]').href='manifest-ru.json';document.title='ПДД 2026'}</script>
 <link rel="apple-touch-icon" href="icon180-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -596,6 +597,11 @@ body:has(.hero2) .top{padding-top:clamp(118px,34vw,190px)}
 #sndbtn svg{width:24px;height:24px;color:#FFF4E2}#sndbtn.off svg{color:#FF4F7B}
 .top .plate{white-space:nowrap;font-size:clamp(14px,4.2vw,19px);padding-left:12px;padding-right:12px}.top .tbtn{padding-left:9px;padding-right:9px}.top{gap:6px}
 .navback{margin:0 0 8px}.navback .tbtn{color:var(--fr);border-color:var(--fr);min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* version 100 % russe (?ru ou langue RU) : pas de sous-titres russes en double, pas de traduction ni d'outils de vocabulaire */
+body.ru0 .ru,body.ru0 .hru,body.ru0 .bub i,body.ru0 .cb em,body.ru0 .fr,body.ru0 .frbtn,body.ru0 #tipfr,body.ru0 #tipb,body.ru0 .shfr,
+body.ru0 .kw,body.ru0 #lexbtn,body.ru0 [data-go="vocab"],body.ru0 [data-go="lexique"],body.ru0 #tq2,body.ru0 .mres.ok .mru,body.ru0 .mres .mru2,body.ru0 .sheet.g small{display:none!important}
+body.ru0 .gt h1{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(26px,8vw,44px)}
 </style>
 </head>
 <body>
@@ -619,15 +625,18 @@ window.pddView=()=>S&&S.view;
 /* langue de traduction : français (par défaut) ou anglais. En anglais, les traductions des questions et du lexique sont remplacées,
    et les textes de l'interface sont traduits à l'affichage. */
 /* langues de traduction : [code court, drapeau, nom dans la langue] — le russe reste toujours affiché */
-const LDEF={fr:['FR','🇫🇷','Français'],en:['EN','🇬🇧','English'],es:['ES','🇪🇸','Español'],it:['IT','🇮🇹','Italiano'],tr:['TR','🇹🇷','Türkçe'],hi:['HI','🇮🇳','हिन्दी'],zh:['中文','🇨🇳','中文'],ar:['عربي','🇸🇦','العربية'],kk:['KZ','🇰🇿','Қазақша'],tg:['TJ','🇹🇯','Тоҷикӣ'],ky:['KG','🇰🇬','Кыргызча'],uz:['UZ','🇺🇿','Oʻzbekcha']};
-const LFILE={en:'e.json',zh:'zh.json',ar:'ar.json',kk:'kk.json',tg:'tg.json',ky:'ky.json',uz:'uz.json',es:'es.json'}; /* it.json, tr.json, hi.json : à ajouter ici quand ils sont prêts */
+const LDEF={ru:['RU','🇷🇺','Русский'],fr:['FR','🇫🇷','Français'],en:['EN','🇬🇧','English'],es:['ES','🇪🇸','Español'],it:['IT','🇮🇹','Italiano'],tr:['TR','🇹🇷','Türkçe'],hi:['HI','🇮🇳','हिन्दी'],zh:['中文','🇨🇳','中文'],ar:['عربي','🇸🇦','العربية'],kk:['KZ','🇰🇿','Қазақша'],tg:['TJ','🇹🇯','Тоҷикӣ'],ky:['KG','🇰🇬','Кыргызча'],uz:['UZ','🇺🇿','Oʻzbekcha']};
+const LFILE={ru:'ru.json',en:'e.json',zh:'zh.json',ar:'ar.json',kk:'kk.json',tg:'tg.json',ky:'ky.json',uz:'uz.json',es:'es.json'}; /* it.json, tr.json, hi.json : à ajouter ici quand ils sont prêts */
 const LANGS=Object.fromEntries(Object.entries(LDEF).filter(([k])=>k==='fr'||LFILE[k]).map(([k,v])=>[k,v[0]]));
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-const LANG=LANGS[localStorage.getItem('pdd-lang')]?localStorage.getItem('pdd-lang'):'fr';
+/* version russe (lien « ?ru ») : tout en russe par défaut, sans traduction ; la langue choisie y est gardée à part */
+const BASE=/[?&]ru\b/.test(location.search)?'ru':'fr',LKEY=BASE==='ru'?'pdd-lang-ru':'pdd-lang';
+const LANG=LANGS[localStorage.getItem(LKEY)]?localStorage.getItem(LKEY):BASE,RU0=LANG==='ru';
+if(RU0){document.body.classList.add('ru0');document.documentElement.lang='ru';app.innerHTML='<p class="note">Загрузка 800 вопросов…</p>'}
 {const lb=$('#langbtn');lb.innerHTML=GLOBE+`<span class="fl">${LDEF[LANG][1]}</span>${LDEF[LANG][0]}`;lb.onclick=e=>{e.stopPropagation();let m=$('.langmenu');if(m){m.remove();return}
   m=document.createElement('div');m.className='langmenu';
-  m.innerHTML=`<h4>${GLOBE.replace('<svg','<svg width="14" height="14"')}Язык перевода · Langue</h4>`+Object.keys(LANGS).map(k=>`<button data-l="${k}" class="${k===LANG?'on':''}"><span class="fl">${LDEF[k][1]}</span>${LDEF[k][2]}${k===LANG?'<small>✓</small>':''}</button>`).join('');
-  m.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.l!==LANG){localStorage.setItem('pdd-lang',b.dataset.l);location.reload()}else m.remove()};
+  m.innerHTML=`<h4>${GLOBE.replace('<svg','<svg width="14" height="14"')}${RU0?'Язык · Language':'Язык перевода · Langue'}</h4>`+Object.keys(LANGS).map(k=>`<button data-l="${k}" class="${k===LANG?'on':''}"><span class="fl">${LDEF[k][1]}</span>${LDEF[k][2]}${k===LANG?'<small>✓</small>':''}</button>`).join('');
+  m.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.l!==LANG){localStorage.setItem(LKEY,b.dataset.l);location.reload()}else m.remove()};
   document.body.appendChild(m);const r=lb.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.right=(innerWidth-r.right)+'px';
   setTimeout(()=>document.addEventListener('click',()=>m.remove(),{once:true}),0)}}
 function useEnglish(E){
@@ -844,14 +853,14 @@ ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
     if(bad.length)F.push(['b','Là où tu perds le plus de points : '+bad.slice(0,3).map(p=>'« '+TOP[p]+' » ('+pc(P.th[p].r)+' sur '+P.th[p].n+' réponses)').join(', ')+'.']);
     else F.push(['g','Aucun thème sous 75 %. Ton niveau est régulier sur l\'ensemble du code.']);
     if(P.txt.n>=15&&P.img.n>=15){const d=P.img.r-P.txt.r;
-      if(d>=.08)F.push(['b','Tu réussis '+pc(P.img.r)+' des questions avec image mais seulement '+pc(P.txt.r)+' des questions sans image. Sans image, tout se joue sur la lecture du russe : ces points perdus viennent surtout de la langue, pas des règles. Travaille le quiz de vocabulaire et le quiz ciblé sans français.']);
+      if(d>=.08)F.push(['b',RU0?'Ты решаешь '+pc(P.img.r)+' вопросов с картинкой, но только '+pc(P.txt.r)+' вопросов без картинки. В текстовых вопросах всё решают формулировки ПДД: перечитай пункты правил по своим ошибкам.':'Tu réussis '+pc(P.img.r)+' des questions avec image mais seulement '+pc(P.txt.r)+' des questions sans image. Sans image, tout se joue sur la lecture du russe : ces points perdus viennent surtout de la langue, pas des règles. Travaille le quiz de vocabulaire et le quiz ciblé sans français.']);
       else if(d<=-.08)F.push(['i','Tu es meilleur sur les questions en texte seul ('+pc(P.txt.r)+') que sur celles avec image ('+pc(P.img.r)+') : regarde chaque image plus longtemps, les détails (panneaux, marquage, position des véhicules) décident de la réponse.']);
-      else F.push(['g','Les questions sans image ne te gênent pas plus que les autres ('+pc(P.txt.r)+' contre '+pc(P.img.r)+') : le russe des énoncés n\'est pas un frein.'])}
+      else F.push(['g',RU0?'Вопросы без картинки даются тебе не хуже остальных ('+pc(P.txt.r)+' против '+pc(P.img.r)+').':'Les questions sans image ne te gênent pas plus que les autres ('+pc(P.txt.r)+' contre '+pc(P.img.r)+') : le russe des énoncés n\'est pas un frein.'])}
     if(P.lng.n>=15&&P.sht.n>=15&&P.sht.r-P.lng.r>=.08)F.push(['b','Les énoncés longs (14 mots et plus) te coûtent cher : '+pc(P.lng.r)+' contre '+pc(P.sht.r)+' pour les courts. Relis la fin de la question, c\'est souvent là que se trouve le piège (« кроме », « не », « только »).']);
     if(P.reg.n>=5)F.push([P.reg.r>=.85?'g':'b','Régulateur : '+pc(P.reg.r)+' sur '+P.reg.n+' réponses.'+(P.reg.r<.85?' À travailler dans Thèmes › Régulateur.':'')]);
     const wb=P.blk.map((x,i)=>[x,i]).filter(([x])=>x.n>=8).sort((a,b)=>a[0].r-b[0].r)[0];
     if(wb&&wb[0].r<.8)F.push(['b','À l\'examen, ton bloc le plus fragile est « '+GRP[wb[1]]+' » ('+pc(wb[0].r)+'). Deux fautes dans un même bloc suffisent pour échouer.'])}
-  if(P.fr.n>=20){const u=P.fr.use/P.fr.n;
+  if(RU0){}else if(P.fr.n>=20){const u=P.fr.use/P.fr.n;
     if(u>=.3)F.push(['b','Tu ouvres la traduction française avant de répondre sur '+pc(u)+' des questions. À l\'examen du ГИБДД, ce ne sera pas possible.'+(P.fr.nn>=10?' Sans traduction, tu réussis '+pc(P.fr.rn)+'.':'')+' Entraîne-toi avec le quiz ciblé sans français.']);
     else F.push(['g','Tu réponds sans traduction sur '+pc(1-u)+' des questions'+(P.fr.nn>=10?', avec '+pc(P.fr.rn)+' de réussite':'')+'. Bon signe pour l\'examen en russe.'])}
   else F.push(['i','L\'usage du français est mesuré à partir d\'aujourd\'hui : l\'analyse dira bientôt si tu dépends de la traduction.']);
@@ -866,7 +875,7 @@ ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
   <div class="anbtn"><button class="btn" id="tq1">Quiz ciblé · 20 questions</button><button class="btn" id="tq2">Quiz ciblé sans français</button>${P.traps.length?`<button class="btn ghost" id="tq3">Mes pièges (${P.traps.length})</button>`:''}</div>
   <p class="note">Le quiz ciblé choisit surtout dans tes thèmes faibles, tes fautes et les questions jamais vues${P.txt.n>=15&&P.txt.r<P.img.r-.08?', avec plus de questions sans image':''}. « Sans français » : la traduction n'apparaît qu'après ta réponse, comme à l'examen.</p>
   ${ths.length?`<h2>Par thème</h2><div class="anbars">${ths.map(p=>bar(TOP[p],p,P.th[p],' · '+P.th[p].seen+'/'+P.th[p].tot+' questions vues')).join('')}</div>`:''}
-  ${A.n>=10?`<h2>Par type de question</h2><div class="anbars">${bar('Avec image','С картинкой',P.img)}${bar('Sans image (texte seul)','Без картинки',P.txt)}${bar('Énoncé court','Короткий вопрос',P.sht)}${bar('Énoncé long (14 mots et plus)','Длинный вопрос',P.lng)}${P.reg.n?bar('Régulateur','Регулировщик',P.reg):''}${P.fr.nf>=5?bar('Après avoir ouvert le français','С переводом',{r:P.fr.rf,n:P.fr.nf}):''}${P.fr.nn>=5?bar('Sans ouvrir le français','Без перевода',{r:P.fr.rn,n:P.fr.nn}):''}</div>
+  ${A.n>=10?`<h2>Par type de question</h2><div class="anbars">${bar('Avec image','С картинкой',P.img)}${bar('Sans image (texte seul)','Без картинки',P.txt)}${bar('Énoncé court','Короткий вопрос',P.sht)}${bar('Énoncé long (14 mots et plus)','Длинный вопрос',P.lng)}${P.reg.n?bar('Régulateur','Регулировщик',P.reg):''}${!RU0&&P.fr.nf>=5?bar('Après avoir ouvert le français','С переводом',{r:P.fr.rf,n:P.fr.nf}):''}${!RU0&&P.fr.nn>=5?bar('Sans ouvrir le français','Без перевода',{r:P.fr.rn,n:P.fr.nn}):''}</div>
   <h2>Par bloc d'examen</h2><div class="anbars">${P.blk.map((x,i)=>x.n?bar(GRP[i],'Вопросы '+(i*5+1)+'–'+(i*5+5),x):'').join('')}</div>`:''}`;
   $('#tq1').onclick=()=>startList(targeted(P,20),'Quiz ciblé','free');
   $('#tq2').onclick=()=>{startList(targeted(P,20),'Quiz ciblé · sans français','free');S.nofr=true;renderQuiz()};
@@ -1633,7 +1642,7 @@ document.getElementById('sndbtn').onclick=()=>{SND.set(!SND.on());if(S&&S.view==
 
 
 /* ---------- démarrage ---------- */
-Promise.all([fetch('q.json').then(r=>r.json()),fetch('g.json').then(r=>r.json()),LFILE[LANG]?fetch(LFILE[LANG]).then(r=>r.json()).catch(()=>null):null]).then(([d,g,e])=>{Q=d;G=g;if(e)useEnglish(e);checkStreak();render.home()}).catch(()=>{app.innerHTML='<p class="note">Impossible de charger les questions.</p>'});
+Promise.all([fetch('q.json').then(r=>r.json()),fetch('g.json').then(r=>r.json()),LFILE[LANG]?fetch(LFILE[LANG]).then(r=>r.json()).catch(()=>null):null]).then(([d,g,e])=>{Q=d;G=g;if(RU0)Q.forEach(q=>{delete q.fq;delete q.fa;delete q.fh;q.k=[];q.m=null});if(e)useEnglish(e);checkStreak();render.home()}).catch(()=>{app.innerHTML='<p class="note">Impossible de charger les questions.</p>'});
 if(window.claude&&claude.use){
   claude.use('sample').then(s=>{sample=s;if(S&&S.view==='quiz')renderQuiz()}).catch(()=>{});
   Promise.all([claude.use('db'),claude.use('user')]).then(async([d,u])=>{
