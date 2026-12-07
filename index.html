@@ -645,6 +645,8 @@ function useEnglish(E){
   if(E.tp)TRAPS.forEach(p=>{const x=E.tp[p.id];if(x){p.name=x[0];p.diff=x[1];p.tip=x[2];p.memo=x[3];p.fw=x[4];p.ans=x[5]}});
   if(E.rt)ROUTE_TIP=E.rt;
   if(E.ct)CARR_TIP=E.ct;
+  if(E.bt)FREIN_TIP=E.bt;
+  if(E.ut)TUN_TIP=E.ut;
   if(E.tt)TURN_TIP=E.tt;
   if(E.ft)FINE_TIP=E.ft;
   document.documentElement.lang=LANG;if(LANG==='ar')document.body.classList.add('rtl');
@@ -832,16 +834,16 @@ topics(){S={view:'topics'};const L=THEMES();
   const row=T=>{const bt=themeTickets(T.list),ok=bt.filter((_,b)=>{const r=st.tt[T.id+'|'+b];return r&&r.last===0}).length,go=bt.filter((_,b)=>st.tp[T.id+'|'+b]).length;
     return`<button class="row" data-th="${esc(T.id)}">${thIco(T.id)}<span><b>${esc(T.name)}</b><em class="ru">${esc(T.ru)}</em><small>${T.list.length} questions · ${bt.length} billet${bt.length>1?'s':''}${ok?` · <span style="color:var(--grn)">${ok} sans faute</span>`:''}${go?` · <span style="color:#e07b00">${go} à terminer</span>`:''}</small></span></button>`};
   app.innerHTML=`<div class="guide">${PORT('vera-voiture','Vera, policière')}<div class="gt"><h1>Thèmes · entraînement</h1></div></div><p class="sub">Темы. Chaque thème est découpé en billets de 20 questions environ. Correction et explication après chaque réponse, sans chrono.</p>
-  <div class="rows"><button class="row trrow">${icoImg('pieges')}<span><b>Pièges</b><em class="ru">Вопросы-ловушки</em><small>${TRAPS.length} paires · ${TRAP_IDX().length} questions</small></span></button>${L.filter(T=>T.id==='CARR').map(row).join('')}${L.filter(T=>T.id==='FINE'||T.id==='REG'||T.id==='ROUTE'||T.id==='TURN').map(row).join('')}</div>
+  <div class="rows"><button class="row trrow">${icoImg('pieges')}<span><b>Pièges</b><em class="ru">Вопросы-ловушки</em><small>${TRAPS.length} paires · ${TRAP_IDX().length} questions</small></span></button>${L.filter(T=>T.id==='CARR'||T.id==='FREIN'||T.id==='TUN').map(row).join('')}${L.filter(T=>T.id==='FINE'||T.id==='REG'||T.id==='ROUTE'||T.id==='TURN').map(row).join('')}</div>
   <h2>Par type de question</h2><p class="sub" style="margin-top:0">Toutes les questions sans image (idéal pour le vocabulaire), puis toutes celles avec image, en billets de 20 dans l'ordre officiel. Un billet pas terminé reprend là où tu t'es arrêté.</p><div class="rows">${L.filter(T=>T.id==='NOIMG'||T.id==='IMG').map(row).join('')}</div>
-  <h2>Thèmes officiels</h2><div class="rows">${L.filter(T=>!['CARR','FINE','REG','ROUTE','TURN','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
+  <h2>Thèmes officiels</h2><div class="rows">${L.filter(T=>!['CARR','FREIN','TUN','FINE','REG','ROUTE','TURN','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
   <p class="note">Pour te tester sans correction, va dans <button class="tbtn" id="gotex" style="color:var(--fr);border-color:var(--fr);min-height:32px">Thèmes · examen</button></p>`;
   app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{render.theme(b.dataset.th);scrollTo(0,0)});
   {const tb=app.querySelector(".trrow");if(tb)tb.onclick=()=>{render.traps();scrollTo(0,0)}}
   $('#gotex').onclick=()=>{render.texam();scrollTo(0,0)}},
 theme(id){const T=THEMES().find(x=>x.id===id);if(!T)return render.topics();S={view:'theme',id};const bt=themeTickets(T.list);
-  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'||id==='CARR'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}${id==='CARR'?', groupées par jumelles.':', dans l\'ordre des billets officiels.'}</p>
-  ${id==='CARR'?CARR_TIP:id==='ROUTE'?ROUTE_TIP:id==='TURN'?TURN_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
+  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'||id==='CARR'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}${id==='CARR'||id==='FREIN'||id==='TUN'?', groupées par jumelles.':', dans l\'ordre des billets officiels.'}</p>
+  ${id==='CARR'?CARR_TIP:id==='FREIN'?FREIN_TIP:id==='TUN'?TUN_TIP:id==='ROUTE'?ROUTE_TIP:id==='TURN'?TURN_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
   <div class="grid">${bt.map((l,b)=>{const key=T.id+'|'+b,r=st.tt[key],p=st.tp[key];const cls=p?'go':r?(r.last===0?'ok':'ko'):'';const low=p?`${Object.keys(p.ans).length}/${l.length}`:r?`${l.length-r.last}/${l.length}`:`${l.length} q.`;return`<button class="tk ${cls}" data-b="${b}" aria-label="Billet ${b+1}">${r?`<i>×${r.n}</i>`:''}${b+1}<small>${low}</small></button>`}).join('')}</div>`;
   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>startThemeTicket(id,+b.dataset.b))},
 ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
@@ -902,17 +904,23 @@ traps(){S={view:'traps'};
   <button class="btn" id="trall" style="width:100%;margin:4px 0 10px">Tous les pièges · ${TRAP_IDX().length} questions</button>
   <p class="note" style="margin-top:0">Les paires arrivent dans un ordre au hasard, les deux jumelles l'une après l'autre.</p>
   <p class="note" style="margin:0">Touche une image pour l'agrandir.</p>
-  <div class="trlist">${TRAPS.filter(p=>p.cat==='gen').map((p,i)=>`<a href="#tr-${p.id}">${i+1}. ${esc(p.name)}</a>`).join('')}<a href="#tr-carr" class="trtl">Carrefours · ${TRAPS.filter(p=>p.cat==='carr').length} pièges</a><a href="#tr-tram" class="trtl">Tramways · ${TRAPS.filter(p=>p.cat==='tram').length} paires</a><a href="#tr-tow" class="trtl">Remorquage · ${TRAPS.filter(p=>p.cat==='tow').length} paires</a></div>
+  <div class="trlist">${TRAPS.filter(p=>p.cat==='gen').map((p,i)=>`<a href="#tr-${p.id}">${i+1}. ${esc(p.name)}</a>`).join('')}<a href="#tr-carr" class="trtl">Carrefours · ${TRAPS.filter(p=>p.cat==='carr').length} pièges</a><a href="#tr-tun" class="trtl">Tunnels, ponts et marquage vertical · ${TRAPS.filter(p=>p.cat==='tun').length} pièges</a><a href="#tr-frein" class="trtl">Freinage et dérapage · ${TRAPS.filter(p=>p.cat==='frein').length} pièges</a><a href="#tr-tram" class="trtl">Tramways · ${TRAPS.filter(p=>p.cat==='tram').length} paires</a><a href="#tr-tow" class="trtl">Remorquage · ${TRAPS.filter(p=>p.cat==='tow').length} paires</a></div>
   <h2 class="trh">Mots, couleurs et détails</h2>${TRAPS.filter(p=>p.cat==='gen').map(trapCard).join('')}
   <h2 class="trh" id="tr-carr">Carrefours</h2><button class="btn" id="trcarr" style="width:100%;margin:0 0 4px">Tous les pièges carrefours · ${TRAPS.filter(p=>p.cat==='carr').reduce((n,p)=>n+p.q.length,0)} questions</button>
   ${TRAPS.filter(p=>p.cat==='carr').map(trapCard).join('')}
-  <h2 class="trh" id="tr-tram">Tramways</h2><button class="btn" id="trtram" style="width:100%;margin:0 0 4px">Tous les pièges tram · ${TRAPS.filter(p=>p.cat==='tram').length*2} questions</button>
+  <h2 class="trh" id="tr-tun">Tunnels, ponts et marquage vertical</h2><button class="btn" id="trtun" style="width:100%;margin:0 0 4px">Tous les pièges tunnels et ponts · ${TRAPS.filter(p=>p.cat==='tun').reduce((n,p)=>n+p.q.length,0)} questions</button>
+  ${TRAPS.filter(p=>p.cat==='tun').map(trapCard).join('')}
+  <h2 class="trh" id="tr-frein">Freinage et dérapage</h2><button class="btn" id="trfrein" style="width:100%;margin:0 0 4px">Tous les pièges freinage · ${TRAPS.filter(p=>p.cat==='frein').reduce((n,p)=>n+p.q.length,0)} questions</button>
+  ${TRAPS.filter(p=>p.cat==='frein').map(trapCard).join('')}
+  <h2 class="trh" id="tr-tram">Tramways</h2><button class="btn" id="trtram" style="width:100%;margin:0 0 4px">Tous les pièges tram · ${TRAPS.filter(p=>p.cat==='tram').reduce((n,p)=>n+p.q.length,0)} questions</button>
   ${TRAPS.filter(p=>p.cat==='tram').map(trapCard).join('')}
   <h2 class="trh" id="tr-tow">Remorquage</h2><button class="btn" id="trtow" style="width:100%;margin:0 0 4px">Tous les pièges remorquage · ${TRAPS.filter(p=>p.cat==='tow').length*2} questions</button>
   ${TRAPS.filter(p=>p.cat==='tow').map(trapCard).join('')}`;
   $('#trall').onclick=()=>startList(trapAll(),'Pièges','free');
   $('#trtram').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tram')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · tramways','free');
   $('#trcarr').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='carr')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · carrefours','free');
+  $('#trtun').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tun')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · tunnels et ponts','free');
+  $('#trfrein').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='frein')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · freinage','free');
   $('#trtow').onclick=()=>startList(shuffle(TRAPS.filter(p=>p.cat==='tow')).flatMap(p=>shuffle(p.q.map(trapK))),'Pièges · remorquage','free');
   app.querySelectorAll('.trlist a').forEach(a=>a.onclick=ev=>{ev.preventDefault();const el=document.querySelector(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:'smooth'})});
   app.querySelectorAll('img.timg').forEach(im=>{const t=+im.dataset.t;loadImg(t).then(()=>{if(IMG[t]&&IMG[t][im.dataset.i])im.src=IMG[t][im.dataset.i];else needImg(t,im.dataset.i)})});
@@ -938,14 +946,16 @@ function startTicket(t,mode){startList(Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0
   const p=mode==='ticket'&&st.p[t];
   if(p){S.ans={...p.ans};const n=S.list.findIndex(x=>S.ans[x]===undefined);S.i=Number.isInteger(p.i)&&p.i>=0&&p.i<S.list.length?p.i:n<0?S.list.length-1:n;S.resumed=true;renderQuiz()}}
 /* thèmes en billets d'entraînement : chaque thème est coupé en billets d'environ 20 questions, dans l'ordre officiel (billet puis numéro) */
-function themeTickets(list){if(list.groups){const out=[];let cur=[];for(const g of list.groups){if(cur.length&&cur.length+g.length>20){out.push(cur);cur=[]}cur.push(...g)}if(cur.length)out.push(cur);return out}
+function themeTickets(list){if(list.groups){const out=[],segs=[[]];for(const g of list.groups){if(g===0)segs.push([]);else segs[segs.length-1].push(g)}
+  for(const sg of segs){const tot=sg.reduce((n,g)=>n+g.length,0);if(!tot)continue;const nb=Math.ceil(tot/20),tg=tot/nb,o0=out.length;let cur=[];
+    for(const g of sg){if(cur.length&&out.length-o0<nb-1&&(cur.length+g.length/2>tg||cur.length+g.length>20)){out.push(cur);cur=[]}cur.push(...g)}if(cur.length)out.push(cur)}return out}
   const s=[...list].sort((a,b)=>Q[a].t-Q[b].t||Q[a].n-Q[b].n),nb=Math.max(1,Math.ceil(s.length/20)),out=[];
   for(let b=0;b<nb;b++)out.push(s.slice(Math.round(b*s.length/nb),Math.round((b+1)*s.length/nb)));return out}
 /* icône d'un thème d'entraînement (régulateur, sans image, avec image, ou thème officiel) */
-const thIco=id=>id==='CARR'?icoImg('carrefour'):id==='FINE'?icoImg('permis'):id==='REG'?REGI:id==='ROUTE'?icoImg('voies'):id==='TURN'?icoImg('manoeuvre'):id==='NOIMG'?icoImg('livre'):id==='IMG'?icoImg('panneaux'):tIco(id);
+const thIco=id=>id==='CARR'?icoImg('carrefour'):id==='FREIN'?icoImg('volant'):id==='TUN'?icoImg('route'):id==='FINE'?icoImg('permis'):id==='REG'?REGI:id==='ROUTE'?icoImg('voies'):id==='TURN'?icoImg('manoeuvre'):id==='NOIMG'?icoImg('livre'):id==='IMG'?icoImg('panneaux'):tIco(id);
 function THEMES(){const c={};Q.forEach((q,k)=>q.p.forEach(p=>(c[p]=c[p]||[]).push(k)));
   const all=Q.map((q,k)=>k);
-  return[{id:'FINE',name:'Amendes et retrait de permis',ru:'Штрафы и лишение прав',list:FINE_IDX()},{id:'REG',name:'Régulateur',ru:'Регулировщик',list:REG_IDX()},{id:'ROUTE',name:'Voies, chaussées, carrefours',ru:'Полосы, проезжие части, перекрёстки',list:ROUTE_IDX()},{id:'CARR',name:'Carrefours : questions jumelles',ru:'Перекрёстки: похожие вопросы',list:CARR_IDX()},{id:'TURN',name:'Virages : quelle trajectoire ?',ru:'Траектория поворота и разворота',list:TURN_IDX()},{id:'NOIMG',name:'Questions sans image',ru:'Вопросы без картинки',list:all.filter(k=>!Q[k].i)},{id:'IMG',name:'Questions avec image',ru:'Вопросы с картинкой',list:all.filter(k=>Q[k].i)},...Object.keys(TOP).filter(p=>c[p]).map(p=>({id:p,name:TOP[p],ru:p,list:c[p]}))]}
+  return[{id:'FINE',name:'Amendes et retrait de permis',ru:'Штрафы и лишение прав',list:FINE_IDX()},{id:'REG',name:'Régulateur',ru:'Регулировщик',list:REG_IDX()},{id:'ROUTE',name:'Voies, chaussées, carrefours',ru:'Полосы, проезжие части, перекрёстки',list:ROUTE_IDX()},{id:'CARR',name:'Carrefours : questions jumelles',ru:'Перекрёстки: похожие вопросы',list:CARR_IDX()},{id:'FREIN',name:'Freinage, dérapage et pente',ru:'Торможение, занос, подъём и спуск',list:GRPL(FREIN)},{id:'TUN',name:'Tunnels, ponts et marquage vertical',ru:'Тоннели, мосты, вертикальная разметка',list:GRPL(TUN)},{id:'TURN',name:'Virages : quelle trajectoire ?',ru:'Траектория поворота и разворота',list:TURN_IDX()},{id:'NOIMG',name:'Questions sans image',ru:'Вопросы без картинки',list:all.filter(k=>!Q[k].i)},{id:'IMG',name:'Questions avec image',ru:'Вопросы с картинкой',list:all.filter(k=>Q[k].i)},...Object.keys(TOP).filter(p=>c[p]).map(p=>({id:p,name:TOP[p],ru:p,list:c[p]}))]}
 function startThemeTicket(id,b){const T=THEMES().find(x=>x.id===id),bt=themeTickets(T.list),key=id+'|'+b;
   startList(bt[b],T.name+' · billet '+(b+1),'theme');S.th=key;S.thId=id;S.thB=b;S.thN=bt.length;
   const p=st.tp[key];if(p){S.ans={...p.ans};const n=S.list.findIndex(x=>S.ans[x]===undefined);S.i=Number.isInteger(p.i)&&p.i>=0&&p.i<S.list.length?p.i:n<0?S.list.length-1:n;S.resumed=true}
@@ -1014,8 +1024,25 @@ let CARR_TIP=`<div class="card0" style="margin:0 0 14px"><b>Comment marche ce th
 <li>Ordre à vérifier : <b>agent</b> (регулировщик), puis <b>feux</b>, puis <b>panneaux</b>, puis <b>règle de la main droite</b>. Le tram passe d'abord à égalité.</li>
 <li>Plaque 8.13 : suis le trait épais. Ceux qui sont dessus passent d'abord ; entre eux, main droite.</li>
 <li>Le dernier billet regroupe les carrefours avec tram.</li></ul></div>`;
-const CARR=[[[38,1],[22,1],[23,1]],[[22,13],[26,13]],[[15,2],[27,9],[30,2]],[[1,8],[17,8],[26,8]],[[14,8],[22,8],[10,8],[32,4]],[[9,15],[23,15]],[[15,15],[16,15]],[[7,15],[39,15],[30,15]],[[4,15],[28,15],[33,15]],[[36,15],[38,13],[33,14]],[[20,15],[25,7],[30,14]],[[13,15],[26,15],[27,15],[29,15]],[[8,14],[21,14],[34,14]],[[11,14],[12,14],[18,14]],[[20,14],[37,14]],[[8,4],[9,14]],[[18,15],[25,2]],[[10,7],[32,7],[23,8]],[[18,9],[35,2]],[[7,14],[9,13]],[[14,14],[38,14]],[[13,13],[15,13],[39,13]],[[6,13],[29,14]],[[11,15],[12,15]],[[5,14],[10,14]],[[3,15],[8,15]]];
-const CARR_IDX=()=>{const g=CARR.map(x=>x.map(([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n)).filter(k=>k>=0)).filter(x=>x.length);const l=g.flat();l.groups=g;return l};
+const CARR=[[[38,1],[22,1],[23,1]],[[22,13],[26,13]],[[15,2],[27,9],[30,2]],[[1,8],[17,8],[26,8]],[[14,8],[22,8],[10,8],[32,4]],[[9,15],[23,15]],[[15,15],[16,15]],[[7,15],[39,15],[30,15]],[[4,15],[28,15],[33,15]],[[36,15],[38,13],[33,14]],[[20,15],[25,7],[30,14]],[[13,15],[26,15],[27,15],[29,15]],[[8,14],[21,14],[34,14]],[[11,14],[12,14],[18,14]],[[20,14],[37,14]],[[10,7],[32,7],[23,8]],[[18,9],[35,2]],[[7,14],[9,13]],[[8,4],[9,14]],[[18,15],[25,2]],0,[[14,14],[38,14]],[[13,13],[15,13],[39,13]],[[6,13],[29,14]],[[11,15],[12,15]],[[5,14],[10,14]],[[3,15],[8,15]],[[19,8],[8,8]]];
+const CARR_IDX=()=>GRPL(CARR);
+let FREIN_TIP=`<div class="card0" style="margin:0 0 14px"><b>Les chiffres et les gestes à retenir</b><ul style="margin:8px 0 0;padding-left:1.2em;line-height:1.45">
+<li>Frein de stationnement : il doit tenir la voiture dans une pente de <b>16 %</b> à pleine charge, <b>23 %</b> pour une voiture à vide.</li>
+<li>Dérapage de l'arrière : <b>traction</b> (переднеприводный) → accélérer un peu ; <b>propulsion</b> (заднеприводный) → lever un peu le pied et braquer du côté de la glissade.</li>
+<li>Dérapage en freinant → relâcher le frein. Dérapage en accélérant → lever le pied.</li>
+<li>Freinage d'urgence : <b>avec ABS</b>, pédale à fond et maintenue ; <b>sans ABS</b>, par à-coups. L'ABS n'empêche pas tout dérapage.</li>
+<li>Distance de freinage : elle augmente comme le <b>carré</b> de la vitesse. Deux fois plus vite, quatre fois plus long.</li>
+<li>Démarrage en côte (boîte manuelle) : relâcher le frein de stationnement <b>au moment où</b> la voiture part. Descente raide : plus elle est raide, plus le rapport est bas.</li>
+<li>Les questions arrivent par groupes qui se ressemblent ; un groupe n'est jamais coupé entre deux billets.</li></ul></div>`;
+let TUN_TIP=`<div class="card0" style="margin:0 0 14px"><b>Rappel avant de commencer</b><ul style="margin:8px 0 0;padding-left:1.2em;line-height:1.45">
+<li>Rayures noires et blanches : <b>2.1</b> éléments dangereux (piliers, supports) ; <b>2.2</b> bord inférieur d'un tunnel ou d'un pont ; <b>2.5</b> glissières des tronçons dangereux ; <b>2.6</b> autres glissières ; <b>2.7</b> bordures dangereuses.</li>
+<li>Tunnel : feux de croisement ou de route toujours allumés, même s'il est éclairé. Pas d'antibrouillards à la place.</li>
+<li>Dans un tunnel : pas d'arrêt, pas de marche arrière, pas de dépassement. Sur un pont : pas de demi-tour, donc pas de marche arrière.</li>
+<li>Arrêt sur un pont : interdit s'il y a moins de <b>trois voies</b> dans ton sens.</li>
+<li>Pont étroit : rectangle bleu (2.7) = tu passes ; rond (2.6) = tu cèdes à celui d'en face.</li></ul></div>`;
+const GRPL=G=>{const g=G.map(x=>x===0?x:x.map(([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n)).filter(k=>k>=0)).filter(x=>x===0||x.length);const l=g.filter(x=>x!==0).flat();l.groups=g;return l};
+const FREIN=[[[12,18],[16,18]],[[8,18],[13,18]],[[3,19],[28,19],[27,19]],[[18,19],[19,19],[4,19]],[[20,19],[36,19],[26,19]],[[2,19],[13,19],[24,19]],[[1,19],[31,19],[22,20],[7,19]],[[25,19],[17,19],[39,20],[1,20],[14,20],[26,20],[15,10]],[[15,19],[23,19],[29,19]],[[39,19],[30,19],[6,19],[11,19]],[[38,9],[27,11],[33,11],[7,11],[31,11],[10,19]]];
+const TUN=[[[10,5],[29,5],[21,5]],[[5,5],[26,5]],[[39,2],[11,3]],[[34,17],[31,17],[19,17]],[[30,9],[22,9]],[[37,12],[13,12],[14,12]],[[30,11],[37,11]],[[12,9],[37,4]],[[2,2],[12,2],[36,2]]];
 /* virages : questions « par quelle trajectoire » (gauche, droite, 5.10, demi-tour) */
 const TURN=[[15,8],[22,8],[14,8],[36,8],[10,8],[8,8],[19,8],[20,8],[3,8],[11,8],[33,8],[1,8],[40,8],[9,10],[26,10],[1,9],[3,9],[4,9],[8,9],[11,9],[12,9],[17,9],[18,9],[24,9],[27,9],[30,2],[33,9],[37,3],[23,8]];
 const TURN_IDX=()=>TURN.map(([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n)).filter(k=>k>=0);
@@ -1161,7 +1188,39 @@ T_('quiregle','Même carrefour : panneau, feu ou rien','Кто регулиру�
 T_('voiedeux','Tourner depuis la voie de gauche','Поворот с левой полосы',[[1,8],[17,8],[26,8]],['','',''],['','',''],['Depuis les deux voies','Interdit','À gauche ou demi-tour'],
  'Même rue, ta voiture dans la voie de gauche. Ce qui change : des flèches peintes, puis un feu, puis un panneau bleu au-dessus de la route.',
  `Sans autre indication, on tourne à droite depuis la voie de droite (p. 8.5).<br>Première photo : les flèches 1.18 sur la chaussée permettent de tourner à droite depuis les deux voies. Tu peux tourner depuis la tienne ou te rabattre d'abord.<br>Seconde photo : pas de flèche. Depuis la voie de gauche, tourner à droite est interdit.<br>Troisième photo : le panneau 4.1.6 permet d'aller à droite ou à gauche, mais il ne change pas la voie à prendre. Depuis la voie de gauche : à gauche ou demi-tour.`,
- `Seules les flèches peintes ou un panneau de voies (5.15.1) changent la voie à prendre. Un panneau rond bleu ne donne que la direction.`,'carr')];
+ `Seules les flèches peintes ou un panneau de voies (5.15.1) changent la voie à prendre. Un panneau rond bleu ne donne que la direction.`,'carr'),
+T_('tramtraj','Tourner à gauche avec rails : panneau de voies ou non','Поворот налево: знак 5.15.1 и трамвайные пути',[[19,8],[8,8]],['',''],['',''],['Seulement А (depuis les rails)','Seulement Б (pas sur les rails)'],
+ 'Même carrefour, même tram en face, mêmes trajectoires А et Б. Sur la seconde photo, un panneau bleu au-dessus de la route montre les directions de chaque voie (5.15.1).',
+ `<b>Sans panneau de voies</b> : quand les rails de ton sens sont au niveau de la chaussée, tu tournes à gauche <b>depuis les rails</b> : trajectoire А.<br><b>Avec le panneau 5.15.1</b> (ou 5.15.2) avant ou dans le carrefour, il est interdit de rouler sur les rails : tu tournes depuis la voie de gauche, trajectoire Б.`,
+ `Panneau de voies → pas sur les rails. Pas de panneau → je tourne depuis les rails.`,'tram'),
+T_('marqvert','Rayures noires et blanches : obstacle, tunnel ou bordure','Вертикальная разметка 2.1, 2.2, 2.7',[[10,5],[29,5],[21,5]],['','',''],['','',''],['Éléments dangereux seulement','Bord inférieur du tunnel ou du pont','Bordures des tronçons dangereux'],
+ 'Les deux premières questions ont exactement le même texte. Seule la photo change : rayures sur des piliers, puis en haut d\'une entrée de tunnel. La troisième montre aussi un passage sous un pont, mais les rayures sont sur la bordure.',
+ `<b>2.1</b> : rayures sur un pilier, un support, un parapet. Seulement les éléments <b>dangereux</b> pour les véhicules, pas tous.<br><b>2.2</b> : rayures sur le bord inférieur d'un tunnel, d'un pont ou d'un viaduc (пролётное строение). Seulement ce bord. Ce n'est pas le signe d'un tunnel sans éclairage : ça, c'est le panneau 1.31.<br><b>2.7</b> : rayures sur la bordure (бордюр) des tronçons dangereux. Elle n'interdit ni l'arrêt ni le stationnement.`,
+ `Regarde où sont les rayures : pilier → 2.1, haut du tunnel ou du pont → 2.2, bordure → 2.7.`,'tun'),
+T_('glissiere','Glissières : tronçon dangereux ou non','Разметка 2.5 / 2.6',[[5,5],[26,5]],['',''],['',''],['Tronçon dangereux','Tronçons non dangereux'],
+ 'Deux glissières le long de la route. Sur la première photo, un virage serré au bord d\'un ravin. Sur la seconde, une route droite et plate.',
+ `<b>2.5</b> : glissières des virages serrés, des descentes raides et des autres tronçons dangereux. Elle prévient que tu roules sur un tronçon dangereux.<br><b>2.6</b> : glissières partout ailleurs, sur les tronçons <b>non dangereux</b>.`,
+ `Virage, ravin, descente → 2.5, dangereux. Route tranquille → 2.6.`,'tun'),
+T_('pontarret','S\'arrêter sur un pont : deux ou trois voies','Остановка на мосту',[[13,12],[14,12]],['',''],['',''],['Interdit','Permis'],
+ 'Même question ou presque : s\'arrêter sur un pont. Compte les voies de ton sens : deux sur la première photo, trois sur la seconde.',
+ `Sur un pont, un viaduc ou une estacade, l'arrêt est interdit s'il y a <b>moins de trois voies</b> dans ton sens.<br>Première photo : deux voies, arrêt interdit.<br>Seconde photo : trois voies, arrêt permis.<br>Sous un pont et dans un tunnel, l'arrêt reste interdit.`,
+ `Pont : moins de 3 voies → pas d'arrêt. 3 voies ou plus → arrêt permis.`,'tun'),
+T_('pontetroit','Pont étroit : qui passe le premier','Знаки 2.6 / 2.7',[[2,2],[12,2],[36,2]],['','',''],['','',''],['Oui, je passe','Je cède au camion','Oui, si je ne le gêne pas'],
+ 'Trois ponts étroits. Regarde le panneau : rectangle bleu avec une flèche blanche (2.7) sur la première photo, rond avec une flèche rouge (2.6) sur les deux autres.',
+ `<b>2.7</b> «Преимущество перед встречным движением» (rectangle bleu) : tu passes le premier ; ceux d'en face te cèdent.<br><b>2.6</b> «Преимущество встречного движения» (rond, flèche rouge vers le haut) : tu n'entres pas si tu gênes celui d'en face. Le camion arrive sur le pont : tu lui cèdes. La moto ne sera pas gênée : tu peux entrer en même temps.`,
+ `Carré bleu = j'ai la priorité. Rond = je laisse passer, sauf si je ne gêne personne.`,'tun'),
+T_('pente','Frein de stationnement : 16 % ou 23 %','Стояночный тормоз: 16% / 23%',[[12,18],[16,18]],['',''],['',''],['16 % (véhicule chargé)','23 % (voiture à vide)'],
+ 'Même défaut du frein de stationnement, deux pourcentages. La première question parle de tout véhicule à pleine charge (с полной нагрузкой), la seconde d\'une voiture à vide (в снаряженном состоянии).',
+ `Le frein de stationnement doit tenir le véhicule immobile dans une pente. Sinon, son utilisation est interdite.<br><b>Véhicule à pleine charge</b> : pente jusqu'à <b>16 %</b>.<br><b>Voiture particulière à vide</b> (pleins faits, sans passagers ni bagages) : pente jusqu'à <b>23 %</b>.`,
+ `Chargé, donc plus lourd : 16 %. Voiture vide : 23 %. La réponse 31 % est un leurre.`,'frein'),
+T_('derapage','Dérapage de l\'arrière : traction ou propulsion','Занос задней оси: передний / задний привод',[[3,19],[28,19],[27,19]],['переднеприводного','заднеприводного','увеличения скорости'],['','',''],['Accélérer un peu','Lever un peu le pied, braquer','Traction seulement'],
+ 'Même situation : l\'arrière de la voiture glisse dans un virage. Un seul mot change : переднеприводный (traction, roues avant motrices) ou заднеприводный (propulsion, roues arrière motrices).',
+ `<b>Traction</b> (переднеприводный) : les roues avant tirent la voiture. En accélérant <b>un peu</b>, elles la remettent dans l'axe ; tu corriges au volant.<br><b>Propulsion</b> (заднеприводный) : les roues arrière poussent. Accélérer aggrave la glissade. Tu relâches <b>un peu</b> l'accélérateur, sans à-coup, et tu tournes le volant <b>du côté où part l'arrière</b>.<br>Troisième question : sortir d'un dérapage de l'arrière en accélérant n'est possible qu'avec une traction.<br>Jamais de coup de frein, jamais de grand coup d'accélérateur.`,
+ `перед = avant : les roues avant tirent, j'accélère un peu. зад = arrière : je lève un peu le pied et je braque vers la glissade.`,'frein'),
+T_('abs','Freinage d\'urgence : avec ou sans ABS','Экстренное торможение: с АБС / без АБС',[[20,19],[36,19],[26,19]],['оборудован антиблокировочной','не оборудован антиблокировочной','не оборудованного антиблокировочной'],['','',''],['Pédale à fond, maintenue','Par à-coups','Par à-coups'],
+ 'Les réponses proposées se ressemblent. Un seul petit mot change dans la question : «не» (ne… pas) devant «оборудован» (équipé).',
+ `<b>Avec ABS</b> : tu appuies <b>à fond</b> et tu gardes la pédale enfoncée jusqu'à l'arrêt. L'ABS empêche lui-même les roues de se bloquer. Ne pompe pas.<br><b>Sans ABS</b> : roues bloquées = glissade (юз), la voiture ne tourne plus. Tu freines <b>par à-coups</b> (прерывистое нажатие), sans bloquer les roues. C'est aussi ce qui raccourcit la distance de freinage.<br>Le frein de stationnement n'est jamais la bonne réponse.`,
+ `ABS → à fond et je tiens. Sans ABS → par à-coups. Cherche le «не».`,'frein')];
 const trapK=([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n);
 const TRAP_IDX=()=>TRAPS.flatMap(p=>p.q.map(trapK)).filter(k=>k>=0);
 const trapOf=k=>TRAPS.find(p=>p.q.some(x=>trapK(x)===k));
