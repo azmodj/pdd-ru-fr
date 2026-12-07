@@ -644,6 +644,7 @@ function useEnglish(E){
   G.forEach((g,i)=>{const x=E.g&&E.g[i];if(x)g[1]=x});
   if(E.tp)TRAPS.forEach(p=>{const x=E.tp[p.id];if(x){p.name=x[0];p.diff=x[1];p.tip=x[2];p.memo=x[3];p.fw=x[4];p.ans=x[5]}});
   if(E.rt)ROUTE_TIP=E.rt;
+  if(E.ct)CARR_TIP=E.ct;
   if(E.tt)TURN_TIP=E.tt;
   if(E.ft)FINE_TIP=E.ft;
   document.documentElement.lang=LANG;if(LANG==='ar')document.body.classList.add('rtl');
@@ -831,16 +832,16 @@ topics(){S={view:'topics'};const L=THEMES();
   const row=T=>{const bt=themeTickets(T.list),ok=bt.filter((_,b)=>{const r=st.tt[T.id+'|'+b];return r&&r.last===0}).length,go=bt.filter((_,b)=>st.tp[T.id+'|'+b]).length;
     return`<button class="row" data-th="${esc(T.id)}">${thIco(T.id)}<span><b>${esc(T.name)}</b><em class="ru">${esc(T.ru)}</em><small>${T.list.length} questions · ${bt.length} billet${bt.length>1?'s':''}${ok?` · <span style="color:var(--grn)">${ok} sans faute</span>`:''}${go?` · <span style="color:#e07b00">${go} à terminer</span>`:''}</small></span></button>`};
   app.innerHTML=`<div class="guide">${PORT('vera-voiture','Vera, policière')}<div class="gt"><h1>Thèmes · entraînement</h1></div></div><p class="sub">Темы. Chaque thème est découpé en billets de 20 questions environ. Correction et explication après chaque réponse, sans chrono.</p>
-  <div class="rows"><button class="row trrow">${icoImg('pieges')}<span><b>Pièges</b><em class="ru">Вопросы-ловушки</em><small>${TRAPS.length} paires · ${TRAP_IDX().length} questions</small></span></button>${L.filter(T=>T.id==='FINE'||T.id==='REG'||T.id==='ROUTE'||T.id==='TURN').map(row).join('')}</div>
+  <div class="rows"><button class="row trrow">${icoImg('pieges')}<span><b>Pièges</b><em class="ru">Вопросы-ловушки</em><small>${TRAPS.length} paires · ${TRAP_IDX().length} questions</small></span></button>${L.filter(T=>T.id==='CARR').map(row).join('')}${L.filter(T=>T.id==='FINE'||T.id==='REG'||T.id==='ROUTE'||T.id==='TURN').map(row).join('')}</div>
   <h2>Par type de question</h2><p class="sub" style="margin-top:0">Toutes les questions sans image (idéal pour le vocabulaire), puis toutes celles avec image, en billets de 20 dans l'ordre officiel. Un billet pas terminé reprend là où tu t'es arrêté.</p><div class="rows">${L.filter(T=>T.id==='NOIMG'||T.id==='IMG').map(row).join('')}</div>
-  <h2>Thèmes officiels</h2><div class="rows">${L.filter(T=>!['FINE','REG','ROUTE','TURN','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
+  <h2>Thèmes officiels</h2><div class="rows">${L.filter(T=>!['CARR','FINE','REG','ROUTE','TURN','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
   <p class="note">Pour te tester sans correction, va dans <button class="tbtn" id="gotex" style="color:var(--fr);border-color:var(--fr);min-height:32px">Thèmes · examen</button></p>`;
   app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{render.theme(b.dataset.th);scrollTo(0,0)});
   {const tb=app.querySelector(".trrow");if(tb)tb.onclick=()=>{render.traps();scrollTo(0,0)}}
   $('#gotex').onclick=()=>{render.texam();scrollTo(0,0)}},
 theme(id){const T=THEMES().find(x=>x.id===id);if(!T)return render.topics();S={view:'theme',id};const bt=themeTickets(T.list);
-  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}, dans l'ordre des billets officiels.</p>
-  ${id==='ROUTE'?ROUTE_TIP:id==='TURN'?TURN_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
+  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'||id==='CARR'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}${id==='CARR'?', groupées par jumelles.':', dans l\'ordre des billets officiels.'}</p>
+  ${id==='CARR'?CARR_TIP:id==='ROUTE'?ROUTE_TIP:id==='TURN'?TURN_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
   <div class="grid">${bt.map((l,b)=>{const key=T.id+'|'+b,r=st.tt[key],p=st.tp[key];const cls=p?'go':r?(r.last===0?'ok':'ko'):'';const low=p?`${Object.keys(p.ans).length}/${l.length}`:r?`${l.length-r.last}/${l.length}`:`${l.length} q.`;return`<button class="tk ${cls}" data-b="${b}" aria-label="Billet ${b+1}">${r?`<i>×${r.n}</i>`:''}${b+1}<small>${low}</small></button>`}).join('')}</div>`;
   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>startThemeTicket(id,+b.dataset.b))},
 ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
@@ -937,13 +938,14 @@ function startTicket(t,mode){startList(Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0
   const p=mode==='ticket'&&st.p[t];
   if(p){S.ans={...p.ans};const n=S.list.findIndex(x=>S.ans[x]===undefined);S.i=Number.isInteger(p.i)&&p.i>=0&&p.i<S.list.length?p.i:n<0?S.list.length-1:n;S.resumed=true;renderQuiz()}}
 /* thèmes en billets d'entraînement : chaque thème est coupé en billets d'environ 20 questions, dans l'ordre officiel (billet puis numéro) */
-function themeTickets(list){const s=[...list].sort((a,b)=>Q[a].t-Q[b].t||Q[a].n-Q[b].n),nb=Math.max(1,Math.ceil(s.length/20)),out=[];
+function themeTickets(list){if(list.groups){const out=[];let cur=[];for(const g of list.groups){if(cur.length&&cur.length+g.length>20){out.push(cur);cur=[]}cur.push(...g)}if(cur.length)out.push(cur);return out}
+  const s=[...list].sort((a,b)=>Q[a].t-Q[b].t||Q[a].n-Q[b].n),nb=Math.max(1,Math.ceil(s.length/20)),out=[];
   for(let b=0;b<nb;b++)out.push(s.slice(Math.round(b*s.length/nb),Math.round((b+1)*s.length/nb)));return out}
 /* icône d'un thème d'entraînement (régulateur, sans image, avec image, ou thème officiel) */
-const thIco=id=>id==='FINE'?icoImg('permis'):id==='REG'?REGI:id==='ROUTE'?icoImg('voies'):id==='TURN'?icoImg('manoeuvre'):id==='NOIMG'?icoImg('livre'):id==='IMG'?icoImg('panneaux'):tIco(id);
+const thIco=id=>id==='CARR'?icoImg('carrefour'):id==='FINE'?icoImg('permis'):id==='REG'?REGI:id==='ROUTE'?icoImg('voies'):id==='TURN'?icoImg('manoeuvre'):id==='NOIMG'?icoImg('livre'):id==='IMG'?icoImg('panneaux'):tIco(id);
 function THEMES(){const c={};Q.forEach((q,k)=>q.p.forEach(p=>(c[p]=c[p]||[]).push(k)));
   const all=Q.map((q,k)=>k);
-  return[{id:'FINE',name:'Amendes et retrait de permis',ru:'Штрафы и лишение прав',list:FINE_IDX()},{id:'REG',name:'Régulateur',ru:'Регулировщик',list:REG_IDX()},{id:'ROUTE',name:'Voies, chaussées, carrefours',ru:'Полосы, проезжие части, перекрёстки',list:ROUTE_IDX()},{id:'TURN',name:'Virages : quelle trajectoire ?',ru:'Траектория поворота и разворота',list:TURN_IDX()},{id:'NOIMG',name:'Questions sans image',ru:'Вопросы без картинки',list:all.filter(k=>!Q[k].i)},{id:'IMG',name:'Questions avec image',ru:'Вопросы с картинкой',list:all.filter(k=>Q[k].i)},...Object.keys(TOP).filter(p=>c[p]).map(p=>({id:p,name:TOP[p],ru:p,list:c[p]}))]}
+  return[{id:'FINE',name:'Amendes et retrait de permis',ru:'Штрафы и лишение прав',list:FINE_IDX()},{id:'REG',name:'Régulateur',ru:'Регулировщик',list:REG_IDX()},{id:'ROUTE',name:'Voies, chaussées, carrefours',ru:'Полосы, проезжие части, перекрёстки',list:ROUTE_IDX()},{id:'CARR',name:'Carrefours : questions jumelles',ru:'Перекрёстки: похожие вопросы',list:CARR_IDX()},{id:'TURN',name:'Virages : quelle trajectoire ?',ru:'Траектория поворота и разворота',list:TURN_IDX()},{id:'NOIMG',name:'Questions sans image',ru:'Вопросы без картинки',list:all.filter(k=>!Q[k].i)},{id:'IMG',name:'Questions avec image',ru:'Вопросы с картинкой',list:all.filter(k=>Q[k].i)},...Object.keys(TOP).filter(p=>c[p]).map(p=>({id:p,name:TOP[p],ru:p,list:c[p]}))]}
 function startThemeTicket(id,b){const T=THEMES().find(x=>x.id===id),bt=themeTickets(T.list),key=id+'|'+b;
   startList(bt[b],T.name+' · billet '+(b+1),'theme');S.th=key;S.thId=id;S.thB=b;S.thN=bt.length;
   const p=st.tp[key];if(p){S.ans={...p.ans};const n=S.list.findIndex(x=>S.ans[x]===undefined);S.i=Number.isInteger(p.i)&&p.i>=0&&p.i<S.list.length?p.i:n<0?S.list.length-1:n;S.resumed=true}
@@ -1006,6 +1008,14 @@ let ROUTE_TIP=`<div class="card0" style="margin:0 0 14px"><b>Rappel avant de com
 <li><b>Пересечения проезжих частей</b> : on multiplie. Route à 2 chaussées × route à 1 chaussée = <b>2 croisements</b> ; 2 × 2 = <b>4</b>.</li>
 <li><b>Перекрёсток</b> : croisement de deux routes au même niveau. La sortie d'une cour, d'un parking ou d'une station (прилегающая территория) <b>n'est pas</b> un carrefour.</li>
 <li>Les trottoirs et les accotements (обочины) <b>font partie</b> de la route.</li></ul></div>`;
+let CARR_TIP=`<div class="card0" style="margin:0 0 14px"><b>Comment marche ce thème</b><ul style="margin:8px 0 0;padding-left:1.2em;line-height:1.45">
+<li>Les questions arrivent <b>par groupes de jumelles</b> : même carrefour, même photo ou presque, mais un détail change la réponse. Une jumelle n'est jamais coupée entre deux billets.</li>
+<li>Avant de répondre, cherche ce qui a changé : la <b>plaque</b> sous le losange, un <b>feu</b> allumé ou éteint, une <b>ligne d'arrêt</b>, un <b>terre-plein</b>, ta <b>voie</b>, ta <b>direction</b>.</li>
+<li>Ordre à vérifier : <b>agent</b> (регулировщик), puis <b>feux</b>, puis <b>panneaux</b>, puis <b>règle de la main droite</b>. Le tram passe d'abord à égalité.</li>
+<li>Plaque 8.13 : suis le trait épais. Ceux qui sont dessus passent d'abord ; entre eux, main droite.</li>
+<li>Le dernier billet regroupe les carrefours avec tram.</li></ul></div>`;
+const CARR=[[[38,1],[22,1],[23,1]],[[22,13],[26,13]],[[15,2],[27,9],[30,2]],[[1,8],[17,8],[26,8]],[[14,8],[22,8],[10,8],[32,4]],[[9,15],[23,15]],[[15,15],[16,15]],[[7,15],[39,15],[30,15]],[[4,15],[28,15],[33,15]],[[36,15],[38,13],[33,14]],[[20,15],[25,7],[30,14]],[[13,15],[26,15],[27,15],[29,15]],[[8,14],[21,14],[34,14]],[[11,14],[12,14],[18,14]],[[20,14],[37,14]],[[8,4],[9,14]],[[18,15],[25,2]],[[10,7],[32,7],[23,8]],[[18,9],[35,2]],[[7,14],[9,13]],[[14,14],[38,14]],[[13,13],[15,13],[39,13]],[[6,13],[29,14]],[[11,15],[12,15]],[[5,14],[10,14]],[[3,15],[8,15]]];
+const CARR_IDX=()=>{const g=CARR.map(x=>x.map(([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n)).filter(k=>k>=0)).filter(x=>x.length);const l=g.flat();l.groups=g;return l};
 /* virages : questions « par quelle trajectoire » (gauche, droite, 5.10, demi-tour) */
 const TURN=[[15,8],[22,8],[14,8],[36,8],[10,8],[8,8],[19,8],[20,8],[3,8],[11,8],[33,8],[1,8],[40,8],[9,10],[26,10],[1,9],[3,9],[4,9],[8,9],[11,9],[12,9],[17,9],[18,9],[24,9],[27,9],[30,2],[33,9],[37,3],[23,8]];
 const TURN_IDX=()=>TURN.map(([t,n])=>Q.findIndex(q=>q.t===t&&q.n===n)).filter(k=>k>=0);
