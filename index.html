@@ -151,6 +151,7 @@ body.rtl .fr,body.rtl .kw li span,body.rtl .vm .col.f button,body.rtl .wtip,body
 .trico{display:inline-block;flex:none;width:72px;height:72px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}.trico svg{width:100%;height:100%;display:block}.trico.trs{width:30px;height:30px;vertical-align:-9px;margin-right:4px;filter:none}
 .trlist{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.trlist a{font-size:13px;color:var(--fr);border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-decoration:none}
 .tcol{display:flex;flex-direction:column;gap:8px;background:var(--night);border:1px solid var(--line);border-radius:12px;padding:10px}
+.tcap{margin:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:#4A2A12;border:2px solid var(--amber);color:#FFE2B8;font-weight:700;font-size:14px;line-height:1.25}.tcap span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--amber);color:#1A0E14;font-size:13px}
 .tlab{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .tq{margin:0;font-size:15px;line-height:1.35;font-weight:600}.tfr{margin:0;font-size:13px;line-height:1.3;color:var(--fr);font-style:italic}
 .tans{margin-top:auto;border:2px solid var(--grn);background:var(--grnbg);border-radius:10px;padding:8px}.tans b{display:block;color:var(--grn);font-size:17px}.tans span{font-size:13px}
@@ -642,7 +643,7 @@ if(RU0){document.body.classList.add('ru0');document.documentElement.lang='ru';ap
 function useEnglish(E){
   Q.forEach((q,i)=>{const x=E.q&&E.q[i];if(x){q.fq=x[0];q.fa=x[1];if(x[2])q.fh=x[2]}});
   G.forEach((g,i)=>{const x=E.g&&E.g[i];if(x)g[1]=x});
-  if(E.tp)TRAPS.forEach(p=>{const x=E.tp[p.id];if(x){p.name=x[0];p.diff=x[1];p.tip=x[2];p.memo=x[3];p.fw=x[4];p.ans=x[5]}});
+  if(E.tp)TRAPS.forEach(p=>{const x=E.tp[p.id];if(x){p.name=x[0];p.diff=x[1];p.tip=x[2];p.memo=x[3];p.fw=x[4];p.ans=x[5];if(x[6])p.cap=x[6]}});
   if(E.rt)ROUTE_TIP=E.rt;
   if(E.ct)CARR_TIP=E.ct;
   if(E.pt)PAN_TIP=E.pt;
@@ -1067,7 +1068,7 @@ let TURN_TIP=`<div class="card0" style="margin:0 0 14px"><b>Rappel avant de comm
 <li><b>Tramway à gauche dans ton sens</b>, au niveau de la chaussée : tu tournes à gauche ou fais demi-tour depuis les rails, sauf si des panneaux 5.15.1/5.15.2 sont installés.</li>
 <li><b>Demi-tour</b> : tu finis de ton côté de la route. Interdit sur un pont et sur un passage piéton.</li></ul></div>`;
 /* pièges : questions presque identiques où un mot, une couleur ou un détail de l'image change la réponse */
-const T_=(id,name,ru,q,w,fw,ans,diff,tip,memo,cat='gen')=>({id,name,ru,q,w,fw,ans,diff,tip,memo,cat});
+const T_=(id,name,ru,q,w,fw,ans,diff,tip,memo,cat='gen',cap=null)=>({id,name,ru,q,w,fw,ans,diff,tip,memo,cat,cap});
 const TRAPS=[
 T_('portiere','Monter ou descendre de voiture','Посадка / высадка',[[40,19],[5,19]],['посадке','высадке'],['monter','descendant'],['Par l\'AVANT','Par l\'ARRIÈRE'],
  'Un seul mot change dans la question.',
@@ -1089,6 +1090,16 @@ T_('marquage','Ligne mixte : de quel côté es-tu ?','Разметка 1.11',[[9
  'Même tracteur, même question. Regarde la double ligne au milieu : sur la première photo, la ligne discontinue est de ton côté ; sur la seconde, c\'est la ligne continue.',
  `Le marquage 1.11 est une ligne double, une continue et une discontinue. Tu peux la franchir seulement si la <b>discontinue est de ton côté</b>. La vitesse du tracteur ne change rien.`,
  `Discontinue de mon côté = je passe. Continue de mon côté = je reste.`),
+T_('foret','Route en forêt : une ligne ou deux','Разметка 1.5 / 1.11',[[25,5],[23,9]],['',''],['',''],['Rien n\'est interdit','Se rabattre à gauche pour s\'arrêter'],
+ 'Même route droite entre les pins, mêmes bas-côtés de sable, et deux questions sur ce qui est interdit. Regarde la ligne au milieu : une seule ligne discontinue sur la première photo (vue depuis une moto), une ligne double sur la seconde.',
+ `<b>1.5</b> (une seule ligne discontinue) : elle sépare les deux sens et se franchit des deux côtés. Dépassement, contournement, demi-tour : tout est permis.<br><b>1.11</b> (ligne double, discontinue de ton côté) : tu peux la franchir pour dépasser, contourner ou faire demi-tour. L'interdit est ailleurs : hors agglomération, on ne s'arrête pas du côté gauche de la route (p. 12.1).`,
+ `Une ligne → rien n'est interdit. Deux lignes → regarde de quel côté est la continue. Hors agglomération, jamais d'arrêt à gauche.`,'gen',
+ ['Une seule ligne discontinue (1.5)','Ligne double, discontinue de ton côté (1.11)']),
+T_('reversible','Feux réversibles : éteints, croix rouge ou flèche verte','Реверсивный светофор',[[8,5],[32,6],[37,5]],['','',''],['','',''],['Oui, sur la voie voisine seulement','Non','Oui'],
+ 'Trois photos presque identiques : un camion devant toi et des feux carrés au-dessus de la route. Regarde d\'abord la couleur des feux, puis le panneau bleu à droite.',
+ `La voie réversible est bordée des deux côtés par la double ligne discontinue <b>1.9</b>. Le feu au-dessus dit si tu peux y entrer.<br>Première photo : feux <b>éteints</b>. Entre toi et la voie voisine, la ligne est <b>simple</b> (1.5) : la voie voisine n'est pas la voie réversible. Tu peux t'y rabattre, pas plus loin.<br>Deuxième photo : <b>croix rouge</b> et panneau bleu 5.8 (flèches vers le haut et vers le bas). La voie voisine est la voie réversible, et elle est fermée.<br>Troisième photo : <b>flèche verte</b>. Tu peux franchir la ligne 1.9 et rouler sur la voie réversible dans ton sens.`,
+ `Croix rouge ou feu éteint = voie réversible fermée. Flèche verte = ouverte. Feu éteint : vérifie si la voie voisine est vraiment entre deux lignes 1.9.`,'gen',
+ ['Feux éteints · ligne simple à ta gauche','Croix rouge + panneau 5.8','Flèche verte']),
 T_('niveau','Stationner ou s\'arrêter près d\'un passage à niveau','Стоянка / остановка',[[11,12],[29,12]],['стоянки','остановки'],['stationnement','arrêt'],['Les deux','Aucun'],
  'Même endroit, même distance (40 m). Un seul mot change dans la question.',
  `<b>Стоянка</b> (stationnement) : interdite sur le passage à niveau et à moins de 50 m. Les deux véhicules sont à moins de 50 m : les deux sont en faute.<br><b>Остановка</b> (arrêt) : interdite seulement sur le passage à niveau lui-même. Les deux sont avant : personne n'est en faute.`,
@@ -1240,7 +1251,7 @@ const markW=(t,w)=>w?esc(t).replace(esc(w),`<mark class="trw">${esc(w)}</mark>`)
 function trapCard(p){const ks=p.q.map(trapK);
  return`<div class="trap" id="tr-${p.id}"><h3>${esc(p.name)}<em class="ru">${esc(p.ru)}</em></h3><p class="trsub">${esc(p.diff)}</p>
  <div class="tw2">${ks.map((k,j)=>{const q=Q[k];return`<div class="tcol"><span class="tlab">Billet ${q.t} · Q${q.n}</span>
-  ${q.i?`<img class="timg" data-t="${q.t}" data-i="${esc(q.i)}" alt="Image de la question">`:''}
+  ${q.i?`<img class="timg" data-t="${q.t}" data-i="${esc(q.i)}" alt="Image de la question">`:''}${p.cap&&p.cap[j]?`<p class="tcap"><span>${j+1}</span>${esc(p.cap[j])}</p>`:''}
   <p class="tq">${markW(q.q,p.w[j])}</p><p class="fr tfr">${markW(q.fq,p.fw[j])}</p>
   <div class="tans"><b>${esc(p.ans[j])}</b><span>${esc(q.a[q.c])}</span></div></div>`}).join('')}</div>
  <div class="trtip"><p>${p.tip}</p><p class="trmemo"><b>Pour retenir :</b> ${p.memo}</p></div>
