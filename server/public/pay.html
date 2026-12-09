@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ПДД by Azmo — полная версия</title>
+<link rel="icon" href="/static/icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#140E20;color:#f3eefb;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;gap:12px}header img{width:54px;height:54px;border-radius:13px}header b{display:block;font-size:20px}header small{color:#bfb3d4}
+.lg{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.lg button{background:#24193A;color:#e6dcf7;border:1.5px solid #3a2d55;border-radius:10px;padding:6px 10px;font-size:14px;cursor:pointer}.lg button.on{border-color:#FFB23E;color:#FFC861}
+h1{font-size:24px;margin:10px 0 6px;color:#FFC861}p{margin:8px 0}.mut{color:#bfb3d4;font-size:14px}
+.card{background:#1A1228;border:1.5px solid #2e2245;border-radius:18px;padding:16px;margin:14px 0}
+.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#24193A;border:2px solid #3a2d55;border-radius:16px;padding:14px;color:inherit;cursor:pointer;font-size:16px;margin:8px 0}
+.o.on{border-color:#FFB23E;background:#2e2045}.o b{display:block;font-size:17px}.o small{display:block;color:#c9bde0;font-size:13px}.o .pr{margin-left:auto;font-weight:700;font-size:18px;white-space:nowrap}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #7d6c9c;flex:none}.o.on .rd{border:6px solid #FFB23E}
+.tag{display:inline-block;background:#FFB23E;color:#1A1228;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+input{width:100%;font-size:17px;padding:13px;border-radius:12px;border:1.5px solid #5a4a78;background:#120c1d;color:#fff;margin:6px 0}
+.b{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;cursor:pointer;background:#FFB23E;color:#1A1228;margin-top:8px}.b[disabled]{opacity:.55}
+.g{background:none;color:#e6dcf7;border:1.5px solid #5a4a78;font-size:15px;padding:12px}
+.nt{background:#3a1d2a;color:#ffd5df;border-radius:12px;padding:10px 12px;font-size:14px}.ok{background:#173a24;color:#c9f5d6;border-radius:12px;padding:12px;font-weight:600}
+footer{margin-top:26px;color:#9d92b3;font-size:13px}footer a{color:#bfb3d4}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/static/icon.png" alt=""><div><b>ПДД by Azmo</b><small id="tag"></small></div></header>
+<div class="lg" id="lg"></div>
+<h1 id="h"></h1>
+<p id="sub"></p>
+<div id="msg"></div>
+
+<section class="card" id="sLogin">
+  <p id="tLogin"></p>
+  <input id="em" type="email" inputmode="email" autocomplete="email">
+  <button class="b" id="send"></button>
+  <div id="codeBox" class="hide"><p class="mut" id="tSent"></p><input id="co" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="b" id="ver"></button></div>
+</section>
+
+<section class="card hide" id="sPlans">
+  <p id="who" class="mut"></p>
+  <div id="state"></div>
+  <div id="plans"></div>
+  <button class="b" id="pay"></button>
+  <p class="mut" id="cards" style="text-align:center"></p>
+  <p class="mut" id="once"></p>
+  <button class="b g" id="out"></button>
+</section>
+
+<section class="card" id="how"><p id="tHow"></p></section>
+
+<footer>
+  <p id="legal"></p>
+  <p>{{SELLER_STATUS}} {{SELLER_NAME}} · ИНН {{SELLER_INN}} · <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+  <p><a id="lOffer" href="/legal/offer"></a> · <a id="lTerms" href="/legal/terms"></a> · <a id="lPriv" href="/legal/privacy"></a></p>
+</footer>
+</main>
+<script>
+(function(){
+const PR={m1:{{PRICE_M1}},m3:{{PRICE_M3}},life:{{PRICE_LIFE}}};
+const L={
+ru:{n:'Русский',tag:'Подготовка к теоретическому экзамену ПДД',h:'Полная версия',sub:'Все 40 билетов, все темы, экзамены в реальных условиях, ловушки и анализ ошибок. На русском и с переводом на 12 языков.',login:'Войди по e-mail. Используй тот же адрес в приложении, чтобы открыть полную версию.',email:'Твой e-mail',send:'Получить код',sent:'Код отправлен. Проверь почту (и папку «Спам»).',code:'Код из 6 цифр',ver:'Войти',m1:'1 месяц',m3:'3 месяца',life:'Навсегда',m3t:'Выбирают чаще всего',pm:'в месяц',lifet:'Разовая оплата',pay:'Оплатить картой',cards:'Мир, Visa, Mastercard, СБП',once:'Разовая оплата за выбранный срок, без автопродления. Если доступ уже активен, срок добавляется к текущему.',out:'Выйти',who:'Аккаунт: #',on:'Полная версия активна',until:'до #',lifeon:'Доступ навсегда',paid:'Оплата прошла. Открой приложение и войди с этим e-mail («У меня уже есть аккаунт»).',wait:'Проверяем оплату…',err:'Произошла ошибка. Попробуй ещё раз.',bad:'Неверный или устаревший код.',how:'Как это работает: 1) войди по e-mail; 2) выбери срок и оплати картой; 3) в приложении нажми «У меня уже есть аккаунт» и войди с тем же e-mail.',legal:'Частное независимое приложение, разработано в Швейцарии. Не связано с полицией, госорганами или государственными организациями.',offer:'Публичная оферта',terms:'Условия использования',priv:'Конфиденциальность'},
+uz:{n:'Oʻzbekcha',tag:'Rossiya YHQ nazariy imtihoniga tayyorgarlik',h:'Toʻliq versiya',sub:'Barcha 40 ta bilet, barcha mavzular, haqiqiy sharoitdagi imtihonlar, tuzoqlar va xatolar tahlili. Rus tilida, oʻzbekcha tarjima bilan.',login:'E-pochta orqali kiring. Toʻliq versiyani ochish uchun ilovada ham shu manzildan foydalaning.',email:'E-pochtangiz',send:'Kod olish',sent:'Kod yuborildi. Pochtangizni (va «Spam» jildini) tekshiring.',code:'6 xonali kod',ver:'Kirish',m1:'1 oy',m3:'3 oy',life:'Umrbod',m3t:'Eng koʻp tanlanadi',pm:'oyiga',lifet:'Bir martalik toʻlov',pay:'Karta bilan toʻlash',cards:'Mir, Visa, Mastercard, SBP',once:'Tanlangan muddat uchun bir martalik toʻlov, avtomatik yangilanishsiz. Agar kirish allaqachon faol boʻlsa, muddat qoʻshiladi.',out:'Chiqish',who:'Akkaunt: #',on:'Toʻliq versiya faol',until:'# gacha',lifeon:'Umrbod foydalanish',paid:'Toʻlov qabul qilindi. Ilovani oching va shu e-pochta bilan kiring («Menda akkaunt bor»).',wait:'Toʻlov tekshirilmoqda…',err:'Xatolik yuz berdi. Qayta urinib koʻring.',bad:'Kod notoʻgʻri yoki muddati oʻtgan.',how:'Qanday ishlaydi: 1) e-pochta orqali kiring; 2) muddatni tanlab, karta bilan toʻlang; 3) ilovada «Menda akkaunt bor» tugmasini bosib, shu e-pochta bilan kiring.',legal:'Shveytsariyada yaratilgan xususiy, mustaqil ilova. Politsiya, maʼmuriyat yoki biror davlat tashkiloti bilan aloqasi yoʻq.',offer:'Ommaviy oferta',terms:'Foydalanish shartlari',priv:'Maxfiylik'},
+tg:{n:'Тоҷикӣ',tag:'Тайёрӣ ба имтиҳони назариявии ҚҲР-и Русия',h:'Версияи пурра',sub:'Ҳамаи 40 билет, ҳамаи мавзӯъҳо, имтиҳонҳо дар шароити воқеӣ, домҳо ва таҳлили хатоҳо. Бо забони русӣ ва тарҷумаи тоҷикӣ.',login:'Бо e-mail ворид шав. Барои кушодани версияи пурра дар барнома низ ҳамин суроғаро истифода бар.',email:'E-mail-и ту',send:'Гирифтани код',sent:'Код фиристода шуд. Почтаатро (ва папкаи «Спам»-ро) бин.',code:'Коди 6-рақама',ver:'Ворид шудан',m1:'1 моҳ',m3:'3 моҳ',life:'Доимӣ',m3t:'Бештар интихобшаванда',pm:'дар як моҳ',lifet:'Пардохти яккарата',pay:'Пардохт бо корт',cards:'Мир, Visa, Mastercard, СБП',once:'Пардохти яккарата барои мӯҳлати интихобшуда, бе тамдиди худкор. Агар дастрасӣ фаъол бошад, мӯҳлат илова мешавад.',out:'Баромадан',who:'Аккаунт: #',on:'Версияи пурра фаъол аст',until:'то #',lifeon:'Дастрасии доимӣ',paid:'Пардохт қабул шуд. Барномаро кушо ва бо ҳамин e-mail ворид шав («Ман аллакай аккаунт дорам»).',wait:'Пардохт санҷида мешавад…',err:'Хатогӣ рух дод. Боз кӯшиш кун.',bad:'Код нодуруст ё кӯҳна аст.',how:'Чӣ тавр кор мекунад: 1) бо e-mail ворид шав; 2) мӯҳлатро интихоб карда, бо корт пардохт кун; 3) дар барнома «Ман аллакай аккаунт дорам»-ро пахш карда, бо ҳамон e-mail ворид шав.',legal:'Барномаи хусусӣ ва мустақил, ки дар Швейтсария сохта шудааст. Бо полиса, маъмурият ё ягон ташкилоти давлатӣ алоқа надорад.',offer:'Офертаи оммавӣ',terms:'Шартҳои истифода',priv:'Махфият'},
+ky:{n:'Кыргызча',tag:'Россиянын ЖКЭ теориялык сынагына даярдык',h:'Толук версия',sub:'Бардык 40 билет, бардык темалар, чыныгы шарттагы сынактар, тузактар жана каталарды талдоо. Орусча жана кыргызча котормосу менен.',login:'E-mail аркылуу кир. Толук версияны ачуу үчүн тиркемеде да ушул даректи колдон.',email:'E-mail дарегиң',send:'Код алуу',sent:'Код жөнөтүлдү. Почтаңды (жана «Спам» папкасын) текшер.',code:'6 сандан турган код',ver:'Кирүү',m1:'1 ай',m3:'3 ай',life:'Түбөлүк',m3t:'Эң көп тандалган',pm:'айына',lifet:'Бир жолку төлөм',pay:'Карта менен төлөө',cards:'Мир, Visa, Mastercard, СБП',once:'Тандалган мөөнөт үчүн бир жолку төлөм, автоматтык узартуусуз. Эгер жеткиликтүүлүк иштеп жатса, мөөнөт кошулат.',out:'Чыгуу',who:'Аккаунт: #',on:'Толук версия иштеп жатат',until:'# чейин',lifeon:'Түбөлүк жеткиликтүүлүк',paid:'Төлөм кабыл алынды. Тиркемени ачып, ушул e-mail менен кир («Менде аккаунт бар»).',wait:'Төлөм текшерилүүдө…',err:'Ката кетти. Кайра аракет кыл.',bad:'Код туура эмес же мөөнөтү бүткөн.',how:'Кантип иштейт: 1) e-mail аркылуу кир; 2) мөөнөттү тандап, карта менен төлө; 3) тиркемеде «Менде аккаунт бар» баскычын басып, ошол эле e-mail менен кир.',legal:'Швейцарияда жасалган жеке, көз карандысыз тиркеме. Полиция, администрация же мамлекеттик мекемелер менен байланышы жок.',offer:'Ачык оферта',terms:'Колдонуу шарттары',priv:'Купуялык'},
+kk:{n:'Қазақша',tag:'Ресей ЖЖЕ теориялық емтиханына дайындық',h:'Толық нұсқа',sub:'Барлық 40 билет, барлық тақырып, нақты жағдайдағы емтихандар, тұзақтар және қателерді талдау. Орысша және қазақша аудармасымен.',login:'E-mail арқылы кір. Толық нұсқаны ашу үшін қосымшада да осы мекенжайды қолдан.',email:'E-mail поштаң',send:'Код алу',sent:'Код жіберілді. Поштаңды (және «Спам» қалтасын) тексер.',code:'6 таңбалы код',ver:'Кіру',m1:'1 ай',m3:'3 ай',life:'Мәңгілік',m3t:'Ең көп таңдалатын',pm:'айына',lifet:'Бір реттік төлем',pay:'Картамен төлеу',cards:'Мир, Visa, Mastercard, СБП',once:'Таңдалған мерзімге бір реттік төлем, автоматты жаңартусыз. Қолжетімділік қосулы болса, мерзім қосылады.',out:'Шығу',who:'Аккаунт: #',on:'Толық нұсқа қосулы',until:'# дейін',lifeon:'Мәңгілік қолжетімділік',paid:'Төлем қабылданды. Қосымшаны ашып, осы e-mail арқылы кір («Менде аккаунт бар»).',wait:'Төлем тексерілуде…',err:'Қате шықты. Қайталап көр.',bad:'Код қате немесе мерзімі өткен.',how:'Қалай жұмыс істейді: 1) e-mail арқылы кір; 2) мерзімді таңдап, картамен төле; 3) қосымшада «Менде аккаунт бар» батырмасын басып, сол e-mail арқылы кір.',legal:'Швейцарияда жасалған жеке, тәуелсіз қосымша. Полициямен, әкімшілікпен немесе мемлекеттік ұйымдармен байланысы жоқ.',offer:'Жария оферта',terms:'Пайдалану шарттары',priv:'Құпиялылық'},
+en:{n:'English',tag:'Prepare for the Russian driving theory test',h:'Full version',sub:'All 40 tickets, every topic, exams in real conditions, traps and mistake analysis. In Russian, with translations into 12 languages.',login:'Sign in with your e-mail. Use the same address in the app to unlock the full version.',email:'Your e-mail',send:'Get a code',sent:'Code sent. Check your e-mail (and spam).',code:'6-digit code',ver:'Sign in',m1:'1 month',m3:'3 months',life:'Lifetime',m3t:'Most popular',pm:'per month',lifet:'One-time payment',pay:'Pay by card',cards:'Mir, Visa, Mastercard, SBP',once:'One-time payment for the chosen period, no automatic renewal. If access is already active, the time is added.',out:'Log out',who:'Account: #',on:'Full version active',until:'until #',lifeon:'Lifetime access',paid:'Payment received. Open the app and sign in with this e-mail (“I already have an account”).',wait:'Checking the payment…',err:'Something went wrong. Try again.',bad:'Wrong or expired code.',how:'How it works: 1) sign in with your e-mail; 2) choose a period and pay by card; 3) in the app, tap “I already have an account” and sign in with the same e-mail.',legal:'Private, independent app made in Switzerland. Not affiliated with the police, the administration or any public body.',offer:'Public offer',terms:'Terms of use',priv:'Privacy'},
+fr:{n:'Français',tag:'Préparation à l’examen théorique du code de la route russe',h:'Version complète',sub:'Les 40 billets, tous les thèmes, les examens en conditions réelles, les pièges et l’analyse des erreurs. En russe, avec traduction en 12 langues.',login:'Connecte-toi avec ton e-mail. Utilise la même adresse dans l’appli pour débloquer la version complète.',email:'Ton e-mail',send:'Recevoir un code',sent:'Code envoyé. Regarde tes e-mails (et les spams).',code:'Code à 6 chiffres',ver:'Se connecter',m1:'1 mois',m3:'3 mois',life:'À vie',m3t:'Le plus choisi',pm:'par mois',lifet:'Paiement unique',pay:'Payer par carte',cards:'Mir, Visa, Mastercard, СБП',once:'Paiement unique pour la durée choisie, sans renouvellement automatique. Si l’accès est déjà actif, la durée s’ajoute.',out:'Se déconnecter',who:'Compte : #',on:'Version complète active',until:'jusqu’au #',lifeon:'Accès à vie',paid:'Paiement reçu. Ouvre l’appli et connecte-toi avec cet e-mail (« J’ai déjà un compte »).',wait:'Vérification du paiement…',err:'Une erreur est survenue. Réessaie.',bad:'Code incorrect ou expiré.',how:'Comment ça marche : 1) connecte-toi avec ton e-mail ; 2) choisis une durée et paie par carte ; 3) dans l’appli, touche « J’ai déjà un compte » et connecte-toi avec le même e-mail.',legal:'Appli privée et indépendante, éditée en Suisse. Sans lien avec la police, l’administration ou un organisme public.',offer:'Offre publique',terms:'Conditions d’utilisation',priv:'Confidentialité'}};
+const $=s=>document.getElementById(s),ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+let lang=(new URLSearchParams(location.search).get('l')||ls.g('pay-l')||(navigator.language||'ru').slice(0,2)).toLowerCase();if(!L[lang])lang='ru';
+let sel='m3',me=null;const t=(k,a)=>{let s=(L[lang][k]!=null?L[lang][k]:L.ru[k]);return a!=null?s.replace('#',a):s};
+async function api(p,b,m){const tok=ls.g('pay-tok');const r=await fetch(p,{method:m||(b?'POST':'GET'),headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error('x'),{status:r.status});return j}
+const msg=(s,ok)=>{$('msg').innerHTML=s?`<p class="${ok?'ok':'nt'}">${s}</p>`:''};
+function paint(){document.documentElement.lang=lang;
+  $('lg').innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" class="${k===lang?'on':''}">${L[k].n}</button>`).join('');
+  $('lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;ls.s('pay-l',lang);paint()});
+  ['tag','h','sub'].forEach(k=>$(k).textContent=t(k));$('tLogin').textContent=t('login');$('em').placeholder=t('email');$('send').textContent=t('send');
+  $('tSent').textContent=t('sent');$('co').placeholder=t('code');$('ver').textContent=t('ver');$('pay').textContent=t('pay');$('cards').textContent=t('cards');
+  $('once').textContent=t('once');$('out').textContent=t('out');$('tHow').textContent=t('how');$('legal').textContent=t('legal');
+  $('lOffer').textContent=t('offer');$('lTerms').textContent=t('terms');$('lPriv').textContent=t('priv');
+  ['lOffer','lTerms','lPriv'].forEach(i=>$(i).href=$(i).href.split('?')[0]+'?l='+lang);
+  const sub=p=>p==='m3'?Math.round(PR.m3/3)+' ₽ '+t('pm'):p==='life'?t('lifet'):'';
+  $('plans').innerHTML=['m3','m1','life'].map(p=>`<button class="o ${p===sel?'on':''}" data-p="${p}"><span class="rd"></span><span><b>${t(p)}${p==='m3'?`<span class="tag">${t('m3t')}</span>`:''}</b><small>${sub(p)}</small></span><span class="pr">${PR[p]} ₽</span></button>`).join('');
+  $('plans').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sel=b.dataset.p;paint()});
+  const logged=!!ls.g('pay-tok');$('sLogin').classList.toggle('hide',logged);$('sPlans').classList.toggle('hide',!logged);
+  if(me){$('who').textContent=t('who',me.email);const act=me.life||me.until>Date.now();
+    $('state').innerHTML=act?`<p class="ok">${t('on')} · ${me.life?t('lifeon'):t('until',new Date(me.until).toLocaleDateString(lang))}</p>`:'';
+    $('pay').classList.toggle('hide',!!me.life);$('plans').classList.toggle('hide',!!me.life)}}
+async function load(){if(!ls.g('pay-tok'))return paint();try{me=await api('/api/me')}catch(e){if(e.status===401){ls.d('pay-tok');me=null}}paint()}
+$('send').onclick=async()=>{const e=$('em').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return msg(t('email'));$('send').disabled=true;
+  try{await api('/api/login',{email:e,lang});$('codeBox').classList.remove('hide');msg('');$('co').focus()}catch(x){msg(t('err'))}$('send').disabled=false};
+$('ver').onclick=async()=>{$('ver').disabled=true;try{const j=await api('/api/verify',{email:$('em').value.trim(),code:$('co').value});ls.s('pay-tok',j.token);msg('');await load()}catch(x){msg(x.status===400?t('bad'):t('err'))}$('ver').disabled=false};
+$('pay').onclick=async()=>{$('pay').disabled=true;try{const j=await api('/api/pay',{plan:sel,lang,back:location.origin+'/pay?l='+lang});location.href=j.url}catch(x){msg(t('err'));$('pay').disabled=false}};
+$('out').onclick=async()=>{try{await api('/api/logout',{})}catch(e){}ls.d('pay-tok');me=null;paint()};
+paint();
+if(/[?&]paid=1/.test(location.search)&&ls.g('pay-tok')){msg(t('wait'),1);let n=0;const poll=async()=>{await load();if(me&&(me.life||me.until>Date.now())){msg(t('paid'),1)}else if(++n<12)setTimeout(poll,2500)};poll()}
+else load();
+})();
+</script>
+</body>
+</html>

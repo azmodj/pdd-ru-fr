@@ -1,0 +1,4 @@
+.env
+*.sqlite*
+*.p8
+node_modules/

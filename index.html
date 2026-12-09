@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="ПДД by Azmo">
 <meta name="theme-color" content="#140E20">
 <style>
-/* VOICE: sobre, pratique, comme un terminal d'examen du ГИБДД
+/* VOICE: sobre, pratique, comme un terminal d'examen
    IDEA: la plaque de panneau routier russe — bleu de signalisation, bord blanc, chiffres nets
    PICTURE: la carte-question elle-même (image, question, réponses) en haut de l'écran
    COLOUR and TYPE: blanc, bleu panneau #1b4f9c, rouge #d7261e pour les fautes, vert pour les bonnes; PT Sans (cyrillique) + PT Sans Narrow
@@ -603,6 +603,9 @@ body:has(.hero2) .top{padding-top:clamp(118px,34vw,190px)}
 body.ru0 .ru,body.ru0 .hru,body.ru0 .bub i,body.ru0 .cb em,body.ru0 .fr,body.ru0 .frbtn,body.ru0 #tipfr,body.ru0 #tipb,body.ru0 .shfr,
 body.ru0 .kw,body.ru0 #lexbtn,body.ru0 [data-go="vocab"],body.ru0 [data-go="lexique"],body.ru0 #tq2,body.ru0 .mres.ok .mru,body.ru0 .mres .mru2,body.ru0 .sheet.g small{display:none!important}
 body.ru0 .gt h1{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(26px,8vw,44px)}
+.tk.lk,.tile.lk{position:relative}.tk.lk{opacity:.62}
+.tk.lk::after,.tile.lk::after{content:"";position:absolute;top:5px;left:5px;width:18px;height:18px;border-radius:6px;background:#1A1228 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10' width='14' height='11' rx='2' fill='%23FFB23E'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3' fill='none' stroke='%23FFB23E' stroke-width='2.4'/%3E%3C/svg%3E") center/13px no-repeat}
+.tile.lk::after{top:8px;left:8px;width:24px;height:24px;background-size:16px}
 </style>
 </head>
 <body>
@@ -614,6 +617,7 @@ body.ru0 .gt h1{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(26px,8vw,44p
   <button class="tbtn" id="lexbtn">Lexique</button>
   <button class="tbtn" id="sndbtn"></button>
 </header>
+<script src="pro.js"></script>
 <main id="app"><p class="note">Chargement des 800 questions…</p></main>
 <script>
 {
@@ -631,7 +635,7 @@ const LFILE={ru:'ru.json',en:'e.json',zh:'zh.json',ar:'ar.json',kk:'kk.json',tg:
 const LANGS=Object.fromEntries(Object.entries(LDEF).filter(([k])=>k==='fr'||LFILE[k]).map(([k,v])=>[k,v[0]]));
 const GLOBE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 /* version russe (lien « ?ru ») : tout en russe par défaut, sans traduction ; la langue choisie y est gardée à part */
-const BASE=/[?&]ru\b/.test(location.search)?'ru':'fr',LKEY=BASE==='ru'?'pdd-lang-ru':'pdd-lang';
+const BASE=/[?&]ru\b/.test(location.search)?'ru':(window.AZPRO&&AZPRO.native&&LANGS[AZPRO.lang()]?AZPRO.lang():'fr'),LKEY=BASE==='ru'?'pdd-lang-ru':'pdd-lang';
 const LANG=LANGS[localStorage.getItem(LKEY)]?localStorage.getItem(LKEY):BASE,RU0=LANG==='ru';
 if(RU0){document.body.classList.add('ru0');document.documentElement.lang='ru';app.innerHTML='<p class="note">Загрузка 800 вопросов…</p>'}
 {const lb=$('#langbtn');lb.innerHTML=GLOBE+`<span class="fl">${LDEF[LANG][1]}</span>${LDEF[LANG][0]}`;lb.onclick=e=>{e.stopPropagation();let m=$('.langmenu');if(m){m.remove();return}
@@ -789,7 +793,7 @@ home(){S={view:'home'};const s=stats(),vk=Object.keys(st.v).length,nf=Object.key
   ${Object.keys(st.p).length?`<div class="pend" aria-label="Billets à terminer">${Object.keys(st.p).sort((a,b)=>a-b).map(t=>`<button data-rt="${t}">Billet ${t} · ${Object.keys(st.p[t].ans).length}/20</button>`).join('')}</div>`:''}
   ${flashMsg?`<p class="note" style="color:var(--red)">${esc(flashMsg)}</p>`:''}
   <div class="tiles">
-   ${tile('exam','#8C4558','Examen','Экзамен','Comme au ГИБДД','exam')}
+   ${tile('exam','#8C4558','Examen','Экзамен','Conditions réelles d\'examen','exam')}
    ${tile('tickets','#2E6B55','Billets','Билеты','40 billets de 20 questions','tickets')}
    ${tile('topics','#2D4F86','Thèmes','Темы','Entraînement en billets','topics')}
    ${tile('errors','#8A5A2B','Erreurs ('+err+')','Ошибки',err?'À revoir':'Aucune pour l\'instant','errors')}
@@ -798,7 +802,7 @@ home(){S={view:'home'};const s=stats(),vk=Object.keys(st.v).length,nf=Object.key
   <div class="tiles sq">
    ${sq('traps','img/ui/carre-pieges','#FF9A2E','Pièges','Вопросы-ловушки',TRAPS.length+' paires · '+TRAP_IDX().length+' questions')}
    ${sq('ana','img/ui/carre-ana','#FF4F7B','Mon analyse','Мой анализ','Points forts et faibles')}
-   ${sq('texam','img/ui/carre-texam','#3FA9FF','Examen par thème','Экзамен по темам','Comme au ГИБДД')}
+   ${sq('texam','img/ui/carre-texam','#3FA9FF','Examen par thème','Экзамен по темам','Conditions réelles d\'examen')}
    ${sq('fav','img/ui/carre-fav','#F2B705','Favoris','Избранное',nf?nf+' question'+(nf>1?'s':''):'Touche l\'étoile ☆')}
    ${sq('vocab','img/ui/carre-vocab','#B06CFF','Vocabulaire','Словарный тест',G.length+' mots · '+vk+' travaillés')}
    ${sq('marathon','img/ui/carre-marathon','#33D6E0','Marathon','Марафон','Les 800 questions mélangées')}
@@ -838,14 +842,14 @@ topics(){S={view:'topics'};const L=THEMES();
     return`<button class="row" data-th="${esc(T.id)}">${thIco(T.id)}<span><b>${esc(T.name)}</b><em class="ru">${esc(T.ru)}</em><small>${T.list.length} questions · ${bt.length} billet${bt.length>1?'s':''}${ok?` · <span style="color:var(--grn)">${ok} sans faute</span>`:''}${go?` · <span style="color:#e07b00">${go} à terminer</span>`:''}</small></span></button>`};
   app.innerHTML=`<div class="guide">${PORT('vera-voiture','Vera, policière')}<div class="gt"><h1>Thèmes · entraînement</h1></div></div><p class="sub">Темы. Chaque thème est découpé en billets de 20 questions environ. Correction et explication après chaque réponse, sans chrono.</p>
   <div class="rows"><button class="row trrow">${icoImg('pieges')}<span><b>Pièges</b><em class="ru">Вопросы-ловушки</em><small>${TRAPS.length} paires · ${TRAP_IDX().length} questions</small></span></button>${L.filter(T=>T.id==='PAN'||T.id==='CARR'||T.id==='FREIN'||T.id==='TUN').map(row).join('')}${L.filter(T=>T.id==='FINE'||T.id==='REG'||T.id==='ROUTE'||T.id==='TURN'||T.id==='REV').map(row).join('')}</div>
-  <h2>Par type de question</h2><p class="sub" style="margin-top:0">Toutes les questions sans image (idéal pour le vocabulaire), puis toutes celles avec image, en billets de 20 dans l'ordre officiel. Un billet pas terminé reprend là où tu t'es arrêté.</p><div class="rows">${L.filter(T=>T.id==='NOIMG'||T.id==='IMG').map(row).join('')}</div>
-  <h2>Thèmes officiels</h2><div class="rows">${L.filter(T=>!['PAN','CARR','FREIN','TUN','FINE','REG','ROUTE','TURN','REV','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
+  <h2>Par type de question</h2><p class="sub" style="margin-top:0">Toutes les questions sans image (idéal pour le vocabulaire), puis toutes celles avec image, en billets de 20 dans l'ordre des billets. Un billet pas terminé reprend là où tu t'es arrêté.</p><div class="rows">${L.filter(T=>T.id==='NOIMG'||T.id==='IMG').map(row).join('')}</div>
+  <h2>Thèmes du programme</h2><div class="rows">${L.filter(T=>!['PAN','CARR','FREIN','TUN','FINE','REG','ROUTE','TURN','REV','NOIMG','IMG'].includes(T.id)).map(row).join('')}</div>
   <p class="note">Pour te tester sans correction, va dans <button class="tbtn" id="gotex" style="color:var(--fr);border-color:var(--fr);min-height:32px">Thèmes · examen</button></p>`;
   app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{render.theme(b.dataset.th);scrollTo(0,0)});
   {const tb=app.querySelector(".trrow");if(tb)tb.onclick=()=>{render.traps();scrollTo(0,0)}}
   $('#gotex').onclick=()=>{render.texam();scrollTo(0,0)}},
 theme(id){const T=THEMES().find(x=>x.id===id);if(!T)return render.topics();S={view:'theme',id};const bt=themeTickets(T.list);
-  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'||id==='CARR'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}${id==='PAN'?', classées par famille de panneaux.':id==='CARR'||id==='FREIN'||id==='TUN'?', groupées par jumelles.':', dans l\'ordre des billets officiels.'}</p>
+  app.innerHTML=`<div class="guide">${PORT(id==='FINE'?'alina-menottes':id==='REG'?'alina-buste':id==='Проезд перекрестков'||id==='CARR'?'vera-schema':'vera-panneau',id==='REG'||id==='FINE'?'Alina, policière':'Vera, policière')}<div class="gt"><h1>${esc(T.name)}</h1></div></div><p class="sub"><em class="ru">${esc(T.ru)}</em> ${T.list.length} questions en ${bt.length} billet${bt.length>1?'s':''}${id==='PAN'?', classées par famille de panneaux.':id==='CARR'||id==='FREIN'||id==='TUN'?', groupées par jumelles.':', dans l\'ordre des billets.'}</p>
   ${id==='PAN'?PAN_TIP:id==='CARR'?CARR_TIP:id==='FREIN'?FREIN_TIP:id==='TUN'?TUN_TIP:id==='ROUTE'?ROUTE_TIP:id==='TURN'?TURN_TIP:id==='REV'?REV_TIP:id==='FINE'?FINE_TIP:''}  <p class="legend"><span style="--c:var(--amber)">Commencé, à terminer</span><span style="--c:var(--grn)">Dernier passage sans faute</span><span style="--c:var(--red)">Dernier passage avec fautes</span></p>
   <div class="grid">${bt.map((l,b)=>{const key=T.id+'|'+b,r=st.tt[key],p=st.tp[key];const cls=p?'go':r?(r.last===0?'ok':'ko'):'';const low=p?`${Object.keys(p.ans).length}/${l.length}`:r?`${l.length-r.last}/${l.length}`:`${l.length} q.`;return`<button class="tk ${cls}" data-b="${b}" aria-label="Billet ${b+1}">${r?`<i>×${r.n}</i>`:''}${b+1}<small>${low}</small></button>`}).join('')}</div>`;
   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>startThemeTicket(id,+b.dataset.b))},
@@ -868,7 +872,7 @@ ana(){S={view:'ana'};const P=profile(),A=P.all,F=[];
     const wb=P.blk.map((x,i)=>[x,i]).filter(([x])=>x.n>=8).sort((a,b)=>a[0].r-b[0].r)[0];
     if(wb&&wb[0].r<.8)F.push(['b','À l\'examen, ton bloc le plus fragile est « '+GRP[wb[1]]+' » ('+pc(wb[0].r)+'). Deux fautes dans un même bloc suffisent pour échouer.'])}
   if(RU0){}else if(P.fr.n>=20){const u=P.fr.use/P.fr.n;
-    if(u>=.3)F.push(['b','Tu ouvres la traduction française avant de répondre sur '+pc(u)+' des questions. À l\'examen du ГИБДД, ce ne sera pas possible.'+(P.fr.nn>=10?' Sans traduction, tu réussis '+pc(P.fr.rn)+'.':'')+' Entraîne-toi avec le quiz ciblé sans français.']);
+    if(u>=.3)F.push(['b','Tu ouvres la traduction française avant de répondre sur '+pc(u)+' des questions. À l\'examen réel, ce ne sera pas possible.'+(P.fr.nn>=10?' Sans traduction, tu réussis '+pc(P.fr.rn)+'.':'')+' Entraîne-toi avec le quiz ciblé sans français.']);
     else F.push(['g','Tu réponds sans traduction sur '+pc(1-u)+' des questions'+(P.fr.nn>=10?', avec '+pc(P.fr.rn)+' de réussite':'')+'. Bon signe pour l\'examen en russe.'])}
   else F.push(['i','L\'usage du français est mesuré à partir d\'aujourd\'hui : l\'analyse dira bientôt si tu dépends de la traduction.']);
   if(P.rec.n>=30){const d=P.rec.a-P.rec.b;F.push([d>=.05?'g':d<=-.05?'b':'i','Tes 60 dernières réponses : '+pc(P.rec.a)+' (contre '+pc(P.rec.b)+' juste avant). '+(d>=.05?'Tu progresses.':d<=-.05?'Petite baisse : fatigue ou nouveau thème ?':'Niveau stable.')])}
@@ -899,7 +903,7 @@ texam(){S={view:'texam'};const fine=FINE_IDX(),reg=REG_IDX(),route=ROUTE_IDX(),t
   <h2>Marche arrière et demi-tour</h2><p class="sub" style="margin-top:0">Les ${rev.length} questions sur la marche arrière et le demi-tour : arrêts de bus, cours, passagers, carrefours, ponts, tunnels.</p>${REV_TIP}<div class="rows">${item('rv0','REV','Marche arrière · révision','Задний ход и разворот','Correction et explication tout de suite',rev.length)}${item('rv1','REV','Marche arrière · examen','Задний ход и разворот','Tirage au hasard, résultat à la fin',rev.length)}</div>
   <h2>Par type de question</h2><p class="sub" style="margin-top:0">Questions sans image : tout est dans le texte, idéal pour travailler le vocabulaire russe. Questions avec image : panneaux, carrefours, situations à lire sur la photo.</p><div class="rows">${item('n0','TXT','Sans image · révision','Вопросы без картинки','Correction et explication tout de suite',noImg.length)}${item('n1','TXT','Sans image · examen','Вопросы без картинки','Tirage au hasard, résultat à la fin',noImg.length)}${item('i1','IMG','Avec image · examen','Вопросы с картинкой','Tirage au hasard, résultat à la fin',withImg.length)}</div>
   <h2>Regroupements</h2><div class="rows">${TEX.map((x,i)=>item('g'+i,x[1][0],x[0],'',x[1].map(p=>TOP[p]).join(', '),pool(x[1]).length)).join('')}</div>
-  <h2>Thèmes officiels</h2><div class="rows">${th.map((p,i)=>item('t'+i,p,TOP[p],p,'',c[p].length)).join('')}</div>`;
+  <h2>Thèmes du programme</h2><div class="rows">${th.map((p,i)=>item('t'+i,p,TOP[p],p,'',c[p].length)).join('')}</div>`;
   app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const x=b.dataset.x,i=+x.slice(1);
     if(x==='f0')startList(shuffle(fine),'Amendes et retrait de permis','free');else if(x==='f1')startThemeExam(fine,'Amendes et retrait de permis');else if(x==='ro0')startList(shuffle(route),'Voies, chaussées, carrefours','free');else if(x==='ro1')startThemeExam(route,'Voies, chaussées, carrefours');else if(x==='tu0')startList(shuffle(turn),'Virages : quelle trajectoire ?','free');else if(x==='tu1')startThemeExam(turn,'Virages : quelle trajectoire ?');else if(x==='rv0')startList(shuffle(rev),'Marche arrière et demi-tour','free');else if(x==='rv1')startThemeExam(rev,'Marche arrière et demi-tour');else if(x==='n0')startList(shuffle(noImg).slice(0,20),'Sans image','free');else if(x==='n1')startThemeExam(noImg,'Sans image');else if(x==='i1')startThemeExam(withImg,'Avec image');else if(x==='r0')startList(shuffle(reg),'Régulateur','free');else if(x==='r1')startThemeExam(reg,'Régulateur');else if(x[0]==='g')startThemeExam(pool(TEX[i][1]),TEX[i][0]);else startThemeExam(c[th[i]],TOP[th[i]])})},
 traps(){S={view:'traps'};
@@ -969,7 +973,7 @@ function startThemeTicket(id,b){const T=THEMES().find(x=>x.id===id),bt=themeTick
   renderQuiz()}
 function startList(list,title,mode,t){S={view:'quiz',list,title,mode,t,i:0,ans:{},fr:false,vq:null,end:mode==='exam'?Date.now()+20*60e3:0,done:false};renderQuiz();scrollTo(0,0)}
 
-/* ---------- examen façon ГИБДД ----------
+/* ---------- examen en conditions réelles ----------
    20 questions en 4 blocs de 5. Une faute dans un bloc : +5 questions du même bloc (même groupe de thèmes) et +5 min.
    Échec : 2 fautes dans le même bloc, 3 fautes dans les 20 questions, ou une faute dans les questions supplémentaires. */
 /* ---------- analyse du profil ----------
@@ -1814,6 +1818,25 @@ function sndBtn(){const b=document.getElementById('sndbtn');if(!b)return;const o
 document.getElementById('sndbtn').onclick=()=>{SND.set(!SND.on());if(S&&S.view==='recomp')render.recomp()};sndBtn();
 
 
+/* ---------- version gratuite / version complète (pro.js) ----------
+   Gratuit : toute liste qui ne contient que des questions des billets 1 à 3, le défi du jour, le vocabulaire, le lexique,
+   et un examen d'essai. Le reste ouvre l'écran « Version complète ». */
+if(window.AZPRO){const P=AZPRO,free=k=>P.freeTicket(Q[k].t),wall=r=>{P.open('plans',r);return false};
+  const _tk=startTicket;startTicket=function(t,m){if(!P.isPro()&&!P.freeTicket(t))return wall();return _tk.apply(this,arguments)};
+  const _tt=startThemeTicket;startThemeTicket=function(id,b){if(!P.isPro()){const T=THEMES().find(x=>x.id===id),l=T&&themeTickets(T.list)[b];if(!(l&&l.every(free)))return wall()}return _tt.apply(this,arguments)};
+  const _sl=startList;startList=function(list){if(!P.isPro()&&!list.every(free))return wall();return _sl.apply(this,arguments)};
+  const _rx=runExam;runExam=function(){if(!P.isPro()){if(!P.canExam())return wall(P.t('exam'));P.useExam()}return _rx.apply(this,arguments)};
+  const LOCK=new Set(['topics','traps','texam','marathon']);
+  const mark=()=>{const pro=P.isPro();
+    app.querySelectorAll('.tk[data-t]').forEach(b=>b.classList.toggle('lk',!pro&&!P.freeTicket(+b.dataset.t)));
+    app.querySelectorAll('.tile[data-go]').forEach(b=>b.classList.toggle('lk',!pro&&LOCK.has(b.dataset.go)));
+    if(S&&S.view==='home'&&!document.getElementById('azacc')){const c=app.querySelector('.card0'),h=document.createElement('div');h.id='azacc';
+      (c?c.parentNode.insertBefore(h,c):app.appendChild(h));const r=h.attachShadow({mode:'open'});
+      r.innerHTML=`<style>button{display:block;width:100%;margin:10px 0 6px;border:0;border-radius:14px;padding:14px;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer;background:${pro?'#24193A':'#FFB23E'};color:${pro?'#FFC861':'#1A1228'};border:${pro?'1.5px solid #5a4a78':'0'}}p{margin:4px 2px 12px;font:12px/1.35 system-ui,sans-serif;color:#9d92b3}</style><button>${pro?P.t('on'):P.t('title')}</button><p>${P.t('legal')}</p>`;
+      r.querySelector('button').onclick=()=>P.open(pro?'acct':'plans')}};
+  new MutationObserver(mark).observe(app,{childList:true});
+  P.onChange(()=>{if(S&&S.view==='home')render.home();else mark()})}
+
 /* ---------- démarrage ---------- */
 Promise.all([fetch('q.json').then(r=>r.json()),fetch('g.json').then(r=>r.json()),LFILE[LANG]?fetch(LFILE[LANG]).then(r=>r.json()).catch(()=>null):null]).then(([d,g,e])=>{Q=d;G=g;if(RU0)Q.forEach(q=>{delete q.fq;delete q.fa;delete q.fh;q.k=[];q.m=null});if(e)useEnglish(e);checkStreak();render.home()}).catch(()=>{app.innerHTML='<p class="note">Impossible de charger les questions.</p>'});
 if(window.claude&&claude.use){
@@ -1828,7 +1851,7 @@ if(window.claude&&claude.use){
 </script>
 <script>
 {const N=48;
-async function offStat(){const el=document.getElementById('offst');if(!el)return;
+async function offStat(){const el=document.getElementById('offst');if(!el)return;if(window.AZPRO&&AZPRO.native){el.remove();return}
   if(!('serviceWorker' in navigator)||!window.caches){el.textContent='Hors ligne : non pris en charge par ce navigateur.';return}
   try{const c=await caches.open('pdd-offline'),n=(await c.keys()).length;
     if(n>=N){el.textContent='Hors ligne : prêt. Tu peux passer en mode avion.';el.style.color='var(--grn)'}
@@ -1839,7 +1862,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='pdd-update')return;
   const v=window.pddView&&pddView();if(!v||v==='home')return location.reload();
   if(document.querySelector('.updbar'))return;const b=document.createElement('button');b.className='updbar';b.textContent='Nouvelle version disponible — toucher pour mettre à jour';b.onclick=()=>location.reload();document.body.appendChild(b)});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>setTimeout(offStat,800)).catch(()=>{});
+if(!(window.AZPRO&&AZPRO.native)&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(()=>setTimeout(offStat,800)).catch(()=>{});
 }
 </script>
 </body>

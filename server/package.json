@@ -1,0 +1,7 @@
+{
+  "name": "pdd-azmo-server",
+  "private": true,
+  "description": "ПДД by Azmo — comptes, paiement par carte (ЮKassa), vérification des achats Apple",
+  "engines": { "node": ">=22.5" },
+  "scripts": { "start": "node --no-warnings server.js" }
+}

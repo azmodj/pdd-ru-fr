@@ -1,0 +1,123 @@
+# Fiches App Store
+
+Textes à coller dans App Store Connect, langue par langue. Limites respectées : nom et sous-titre 30 caractères, mots-clés 100, texte promotionnel 170. Aucun ne cite le ГИБДД ni un service public. L'ouzbek, le tadjik, le kirghiz et le kazakh n'existent pas comme langues de fiche dans App Store Connect : la fiche russe les nomme dans le texte promotionnel. Remplace `api.pdd-azmo.com` par ton domaine s'il change.
+
+### Russe (langue principale)
+
+| Champ | Texte |
+| --- | --- |
+| Nom | ПДД by Azmo: билеты A и B |
+| Sous-titre | 800 вопросов и перевод |
+| Texte promotionnel | Готовься к теоретическому экзамену на права с переводом на свой язык: узбекский, таджикский, кыргызский, казахский, турецкий и другие. |
+| Mots-clés | пдд,билеты,экзамен,права,вождение,автошкола,теория,дорожные знаки,категория b,тест,правила |
+
+```text
+ПДД by Azmo помогает подготовиться к теоретическому экзамену на права категорий A и B.
+
+• 40 билетов, 800 вопросов с картинками и пояснениями
+• Экзамен в реальных условиях: 20 вопросов, дополнительные вопросы за ошибки, итог в конце
+• Темы: перекрёстки, знаки, разметка, обгон, штрафы и лишение прав, регулировщик
+• Ловушки: пары почти одинаковых вопросов, где всё решает одно слово
+• Анализ ошибок и тест по слабым местам
+• Задание дня, серия дней и награды
+• Работает без интернета
+
+Перевод вопросов и пояснений: английский, французский, испанский, турецкий, китайский, арабский, казахский, таджикский, кыргызский и узбекский. Можно заниматься и полностью на русском.
+
+Бесплатно: билеты 1–3, задание дня, словарь и один пробный экзамен. Полная версия: подписка на 1 или 3 месяца или разовая покупка навсегда.
+
+ПДД by Azmo — частное независимое приложение, разработанное в Швейцарии. Оно не связано с полицией, госорганами или государственными организациями.
+
+Условия использования: https://api.pdd-azmo.com/legal/terms
+Конфиденциальность: https://api.pdd-azmo.com/legal/privacy
+```
+
+### Anglais (Royaume-Uni et États-Unis)
+
+| Champ | Texte |
+| --- | --- |
+| Nom | ПДД by Azmo: Russian Driving |
+| Sous-titre | Theory test in 12 languages |
+| Texte promotionnel | Prepare for the Russian driving theory test in your language: Uzbek, Tajik, Kyrgyz, Kazakh, Turkish, Arabic, Chinese and more. |
+| Mots-clés | russia,driving,theory,test,licence,license,traffic,rules,road signs,exam,russian,pdd |
+
+```text
+ПДД by Azmo helps you prepare for the Russian driving theory test, categories A and B.
+
+• 40 tickets, 800 questions with pictures and explanations
+• Exam in real conditions: 20 questions, extra questions after a mistake, result at the end
+• Topics: intersections, signs, markings, overtaking, fines and licence suspension, traffic controller
+• Traps: pairs of near-identical questions where one word changes the answer
+• Mistake analysis and a quiz on your weak points
+• Daily challenge, streaks and rewards
+• Works offline
+
+Questions and explanations are translated into English, French, Spanish, Turkish, Chinese, Arabic, Kazakh, Tajik, Kyrgyz and Uzbek, with the Russian text always shown.
+
+Free: tickets 1 to 3, the daily challenge, vocabulary and one trial exam. Full version: a 1-month or 3-month subscription, or a one-time lifetime purchase.
+
+ПДД by Azmo is a private, independent app made in Switzerland. It is not affiliated with the police, the administration or any public body.
+
+Terms of use: https://api.pdd-azmo.com/legal/terms
+Privacy: https://api.pdd-azmo.com/legal/privacy
+```
+
+### Français
+
+| Champ | Texte |
+| --- | --- |
+| Nom | ПДД by Azmo : code russe |
+| Sous-titre | Code de la route en 12 langues |
+| Texte promotionnel | Prépare l’examen théorique du permis russe dans ta langue, avec le texte russe toujours affiché et le vocabulaire de la route surligné. |
+| Mots-clés | russie,permis,code de la route,examen,russe,conduire,panneaux,théorie,test,pdd |
+
+```text
+ПДД by Azmo aide à préparer l’examen théorique du permis russe, catégories A et B.
+
+• 40 billets, 800 questions avec images et explications
+• Examen en conditions réelles : 20 questions, questions supplémentaires après une faute, résultat à la fin
+• Thèmes : intersections, panneaux, marquage, dépassement, amendes et retrait de permis, agent de circulation
+• Pièges : paires de questions presque identiques où un seul mot change la réponse
+• Analyse des erreurs et quiz sur les points faibles
+• Défi du jour, séries et récompenses
+• Fonctionne hors ligne
+
+Questions et explications traduites en français, anglais, espagnol, turc, chinois, arabe, kazakh, tadjik, kirghiz et ouzbek, avec le texte russe toujours affiché.
+
+Gratuit : billets 1 à 3, défi du jour, vocabulaire et un examen d’essai. Version complète : abonnement d’1 ou 3 mois, ou achat unique à vie.
+
+ПДД by Azmo est une appli privée et indépendante, éditée en Suisse. Elle n’a aucun lien avec la police, l’administration ou un organisme public.
+
+Conditions d’utilisation : https://api.pdd-azmo.com/legal/terms
+Confidentialité : https://api.pdd-azmo.com/legal/privacy
+```
+
+### Turc
+
+| Champ | Texte |
+| --- | --- |
+| Nom | ПДД by Azmo: Rusya Ehliyet |
+| Sous-titre | Teori sınavı, 12 dilde |
+| Texte promotionnel | Rusya ehliyet teori sınavına kendi dilinde hazırlan: Rusça metin her zaman görünür, trafik kelimeleri vurgulanır. |
+| Mots-clés | rusya,ehliyet,sürücü,sınav,trafik,kurallar,işaretler,teori,test,rusça |
+
+```text
+ПДД by Azmo, Rusya’daki A ve B sınıfı ehliyet teori sınavına hazırlanmana yardım eder.
+
+• 40 bilet, resimli ve açıklamalı 800 soru
+• Gerçek koşullarda sınav: 20 soru, hata sonrası ek sorular, sonuç en sonda
+• Konular: kavşaklar, işaretler, yol çizgileri, sollama, cezalar ve ehliyete el koyma, trafik görevlisi
+• Tuzaklar: tek kelimenin cevabı değiştirdiği neredeyse aynı soru çiftleri
+• Hata analizi ve zayıf noktalarına göre test
+• Günün görevi, seriler ve ödüller
+• İnternetsiz çalışır
+
+Sorular ve açıklamalar Türkçe dahil 10 dile çevrilidir; Rusça metin her zaman görünür.
+
+Ücretsiz: 1–3. biletler, günün görevi, kelime çalışması ve bir deneme sınavı. Tam sürüm: 1 veya 3 aylık abonelik ya da tek seferlik ömür boyu satın alma.
+
+ПДД by Azmo, İsviçre’de geliştirilmiş özel ve bağımsız bir uygulamadır. Polis, idare veya herhangi bir kamu kurumuyla bağlantısı yoktur.
+
+Kullanım koşulları: https://api.pdd-azmo.com/legal/terms
+Gizlilik: https://api.pdd-azmo.com/legal/privacy
+```

@@ -1,0 +1,14 @@
+{
+  "appId": "com.azmo.pdd",
+  "appName": "ПДД by Azmo",
+  "webDir": "www",
+  "backgroundColor": "#160b1f",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#160b1f",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#FFB23E" }
+  }
+}
