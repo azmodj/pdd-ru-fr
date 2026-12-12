@@ -11,7 +11,7 @@ final class Store: NSObject {
         "com.azmo.pdd.w1",
         "com.azmo.pdd.m1",
         "com.azmo.pdd.m3",
-        "ch.azmo.pravalegko.lifetime",
+        "com.azmo.pdd.life",
     ]
 
     weak var web: WKWebView?

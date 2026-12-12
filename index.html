@@ -1837,7 +1837,7 @@ const PLANS=[
   {id:'week',  apple:'com.azmo.pdd.w1',    gp:'pravalegko_week',    rub:199,  fr:'Une semaine'},
   {id:'month', apple:'com.azmo.pdd.m1',   gp:'pravalegko_month',   rub:490,  fr:'Un mois'},
   {id:'3months',apple:'com.azmo.pdd.m3',gp:'pravalegko_3months', rub:990,  fr:'Trois mois', best:1},
-  {id:'life',  apple:'ch.azmo.pravalegko.lifetime',gp:'pravalegko_lifetime',rub:1490, fr:'Accès à vie'}];
+  {id:'life',  apple:'com.azmo.pdd.life',gp:'pravalegko_lifetime',rub:1490, fr:'Accès à vie'}];
 const SKU=p=>OS==='android'?p.gp:p.apple;
 const AK='pdd-acc',FK='pdd-free-th';
 let acc=null;try{acc=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
