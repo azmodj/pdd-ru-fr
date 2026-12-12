@@ -1834,9 +1834,9 @@ const ACCOUNTS=false;
 const LEGAL=ACCOUNTS?SITE:'https://azmodj.github.io/pdd-ru-fr';
 const SRV=(location.protocol.startsWith('http')&&!/github\.io$/.test(location.hostname))?'':SITE;
 const PLANS=[
-  {id:'week',  apple:'ch.azmo.pravalegko.week',    gp:'pravalegko_week',    rub:199,  fr:'Une semaine'},
-  {id:'month', apple:'ch.azmo.pravalegko.month',   gp:'pravalegko_month',   rub:490,  fr:'Un mois'},
-  {id:'3months',apple:'ch.azmo.pravalegko.3months',gp:'pravalegko_3months', rub:990,  fr:'Trois mois', best:1},
+  {id:'week',  apple:'com.azmo.pdd.w1',    gp:'pravalegko_week',    rub:199,  fr:'Une semaine'},
+  {id:'month', apple:'com.azmo.pdd.m1',   gp:'pravalegko_month',   rub:490,  fr:'Un mois'},
+  {id:'3months',apple:'com.azmo.pdd.m3',gp:'pravalegko_3months', rub:990,  fr:'Trois mois', best:1},
   {id:'life',  apple:'ch.azmo.pravalegko.lifetime',gp:'pravalegko_lifetime',rub:1490, fr:'Accès à vie'}];
 const SKU=p=>OS==='android'?p.gp:p.apple;
 const AK='pdd-acc',FK='pdd-free-th';

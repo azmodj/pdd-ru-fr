@@ -8,9 +8,9 @@ import WebKit
 @MainActor
 final class Store: NSObject {
     static let ids = [
-        "ch.azmo.pravalegko.week",
-        "ch.azmo.pravalegko.month",
-        "ch.azmo.pravalegko.3months",
+        "com.azmo.pdd.w1",
+        "com.azmo.pdd.m1",
+        "com.azmo.pdd.m3",
         "ch.azmo.pravalegko.lifetime",
     ]
 
