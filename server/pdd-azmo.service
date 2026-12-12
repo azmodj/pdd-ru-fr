@@ -1,6 +1,6 @@
 # /etc/systemd/system/pdd-azmo.service — démarre le serveur au boot et le relance s'il s'arrête
 [Unit]
-Description=ПДД by Azmo — serveur
+Description=Права Легко — serveur
 After=network.target
 
 [Service]

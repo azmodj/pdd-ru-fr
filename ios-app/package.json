@@ -2,7 +2,7 @@
   "name": "pdd-by-azmo-ios",
   "private": true,
   "version": "1.0.0",
-  "description": "ПДД by Azmo — appli iPhone (Capacitor) construite à partir de la version web du dépôt",
+  "description": "Права Легко — appli iPhone (Capacitor) construite à partir de la version web du dépôt",
   "scripts": {
     "web": "node scripts/copy-web.mjs",
     "setup": "node scripts/copy-web.mjs && npx cap add ios && node scripts/patch-ios.mjs && npx capacitor-assets generate --ios && npx cap sync ios",

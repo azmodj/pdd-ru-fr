@@ -1,4 +1,4 @@
-/* Serveur « ПДД by Azmo » — comptes, paiement par carte (ЮKassa : Mir, Visa, Mastercard, СБП), vérification des achats Apple.
+/* Serveur « Права Легко » — comptes, paiement par carte (ЮKassa : Mir, Visa, Mastercard, СБП), vérification des achats Apple.
    Node.js 22 ou plus récent, sans dépendance externe (node:sqlite, node:crypto, node:tls).
    Démarrage : node --experimental-sqlite server.js   (réglages dans le fichier .env, voir .env.example) */
 'use strict';
@@ -51,7 +51,7 @@ function grant(uid,plan){const u=q('SELECT * FROM users WHERE id=?').get(uid);if
 function smtpSend(to,subject,text){return new Promise((res,rej)=>{const s=CFG.smtp;if(!s.host){console.log('[mail désactivé]',to,subject,text);return res()}
   const sock=tls.connect(s.port,s.host,{servername:s.host});let buf='',step=0;sock.setEncoding('utf8');sock.setTimeout(20000,()=>{sock.destroy();rej(new Error('smtp timeout'))});
   const b64=x=>Buffer.from(x,'utf8').toString('base64');
-  const msg=[`From: ПДД by Azmo <${s.from}>`,`To: <${to}>`,`Subject: =?UTF-8?B?${b64(subject)}?=`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64',
+  const msg=[`From: =?UTF-8?B?${b64('Права Легко')}?= <${s.from}>`,`To: <${to}>`,`Subject: =?UTF-8?B?${b64(subject)}?=`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64',
     `Date: ${new Date().toUTCString()}`,`Message-ID: <${crypto.randomUUID()}@${s.from.split('@')[1]||'localhost'}>`,'',b64(text).replace(/.{76}/g,'$&\r\n'),''].join('\r\n');
   const cmds=[null,'EHLO pdd-azmo','AUTH LOGIN',b64(s.user),b64(s.pass),`MAIL FROM:<${s.from}>`,`RCPT TO:<${to}>`,'DATA',msg+'\r\n.','QUIT'];
   const ok=[220,250,334,334,235,250,250,354,250,221];
@@ -60,22 +60,22 @@ function smtpSend(to,subject,text){return new Promise((res,rej)=>{const s=CFG.sm
       step++;if(step>=cmds.length){sock.end();return res()}sock.write(cmds[step]+'\r\n')}});
   sock.on('error',rej)})}
 const MAIL={
-  ru:['Код для входа: #','Твой код для входа в ПДД by Azmo: #\n\nКод действует 15 минут. Если ты не запрашивал код, просто удали это письмо.'],
-  fr:['Code de connexion : #','Ton code pour te connecter à ПДД by Azmo : #\n\nIl est valable 15 minutes. Si tu n’as rien demandé, ignore cet e-mail.'],
-  en:['Sign-in code: #','Your code to sign in to ПДД by Azmo: #\n\nIt is valid for 15 minutes. If you did not request it, ignore this e-mail.'],
-  uz:['Kirish kodi: #','ПДД by Azmo ga kirish uchun kodingiz: #\n\nKod 15 daqiqa amal qiladi. Agar siz soʻramagan boʻlsangiz, bu xatni oʻchirib tashlang.'],
-  tg:['Коди воридшавӣ: #','Коди ту барои ворид шудан ба ПДД by Azmo: #\n\nКод 15 дақиқа эътибор дорад. Агар ту код напурсида бошӣ, ин номаро нест кун.'],
-  ky:['Кирүү коду: #','ПДД by Azmo тиркемесине кирүү үчүн кодуң: #\n\nКод 15 мүнөт жарактуу. Эгер сен суратпасаң, бул катты өчүрүп сал.'],
-  kk:['Кіру коды: #','ПДД by Azmo-ға кіру кодың: #\n\nКод 15 минут жарамды. Егер сен сұрамасаң, бұл хатты өшіріп таста.'],
-  tr:['Giriş kodu: #','ПДД by Azmo giriş kodun: #\n\nKod 15 dakika geçerlidir. Sen istemediysen bu e-postayı yok say.'],
-  es:['Código de acceso: #','Tu código para entrar en ПДД by Azmo: #\n\nEs válido durante 15 minutos. Si no lo has pedido, ignora este correo.'],
-  zh:['登录验证码：#','你的 ПДД by Azmo 登录验证码：#\n\n验证码 15 分钟内有效。如果不是你本人申请，请忽略此邮件。'],
-  ar:['رمز الدخول: #','رمز دخولك إلى ПДД by Azmo: #\n\nالرمز صالح لمدة 15 دقيقة. إذا لم تطلبه، تجاهل هذه الرسالة.']};
+  ru:['Код для входа: #','Твой код для входа в приложение «Права Легко»: #\n\nКод действует 15 минут. Если ты не запрашивал код, просто удали это письмо.'],
+  fr:['Code de connexion : #','Ton code pour te connecter à Права Легко : #\n\nIl est valable 15 minutes. Si tu n’as rien demandé, ignore cet e-mail.'],
+  en:['Sign-in code: #','Your code to sign in to Права Легко: #\n\nIt is valid for 15 minutes. If you did not request it, ignore this e-mail.'],
+  uz:['Kirish kodi: #','Права Легко ga kirish uchun kodingiz: #\n\nKod 15 daqiqa amal qiladi. Agar siz soʻramagan boʻlsangiz, bu xatni oʻchirib tashlang.'],
+  tg:['Коди воридшавӣ: #','Коди ту барои ворид шудан ба Права Легко: #\n\nКод 15 дақиқа эътибор дорад. Агар ту код напурсида бошӣ, ин номаро нест кун.'],
+  ky:['Кирүү коду: #','Права Легко тиркемесине кирүү үчүн кодуң: #\n\nКод 15 мүнөт жарактуу. Эгер сен суратпасаң, бул катты өчүрүп сал.'],
+  kk:['Кіру коды: #','Права Легко-ға кіру кодың: #\n\nКод 15 минут жарамды. Егер сен сұрамасаң, бұл хатты өшіріп таста.'],
+  tr:['Giriş kodu: #','Права Легко giriş kodun: #\n\nKod 15 dakika geçerlidir. Sen istemediysen bu e-postayı yok say.'],
+  es:['Código de acceso: #','Tu código para entrar en Права Легко: #\n\nEs válido durante 15 minutos. Si no lo has pedido, ignora este correo.'],
+  zh:['登录验证码：#','你的 Права Легко 登录验证码：#\n\n验证码 15 分钟内有效。如果不是你本人申请，请忽略此邮件。'],
+  ar:['رمز الدخول: #','رمز دخولك إلى Права Легко: #\n\nالرمز صالح لمدة 15 دقيقة. إذا لم تطلبه، تجاهل هذه الرسالة.']};
 
 /* ---------- ЮKassa ---------- */
 async function yk(method,p,body,idem){const r=await fetch('https://api.yookassa.ru/v3'+p,{method,headers:{'Content-Type':'application/json',Authorization:'Basic '+Buffer.from(CFG.yk.shop+':'+CFG.yk.key).toString('base64'),...(idem?{'Idempotence-Key':idem}:{})},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>null);if(!r.ok)throw new Error('yookassa '+r.status+' '+JSON.stringify(j));return j}
-const PLAN_RU={m1:'Полная версия ПДД by Azmo — доступ на 1 месяц',m3:'Полная версия ПДД by Azmo — доступ на 3 месяца',life:'Полная версия ПДД by Azmo — бессрочный доступ'};
+const PLAN_RU={m1:'Полная версия Права Легко — доступ на 1 месяц',m3:'Полная версия Права Легко — доступ на 3 месяца',life:'Полная версия Права Легко — бессрочный доступ'};
 function applyPayment(p){/* applique un paiement réussi une seule fois */
   const r=q('UPDATE payments SET status=?,applied=1 WHERE id=? AND applied=0').run('succeeded',p.id);if(r.changes){grant(p.uid,p.plan);console.log('paiement appliqué',p.id,p.plan)}}
 
@@ -186,5 +186,5 @@ const server=http.createServer(async(req,res)=>{cors(req,res);if(req.method==='O
   if(!h){if(req.method==='GET'&&/^\/static\/[\w.-]+$/.test(u.pathname)){const f=path.join(PUB,u.pathname.slice(8));if(fs.existsSync(f)){res.writeHead(200,{'Content-Type':f.endsWith('.png')?'image/png':'application/octet-stream','Cache-Control':'max-age=86400'});return fs.createReadStream(f).pipe(res)}}
     return send(res,404,{error:'not_found'})}
   try{const b=req.method==='POST'||req.method==='DELETE'?await readBody(req):{};await h(req,res,b,u)}catch(e){console.error(e);if(!res.headersSent)send(res,500,{error:'server'})}});
-if(require.main===module)server.listen(CFG.port,()=>console.log('ПДД by Azmo — serveur sur le port',CFG.port));
+if(require.main===module)server.listen(CFG.port,()=>console.log('Права Легко — serveur sur le port',CFG.port));
 module.exports={server,db,CFG,grant,applyPayment,saveApple,rights,appleJwt};

@@ -6,13 +6,13 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 
 | Champ | Texte |
 | --- | --- |
-| Nom | ПДД by Azmo: билеты A и B |
-| Sous-titre | 800 вопросов и перевод |
+| Nom | Права Легко: ПДД на 11 языках |
+| Sous-titre | Билеты 2026 A B, экзамен, тест |
 | Texte promotionnel | Готовься к теоретическому экзамену на права с переводом на свой язык: узбекский, таджикский, кыргызский, казахский, турецкий и другие. |
-| Mots-clés | пдд,билеты,экзамен,права,вождение,автошкола,теория,дорожные знаки,категория b,тест,правила |
+| Mots-clés | автошкола,вождение,знаки,разметка,штрафы,узбекский,таджикский,киргизский,казахский,перевод,водитель |
 
 ```text
-ПДД by Azmo помогает подготовиться к теоретическому экзамену на права категорий A и B.
+«Права Легко» помогает подготовиться к теоретическому экзамену на права категорий A и B.
 
 • 40 билетов, 800 вопросов с картинками и пояснениями
 • Экзамен в реальных условиях: 20 вопросов, дополнительные вопросы за ошибки, итог в конце
@@ -26,7 +26,7 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 
 Бесплатно: билеты 1–3, задание дня, словарь и один пробный экзамен. Полная версия: подписка на 1 или 3 месяца или разовая покупка навсегда.
 
-ПДД by Azmo — частное независимое приложение, разработанное в Швейцарии. Оно не связано с полицией, госорганами или государственными организациями.
+«Права Легко» — частное независимое приложение, разработанное в Швейцарии. Оно не связано с полицией, госорганами или государственными организациями.
 
 Условия использования: https://api.pdd-azmo.com/legal/terms
 Конфиденциальность: https://api.pdd-azmo.com/legal/privacy
@@ -36,13 +36,13 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 
 | Champ | Texte |
 | --- | --- |
-| Nom | ПДД by Azmo: Russian Driving |
+| Nom | Права Легко: Russian Driving |
 | Sous-titre | Theory test in 11 languages |
 | Texte promotionnel | Prepare for the Russian driving theory test in your language: Uzbek, Tajik, Kyrgyz, Kazakh, Turkish, Arabic, Chinese and more. |
-| Mots-clés | russia,driving,theory,test,licence,license,traffic,rules,road signs,exam,russian,pdd |
+| Mots-clés | russia,theory,licence,license,traffic,rules,road signs,exam,pdd,uzbek,tajik,kyrgyz,kazakh,turkish |
 
 ```text
-ПДД by Azmo helps you prepare for the Russian driving theory test, categories A and B.
+Права Легко helps you prepare for the Russian driving theory test, categories A and B.
 
 • 40 tickets, 800 questions with pictures and explanations
 • Exam in real conditions: 20 questions, extra questions after a mistake, result at the end
@@ -56,7 +56,7 @@ Questions and explanations are translated into English, French, Spanish, Turkish
 
 Free: tickets 1 to 3, the daily challenge, vocabulary and one trial exam. Full version: a 1-month or 3-month subscription, or a one-time lifetime purchase.
 
-ПДД by Azmo is a private, independent app made in Switzerland. It is not affiliated with the police, the administration or any public body.
+Права Легко is a private, independent app made in Switzerland. It is not affiliated with the police, the administration or any public body.
 
 Terms of use: https://api.pdd-azmo.com/legal/terms
 Privacy: https://api.pdd-azmo.com/legal/privacy
@@ -66,13 +66,13 @@ Privacy: https://api.pdd-azmo.com/legal/privacy
 
 | Champ | Texte |
 | --- | --- |
-| Nom | ПДД by Azmo : code russe |
+| Nom | Права Легко : permis russe |
 | Sous-titre | Code de la route en 11 langues |
 | Texte promotionnel | Prépare l’examen théorique du permis russe dans ta langue, avec le texte russe toujours affiché et le vocabulaire de la route surligné. |
-| Mots-clés | russie,permis,code de la route,examen,russe,conduire,panneaux,théorie,test,pdd |
+| Mots-clés | russie,examen,conduire,panneaux,théorie,test,pdd,ouzbek,tadjik,kirghiz,kazakh,turc,traduction |
 
 ```text
-ПДД by Azmo aide à préparer l’examen théorique du permis russe, catégories A et B.
+Права Легко aide à préparer l’examen théorique du permis russe, catégories A et B.
 
 • 40 billets, 800 questions avec images et explications
 • Examen en conditions réelles : 20 questions, questions supplémentaires après une faute, résultat à la fin
@@ -86,7 +86,7 @@ Questions et explications traduites en français, anglais, espagnol, turc, chino
 
 Gratuit : billets 1 à 3, défi du jour, vocabulaire et un examen d’essai. Version complète : abonnement d’1 ou 3 mois, ou achat unique à vie.
 
-ПДД by Azmo est une appli privée et indépendante, éditée en Suisse. Elle n’a aucun lien avec la police, l’administration ou un organisme public.
+Права Легко est une appli privée et indépendante, éditée en Suisse. Elle n’a aucun lien avec la police, l’administration ou un organisme public.
 
 Conditions d’utilisation : https://api.pdd-azmo.com/legal/terms
 Confidentialité : https://api.pdd-azmo.com/legal/privacy
@@ -96,13 +96,13 @@ Confidentialité : https://api.pdd-azmo.com/legal/privacy
 
 | Champ | Texte |
 | --- | --- |
-| Nom | ПДД by Azmo: Rusya Ehliyet |
+| Nom | Права Легко: Rusya Ehliyet |
 | Sous-titre | Teori sınavı, 11 dilde |
 | Texte promotionnel | Rusya ehliyet teori sınavına kendi dilinde hazırlan: Rusça metin her zaman görünür, trafik kelimeleri vurgulanır. |
-| Mots-clés | rusya,ehliyet,sürücü,sınav,trafik,kurallar,işaretler,teori,test,rusça |
+| Mots-clés | sürücü,sınav,trafik,kurallar,işaretler,test,rusça,türkçe,çeviri,özbekçe,kazakça |
 
 ```text
-ПДД by Azmo, Rusya’daki A ve B sınıfı ehliyet teori sınavına hazırlanmana yardım eder.
+Права Легко, Rusya’daki A ve B sınıfı ehliyet teori sınavına hazırlanmana yardım eder.
 
 • 40 bilet, resimli ve açıklamalı 800 soru
 • Gerçek koşullarda sınav: 20 soru, hata sonrası ek sorular, sonuç en sonda
@@ -116,7 +116,7 @@ Sorular ve açıklamalar Türkçe dahil 10 dile çevrilidir; Rusça metin her za
 
 Ücretsiz: 1–3. biletler, günün görevi, kelime çalışması ve bir deneme sınavı. Tam sürüm: 1 veya 3 aylık abonelik ya da tek seferlik ömür boyu satın alma.
 
-ПДД by Azmo, İsviçre’de geliştirilmiş özel ve bağımsız bir uygulamadır. Polis, idare veya herhangi bir kamu kurumuyla bağlantısı yoktur.
+Права Легко, İsviçre’de geliştirilmiş özel ve bağımsız bir uygulamadır. Polis, idare veya herhangi bir kamu kurumuyla bağlantısı yoktur.
 
 Kullanım koşulları: https://api.pdd-azmo.com/legal/terms
 Gizlilik: https://api.pdd-azmo.com/legal/privacy
@@ -127,7 +127,7 @@ Gizlilik: https://api.pdd-azmo.com/legal/privacy
 Champ « Notes » d'App Store Connect, en anglais. Remplir aussi « Sign-in required » avec l'e-mail `REVIEW_EMAIL` et le code `REVIEW_CODE` du fichier `.env` du serveur.
 
 ```text
-ПДД by Azmo is an offline study app for the Russian driving theory exam (categories A and B): 800 questions with explanations, mock exams, topic training, a vocabulary trainer and translations into 10 languages.
+Права Легко is an offline study app for the Russian driving theory exam (categories A and B): 800 questions with explanations, mock exams, topic training, a vocabulary trainer and translations into 10 languages.
 
 Free content: tickets 1–3, the daily challenge, vocabulary and one trial exam. The full version is unlocked with in-app purchases (1-month and 3-month auto-renewable subscriptions, or a lifetime non-consumable). "Restore purchases" is on the purchase screen.
 
