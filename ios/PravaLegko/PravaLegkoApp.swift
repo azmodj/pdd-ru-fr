@@ -34,6 +34,7 @@ struct WebView: UIViewRepresentable {
             WKUserScript(source: "window.PRAVA_NATIVE=true;",
                          injectionTime: .atDocumentStart,
                          forMainFrameOnly: true))
+        config.userContentController.add(StoreBridge(store: context.coordinator.store), name: "iap")
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
@@ -41,13 +42,16 @@ struct WebView: UIViewRepresentable {
         web.scrollView.backgroundColor = UIColor(fond)
         web.navigationDelegate = context.coordinator
         web.uiDelegate = context.coordinator
+        context.coordinator.store.web = web
+        context.coordinator.store.start()
         web.load(URLRequest(url: URL(string: "app://localhost/index.html")!))
         return web
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+    @MainActor final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+        let store = Store()
         // Les liens externes (http/https, mail, tel) s'ouvrent hors de l'app.
         func webView(_ webView: WKWebView,
                      decidePolicyFor action: WKNavigationAction,
