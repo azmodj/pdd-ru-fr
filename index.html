@@ -622,6 +622,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 const qOrig=q=>`<div class="qorig"><b>Billet ${q.t} · question ${q.n}</b><em class="ru">Билет ${q.t}, вопрос ${q.n}</em><span>Thème : ${q.p.map(p=>esc(TOP[p]||p)).join(' · ')}</span><em class="ru">Тема: ${q.p.map(esc).join(' · ')}</em></div>`;
 const TOP={"Дорожные знаки":"Panneaux de signalisation","Проезд перекрестков":"Passage des intersections","Начало движения, маневрирование":"Démarrage et manœuvres","Безопасность движения и техника управления автомобилем":"Sécurité et technique de conduite","Остановка и стоянка":"Arrêt et stationnement","Дорожная разметка":"Marquage au sol","Обгон, опережение, встречный разъезд":"Dépassement, devancement, croisement","Сигналы светофора и регулировщика":"Feux et signaux de l'agent","Расположение транспортных средств на проезжей части":"Position sur la chaussée","Неисправности и условия допуска транспортных средств к эксплуатации":"Pannes et conditions d'utilisation","Общие положения":"Dispositions générales","Пользование внешними световыми приборами и звуковыми сигналами":"Feux et klaxon","Скорость движения":"Vitesse","Оказание доврачебной медицинской помощи":"Premiers secours","Ответственность водителя":"Responsabilité du conducteur","Общие обязанности водителей":"Obligations du conducteur","Движение по автомагистралям":"Autoroutes","Движение через железнодорожные пути":"Passages à niveau","Применение специальных сигналов":"Véhicules prioritaires","Применение аварийной сигнализации и знака аварийной остановки":"Feux de détresse et triangle","Буксировка механических транспортных средств":"Remorquage","Движение в жилых зонах":"Zones résidentielles","Перевозка людей и грузов":"Transport de personnes et de chargements","Приоритет маршрутных транспортных средств":"Priorité des transports en commun","Учебная езда и дополнительные требования к движению велосипедистов":"Apprentissage et cyclistes","Пешеходные переходы и места остановок маршрутных транспортных средств":"Passages piétons et arrêts de bus"};
 let Q=[], G=[], IMG={}, HF={}, st={r:{},tk:{},v:{},p:{},f:{},d:D0(),tt:{},tp:{}}, db=null, sample=null, uid=null, S=null, tick=null;
+if(/[?&]native=android\b/.test(location.search))window.PRAVA_NATIVE=true;
 window.pddView=()=>S&&S.view;
 /* langue de traduction : français (par défaut) ou anglais. En anglais, les traductions des questions et du lexique sont remplacées,
    et les textes de l'interface sont traduits à l'affichage. */
@@ -1824,7 +1825,8 @@ document.getElementById('sndbtn').onclick=()=>{SND.set(!SND.on());if(S&&S.view==
    - site : compte (e-mail + mot de passe) payé par carte (ЮKassa : Mir, Visa, Mastercard).
    Règle Apple : dans l'app iPhone, aucun lien ni mention du paiement sur le site. */
 (function(){
-const NATIVE=!!window.PRAVA_NATIVE;
+const NATIVE=!!window.PRAVA_NATIVE||/[?&]native=android\b/.test(location.search);
+const OS=window.PRAVA_OS||(/[?&]native=android\b/.test(location.search)?'android':NATIVE?'ios':'web');
 /* Adresse du serveur (PocketBase). Sur le site lui-même, les appels sont relatifs. */
 const SITE='https://pravalegko.ru';
 /* Comptes : à passer à true quand le serveur (pravalegko.ru) sera en ligne. Tant que c'est false, l'app iPhone n'affiche pas la connexion. */
@@ -1832,10 +1834,11 @@ const ACCOUNTS=false;
 const LEGAL=ACCOUNTS?SITE:'https://azmodj.github.io/pdd-ru-fr';
 const SRV=(location.protocol.startsWith('http')&&!/github\.io$/.test(location.hostname))?'':SITE;
 const PLANS=[
-  {id:'week',  apple:'ch.azmo.pravalegko.week',    rub:199,  fr:'Une semaine'},
-  {id:'month', apple:'ch.azmo.pravalegko.month',   rub:490,  fr:'Un mois'},
-  {id:'3months',apple:'ch.azmo.pravalegko.3months',rub:990,  fr:'Trois mois', best:1},
-  {id:'life',  apple:'ch.azmo.pravalegko.lifetime',rub:1490, fr:'Accès à vie'}];
+  {id:'week',  apple:'ch.azmo.pravalegko.week',    gp:'pravalegko_week',    rub:199,  fr:'Une semaine'},
+  {id:'month', apple:'ch.azmo.pravalegko.month',   gp:'pravalegko_month',   rub:490,  fr:'Un mois'},
+  {id:'3months',apple:'ch.azmo.pravalegko.3months',gp:'pravalegko_3months', rub:990,  fr:'Trois mois', best:1},
+  {id:'life',  apple:'ch.azmo.pravalegko.lifetime',gp:'pravalegko_lifetime',rub:1490, fr:'Accès à vie'}];
+const SKU=p=>OS==='android'?p.gp:p.apple;
 const AK='pdd-acc',FK='pdd-free-th';
 let acc=null;try{acc=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
 let iap={premium:false,products:{}},busy='',msg='',menu={v:'home'};
@@ -1865,7 +1868,7 @@ async function register(email,pass){await api('/api/collections/users/records',{
 async function delAccount(){await api('/api/collections/users/records/'+acc.rec.id,null,'DELETE');acc=null;saveAcc()}
 
 /* ---------- pont avec l'app iPhone (Swift) ---------- */
-const post=m=>{try{webkit.messageHandlers.iap.postMessage(m)}catch(e){}};
+const post=m=>{try{if(window.AndroidIAP)AndroidIAP.postMessage(JSON.stringify(m));else webkit.messageHandlers.iap.postMessage(m)}catch(e){}};
 window.PAY={ok,native(d){const was=ok();if(d.products)iap.products=d.products;if('premium'in d)iap.premium=!!d.premium;
   if(d.done!==undefined){busy='';msg=d.done==='ok'?'':d.done==='cancel'?'':'Achat impossible pour le moment. Réessaie plus tard.'}
   if(S&&S.view==='pay')wall(true);else if(!was&&ok()&&S&&S.view==='home')render.home()}};
@@ -1885,12 +1888,12 @@ function accBlock(){
     <input id="pypw" type="password" autocomplete="${NATIVE?'current-password':'new-password'}" placeholder="Mot de passe (8 caractères minimum)">
     <div class="pyrow"><button class="btn" data-a="login">Se connecter</button>${NATIVE?'':'<button class="btn ghost" data-a="reg">Créer un compte</button>'}</div></div>`}
 function planBtns(){
-  if(NATIVE){const P=PLANS.filter(p=>iap.products[p.apple]);
+  if(NATIVE){const P=PLANS.filter(p=>iap.products[SKU(p)]);
     if(!P.length)return'<p class="note">Chargement des offres…</p>';
-    return P.map(p=>{const x=iap.products[p.apple];return`<button class="pyplan${p.best?' best':''}" data-buy="${p.apple}"${busy?' disabled':''}>
+    return P.map(p=>{const x=iap.products[SKU(p)];return`<button class="pyplan${p.best?' best':''}" data-buy="${SKU(p)}"${busy?' disabled':''}>
       <span class="pyn">${E(p.fr)}</span><span class="pyp">${E(x.price)}</span>${p.best?'<em>Le plus choisi</em>':''}</button>`}).join('')
       +`<button class="btn ghost pyrest" data-a="restore"${busy?' disabled':''}>Restaurer mes achats</button>
-      <p class="note pysmall">Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période, dans Réglages → identifiant Apple → Abonnements. Le paiement est débité sur ton compte Apple.</p>`}
+      <p class="note pysmall">${OS==='android'?'Les abonnements se renouvellent automatiquement, sauf annulation avant la fin de la période, dans Google Play → Paiements et abonnements. Le paiement est débité sur ton compte Google.':'Les abonnements se renouvellent automatiquement, sauf annulation au moins 24 h avant la fin de la période, dans Réglages → identifiant Apple → Abonnements. Le paiement est débité sur ton compte Apple.'}</p>`}
   return PLANS.map(p=>`<button class="pyplan${p.best?' best':''}" data-pay="${p.id}"${busy?' disabled':''}>
     <span class="pyn">${E(p.fr)}</span><span class="pyp">${p.rub} ₽</span>${p.best?'<em>Le plus choisi</em>':''}</button>`).join('')
     +`<p class="note pysmall">Paiement unique par carte Mir, Visa ou Mastercard. Pas de renouvellement automatique.</p>`}

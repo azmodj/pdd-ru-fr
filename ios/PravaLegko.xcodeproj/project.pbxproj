@@ -134,7 +134,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\nSRC=\"${PROJECT_DIR}/..\"\nDST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/www\"\nmkdir -p \"$DST\"\nrsync -a --delete --exclude '.git' --exclude '.github' --exclude 'ios' --exclude 'server' --exclude '.nojekyll' --exclude 'README.md' --exclude '.DS_Store' \"$SRC/\" \"$DST/\"\n";
+			shellScript = "set -e\nSRC=\"${PROJECT_DIR}/..\"\nDST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/www\"\nmkdir -p \"$DST\"\nrsync -a --delete --exclude '.git' --exclude '.github' --exclude 'ios' --exclude 'server' --exclude 'android' --exclude '.nojekyll' --exclude 'README.md' --exclude '.DS_Store' \"$SRC/\" \"$DST/\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
