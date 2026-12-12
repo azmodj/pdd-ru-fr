@@ -1827,6 +1827,9 @@ document.getElementById('sndbtn').onclick=()=>{SND.set(!SND.on());if(S&&S.view==
 const NATIVE=!!window.PRAVA_NATIVE;
 /* Adresse du serveur (PocketBase). Sur le site lui-même, les appels sont relatifs. */
 const SITE='https://pravalegko.ru';
+/* Comptes : à passer à true quand le serveur (pravalegko.ru) sera en ligne. Tant que c'est false, l'app iPhone n'affiche pas la connexion. */
+const ACCOUNTS=false;
+const LEGAL=ACCOUNTS?SITE:'https://azmodj.github.io/pdd-ru-fr';
 const SRV=(location.protocol.startsWith('http')&&!/github\.io$/.test(location.hostname))?'':SITE;
 const PLANS=[
   {id:'week',  apple:'ch.azmo.pravalegko.week',    rub:199,  fr:'Une semaine'},
@@ -1855,7 +1858,7 @@ const allFree=l=>Array.isArray(l)&&l.length>0&&l.every(k=>freeSet().has(k));
 async function api(path,body,method){const h={'Content-Type':'application/json'};if(acc&&acc.token)h.Authorization=acc.token;
   const r=await fetch(SRV+path,{method:method||(body?'POST':'GET'),headers:h,body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.message||('Erreur '+r.status));e.status=r.status;e.data=j;throw e}return j}
-async function refresh(){if(!acc||!acc.token)return;try{const j=await api('/api/collections/users/auth-refresh',{});acc={token:j.token,rec:j.record};saveAcc()}
+async function refresh(){if(!acc||!acc.token||(NATIVE&&!ACCOUNTS))return;try{const j=await api('/api/collections/users/auth-refresh',{});acc={token:j.token,rec:j.record};saveAcc()}
   catch(e){if(e.status===401||e.status===403||e.status===404){acc=null;saveAcc()}}}
 async function login(email,pass){const j=await api('/api/collections/users/auth-with-password',{identity:email,password:pass});acc={token:j.token,rec:j.record};saveAcc()}
 async function register(email,pass){await api('/api/collections/users/records',{email,password:pass,passwordConfirm:pass});await login(email,pass)}
@@ -1872,6 +1875,7 @@ if(NATIVE)post({ready:1});
 const E=esc;
 const fmtDate=ms=>new Date(ms).toLocaleDateString(document.documentElement.lang||'fr');
 function accBlock(){
+  if(NATIVE&&!ACCOUNTS&&!acc)return'';
   if(acc&&acc.rec){const r=acc.rec;return`<div class="card0 pyacc"><b>Mon compte</b><p class="note">${E(r.email)}</p>
     <p>${r.lifetime?'Accès à vie actif':(r.premium_until||0)>Date.now()?'<span>Accès actif jusqu’au</span> <span>'+fmtDate(r.premium_until)+'</span>':'Aucun accès actif sur ce compte'}</p>
     <div class="pyrow"><button class="btn ghost" data-a="logout">Se déconnecter</button><button class="btn ghost pydel" data-a="del">Supprimer mon compte</button></div></div>`}
@@ -1905,7 +1909,7 @@ function wall(keep){
     <div class="pyplans">${planBtns()}</div>`}
     ${msg?`<p class="pymsg">${E(msg)}</p>`:''}
     ${accBlock()}
-    <p class="note pysmall"><a href="${SITE}/privacy.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="${SITE}/terms.html" target="_blank" rel="noopener">Conditions d’utilisation</a></p>
+    <p class="note pysmall"><a href="${LEGAL}/privacy.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="${LEGAL}/terms.html" target="_blank" rel="noopener">Conditions d’utilisation</a></p>
   </div>`;
   app.querySelector('.paywall').onclick=onClick;scrollTo(0,0)}
 async function onClick(ev){const b=ev.target.closest('button');if(!b||b.disabled)return;const a=b.dataset.a;
