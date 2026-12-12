@@ -37,7 +37,7 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 | Champ | Texte |
 | --- | --- |
 | Nom | ПДД by Azmo: Russian Driving |
-| Sous-titre | Theory test in 12 languages |
+| Sous-titre | Theory test in 11 languages |
 | Texte promotionnel | Prepare for the Russian driving theory test in your language: Uzbek, Tajik, Kyrgyz, Kazakh, Turkish, Arabic, Chinese and more. |
 | Mots-clés | russia,driving,theory,test,licence,license,traffic,rules,road signs,exam,russian,pdd |
 
@@ -67,7 +67,7 @@ Privacy: https://api.pdd-azmo.com/legal/privacy
 | Champ | Texte |
 | --- | --- |
 | Nom | ПДД by Azmo : code russe |
-| Sous-titre | Code de la route en 12 langues |
+| Sous-titre | Code de la route en 11 langues |
 | Texte promotionnel | Prépare l’examen théorique du permis russe dans ta langue, avec le texte russe toujours affiché et le vocabulaire de la route surligné. |
 | Mots-clés | russie,permis,code de la route,examen,russe,conduire,panneaux,théorie,test,pdd |
 
@@ -97,7 +97,7 @@ Confidentialité : https://api.pdd-azmo.com/legal/privacy
 | Champ | Texte |
 | --- | --- |
 | Nom | ПДД by Azmo: Rusya Ehliyet |
-| Sous-titre | Teori sınavı, 12 dilde |
+| Sous-titre | Teori sınavı, 11 dilde |
 | Texte promotionnel | Rusya ehliyet teori sınavına kendi dilinde hazırlan: Rusça metin her zaman görünür, trafik kelimeleri vurgulanır. |
 | Mots-clés | rusya,ehliyet,sürücü,sınav,trafik,kurallar,işaretler,teori,test,rusça |
 
@@ -120,4 +120,21 @@ Sorular ve açıklamalar Türkçe dahil 10 dile çevrilidir; Rusça metin her za
 
 Kullanım koşulları: https://api.pdd-azmo.com/legal/terms
 Gizlilik: https://api.pdd-azmo.com/legal/privacy
+```
+
+### Notes pour la validation (App Review Information)
+
+Champ « Notes » d'App Store Connect, en anglais. Remplir aussi « Sign-in required » avec l'e-mail `REVIEW_EMAIL` et le code `REVIEW_CODE` du fichier `.env` du serveur.
+
+```text
+ПДД by Azmo is an offline study app for the Russian driving theory exam (categories A and B): 800 questions with explanations, mock exams, topic training, a vocabulary trainer and translations into 10 languages.
+
+Free content: tickets 1–3, the daily challenge, vocabulary and one trial exam. The full version is unlocked with in-app purchases (1-month and 3-month auto-renewable subscriptions, or a lifetime non-consumable). "Restore purchases" is on the purchase screen.
+
+An account is optional. It only lets a user restore access on another device. Demo account: tap "Full version" on the home screen, then "I already have an account", enter the e-mail below and tap "Get a code", then enter the code below.
+E-mail: [REVIEW_EMAIL]
+Code: [REVIEW_CODE]
+Accounts can be deleted in the app (Account › Delete my account).
+
+The app is a private, independent product made in Switzerland. It is not affiliated with the police or any government body. Question images come from the public exam question set.
 ```

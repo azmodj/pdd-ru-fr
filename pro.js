@@ -123,7 +123,7 @@ function sub(plan){if(plan==='m3'){if(IOS){const p=prod[CFG.ios.m3];if(p&&p.pric
   if(plan==='life')return t('lifet');return ''}
 function paintPrices(){if(host&&host.style.display!=='none'&&view==='plans')paint()}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function legalLinks(){return `<div class="lk"><a href="${CFG.terms}?l=${lang()}" target="_blank" rel="noopener">${t('terms')}</a><a href="${CFG.privacy}?l=${lang()}" target="_blank" rel="noopener">${t('privacy')}</a></div><p class="leg">${t('legal')}</p>`}
+function legalLinks(){return `<div class="lk"><a href="${CFG.terms}?l=${lang()}${IOS?'&app=1':''}" target="_blank" rel="noopener">${t('terms')}</a><a href="${CFG.privacy}?l=${lang()}" target="_blank" rel="noopener">${t('privacy')}</a></div><p class="leg">${t('legal')}</p>`}
 function paint(){if(!root||host.style.display==='none')return;const rtl=lang()==='ar';let h='';
   const hd=title=>`<div class="hd"><h2>${title}</h2><button class="x" data-a="close" aria-label="${t('close')}">×</button></div>`;
   if(view==='plans'){

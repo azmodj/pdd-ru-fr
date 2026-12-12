@@ -10,3 +10,6 @@ set('CFBundleDevelopmentRegion','<string>ru</string>');
 set('CFBundleLocalizations','<array>'+['ru','en','fr','es','tr','zh-Hans','ar','kk','uz','tg','ky'].map(l=>`<string>${l}</string>`).join('')+'</array>');
 set('UISupportedInterfaceOrientations','<array><string>UIInterfaceOrientationPortrait</string></array>');
 writeFileSync(p,s);console.log('Info.plist mis à jour');
+// iPhone uniquement : sinon Xcode refuse l'envoi (iPad exige toutes les orientations) et Apple demande des captures iPad.
+const x='ios/App/App.xcodeproj/project.pbxproj';let pb=readFileSync(x,'utf8');
+pb=pb.replace(/TARGETED_DEVICE_FAMILY = "1,2";/g,'TARGETED_DEVICE_FAMILY = 1;');writeFileSync(x,pb);console.log('Projet : iPhone uniquement');
