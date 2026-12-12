@@ -24,7 +24,7 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 
 Перевод вопросов и пояснений: английский, французский, испанский, турецкий, китайский, арабский, казахский, таджикский, кыргызский и узбекский. Можно заниматься и полностью на русском.
 
-Бесплатно: билеты 1–3, задание дня, словарь и один пробный экзамен. Полная версия: подписка на 1 или 3 месяца или разовая покупка навсегда.
+Бесплатно: билеты 1–3, задание дня, словарь и один пробный экзамен. Полная версия: подписка на неделю, 1 или 3 месяца или разовая покупка навсегда.
 
 «Права Легко» — частное независимое приложение, разработанное в Швейцарии. Оно не связано с полицией, госорганами или государственными организациями.
 
@@ -54,7 +54,7 @@ Textes à coller dans App Store Connect, langue par langue. Limites respectées 
 
 Questions and explanations are translated into English, French, Spanish, Turkish, Chinese, Arabic, Kazakh, Tajik, Kyrgyz and Uzbek, with the Russian text always shown.
 
-Free: tickets 1 to 3, the daily challenge, vocabulary and one trial exam. Full version: a 1-month or 3-month subscription, or a one-time lifetime purchase.
+Free: tickets 1 to 3, the daily challenge, vocabulary and one trial exam. Full version: a 1-week, 1-month or 3-month subscription, or a one-time lifetime purchase.
 
 Права Легко is a private, independent app made in Switzerland. It is not affiliated with the police, the administration or any public body.
 
@@ -84,7 +84,7 @@ Privacy: https://api.pdd-azmo.com/legal/privacy
 
 Questions et explications traduites en français, anglais, espagnol, turc, chinois, arabe, kazakh, tadjik, kirghiz et ouzbek, avec le texte russe toujours affiché.
 
-Gratuit : billets 1 à 3, défi du jour, vocabulaire et un examen d’essai. Version complète : abonnement d’1 ou 3 mois, ou achat unique à vie.
+Gratuit : billets 1 à 3, défi du jour, vocabulaire et un examen d’essai. Version complète : abonnement d’une semaine, d’1 ou de 3 mois, ou achat unique à vie.
 
 Права Легко est une appli privée et indépendante, éditée en Suisse. Elle n’a aucun lien avec la police, l’administration ou un organisme public.
 
@@ -114,7 +114,7 @@ Confidentialité : https://api.pdd-azmo.com/legal/privacy
 
 Sorular ve açıklamalar Türkçe dahil 10 dile çevrilidir; Rusça metin her zaman görünür.
 
-Ücretsiz: 1–3. biletler, günün görevi, kelime çalışması ve bir deneme sınavı. Tam sürüm: 1 veya 3 aylık abonelik ya da tek seferlik ömür boyu satın alma.
+Ücretsiz: 1–3. biletler, günün görevi, kelime çalışması ve bir deneme sınavı. Tam sürüm: 1 haftalık, 1 veya 3 aylık abonelik ya da tek seferlik ömür boyu satın alma.
 
 Права Легко, İsviçre’de geliştirilmiş özel ve bağımsız bir uygulamadır. Polis, idare veya herhangi bir kamu kurumuyla bağlantısı yoktur.
 
@@ -129,7 +129,7 @@ Champ « Notes » d'App Store Connect, en anglais. Remplir aussi « Sign-in requ
 ```text
 Права Легко is an offline study app for the Russian driving theory exam (categories A and B): 800 questions with explanations, mock exams, topic training, a vocabulary trainer and translations into 10 languages.
 
-Free content: tickets 1–3, the daily challenge, vocabulary and one trial exam. The full version is unlocked with in-app purchases (1-month and 3-month auto-renewable subscriptions, or a lifetime non-consumable). "Restore purchases" is on the purchase screen.
+Free content: tickets 1–3, the daily challenge, vocabulary and one trial exam. The full version is unlocked with in-app purchases (1-week, 1-month and 3-month auto-renewable subscriptions, or a lifetime non-consumable). "Restore purchases" is on the purchase screen.
 
 An account is optional. It only lets a user restore access on another device. Demo account: tap "Full version" on the home screen, then "I already have an account", enter the e-mail below and tap "Get a code", then enter the code below.
 E-mail: [REVIEW_EMAIL]

@@ -15,12 +15,12 @@ const CFG={
   base:(E.PUBLIC_URL||'http://localhost:8080').replace(/\/$/,''),
   db:E.DB_FILE||path.join(__dirname,'data.sqlite'),
   origins:(E.ALLOWED_ORIGINS||'capacitor://localhost,https://azmodj.github.io').split(',').map(s=>s.trim()).filter(Boolean),
-  prices:{m1:+(E.PRICE_M1||490),m3:+(E.PRICE_M3||990),life:+(E.PRICE_LIFE||1490)},
-  days:{m1:31,m3:92},
+  prices:{w1:+(E.PRICE_W1||199),m1:+(E.PRICE_M1||490),m3:+(E.PRICE_M3||990),life:+(E.PRICE_LIFE||1490)},
+  days:{w1:7,m1:31,m3:92},
   yk:{shop:E.YOOKASSA_SHOP_ID,key:E.YOOKASSA_SECRET_KEY,receipt:E.YOOKASSA_RECEIPT==='1',vat:+(E.YOOKASSA_VAT_CODE||1)},
   smtp:{host:E.SMTP_HOST,port:+(E.SMTP_PORT||465),user:E.SMTP_USER,pass:E.SMTP_PASS,from:E.MAIL_FROM||E.SMTP_USER},
   apple:{bundle:E.APPLE_BUNDLE_ID||'com.azmo.pdd',issuer:E.APPLE_ISSUER_ID,kid:E.APPLE_KEY_ID,key:E.APPLE_PRIVATE_KEY_FILE,secret:E.APPLE_SHARED_SECRET,
-    products:{[E.APPLE_PRODUCT_M1||'com.azmo.pdd.m1']:'m1',[E.APPLE_PRODUCT_M3||'com.azmo.pdd.m3']:'m3',[E.APPLE_PRODUCT_LIFE||'com.azmo.pdd.life']:'life'}},
+    products:{[E.APPLE_PRODUCT_W1||'com.azmo.pdd.w1']:'w1',[E.APPLE_PRODUCT_M1||'com.azmo.pdd.m1']:'m1',[E.APPLE_PRODUCT_M3||'com.azmo.pdd.m3']:'m3',[E.APPLE_PRODUCT_LIFE||'com.azmo.pdd.life']:'life'}},
   review:{email:normEmail0(E.REVIEW_EMAIL),code:E.REVIEW_CODE||''},
   seller:{name:E.SELLER_NAME||'[ФИО продавца]',inn:E.SELLER_INN||'[ИНН]',status:E.SELLER_STATUS||'[статус: ИП / самозанятый]',email:E.CONTACT_EMAIL||'[e-mail]'}
 };
@@ -75,7 +75,7 @@ const MAIL={
 /* ---------- ЮKassa ---------- */
 async function yk(method,p,body,idem){const r=await fetch('https://api.yookassa.ru/v3'+p,{method,headers:{'Content-Type':'application/json',Authorization:'Basic '+Buffer.from(CFG.yk.shop+':'+CFG.yk.key).toString('base64'),...(idem?{'Idempotence-Key':idem}:{})},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>null);if(!r.ok)throw new Error('yookassa '+r.status+' '+JSON.stringify(j));return j}
-const PLAN_RU={m1:'Полная версия Права Легко — доступ на 1 месяц',m3:'Полная версия Права Легко — доступ на 3 месяца',life:'Полная версия Права Легко — бессрочный доступ'};
+const PLAN_RU={w1:'Полная версия Права Легко — доступ на 1 неделю',m1:'Полная версия Права Легко — доступ на 1 месяц',m3:'Полная версия Права Легко — доступ на 3 месяца',life:'Полная версия Права Легко — бессрочный доступ'};
 function applyPayment(p){/* applique un paiement réussi une seule fois */
   const r=q('UPDATE payments SET status=?,applied=1 WHERE id=? AND applied=0').run('succeeded',p.id);if(r.changes){grant(p.uid,p.plan);console.log('paiement appliqué',p.id,p.plan)}}
 
@@ -121,7 +121,7 @@ const okBack=u=>{try{const x=new URL(u);return CFG.origins.includes(x.origin)||x
 
 const PUB=path.join(__dirname,'public');
 function page(res,file,l){let s=fs.readFileSync(path.join(PUB,file),'utf8');
-  const v={SELLER_NAME:CFG.seller.name,SELLER_INN:CFG.seller.inn,SELLER_STATUS:CFG.seller.status,CONTACT_EMAIL:CFG.seller.email,PRICE_M1:CFG.prices.m1,PRICE_M3:CFG.prices.m3,PRICE_LIFE:CFG.prices.life,DATE:'10.12.2026'};
+  const v={SELLER_NAME:CFG.seller.name,SELLER_INN:CFG.seller.inn,SELLER_STATUS:CFG.seller.status,CONTACT_EMAIL:CFG.seller.email,PRICE_W1:CFG.prices.w1,PRICE_M1:CFG.prices.m1,PRICE_M3:CFG.prices.m3,PRICE_LIFE:CFG.prices.life,DATE:'10.12.2026'};
   s=s.replace(/\{\{(\w+)\}\}/g,(m,k)=>k in v?String(v[k]).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])):m);
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:"});res.end(s)}
 
