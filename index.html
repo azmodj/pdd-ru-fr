@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ПДД 2026 · RU/FR</title>
+<title>Права Легко · ПДД</title>
 <link rel="manifest" href="manifest.json">
-<script>if(/[?&]ru\b/.test(location.search)){document.querySelector('link[rel=manifest]').href='manifest-ru.json';document.title='ПДД 2026'}</script>
+<script>if(/[?&]ru\b/.test(location.search)){document.querySelector('link[rel=manifest]').href='manifest-ru.json';document.title='Права Легко'}</script>
 <link rel="apple-touch-icon" href="icon180-v3.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ПДД by Azmo">
+<meta name="apple-mobile-web-app-title" content="Права Легко">
 <meta name="theme-color" content="#140E20">
 <style>
 /* VOICE: sobre, pratique, comme un terminal d'examen
@@ -554,7 +554,7 @@ body:has(.hero2) .top{position:relative;padding-top:clamp(60px,18vw,120px);backg
 .mres.ok .mbtn{color:#1A1024}
 #langbtn,#lexbtn,.pend button,.btn,#dqgo,.mres .mlink,.mol,.row b{font-family:var(--fa);font-style:normal;font-weight:900}
 .plate,.tbtn{transform:none}
-/* logo de l'accueil « ПДД MOSCOW · 2026 by Azmo » */
+/* logo de l'accueil « Права Легко » */
 .top .logo{display:none}
 body:has(.hero2) .top .logo{display:block;position:absolute;left:0;right:0;top:max(env(safe-area-inset-top),8px);text-align:center;font-family:var(--fa);font-weight:900;color:#fff;line-height:.86;pointer-events:none;text-shadow:var(--ol)}
 .top .logo b{display:block;font-size:clamp(30px,9.5vw,56px);font-weight:900}
@@ -603,12 +603,33 @@ body:has(.hero2) .top{padding-top:clamp(118px,34vw,190px)}
 body.ru0 .ru,body.ru0 .hru,body.ru0 .bub i,body.ru0 .cb em,body.ru0 .fr,body.ru0 .frbtn,body.ru0 #tipfr,body.ru0 #tipb,body.ru0 .shfr,
 body.ru0 .kw,body.ru0 #lexbtn,body.ru0 [data-go="vocab"],body.ru0 [data-go="lexique"],body.ru0 #tq2,body.ru0 .mres.ok .mru,body.ru0 .mres .mru2,body.ru0 .sheet.g small{display:none!important}
 body.ru0 .gt h1{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(26px,8vw,44px)}
+
+/* version gratuite : cadenas, bandeau, écran d'achat */
+.lk{position:relative}
+.lk::after{content:"";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;z-index:4;pointer-events:none;
+  background:rgba(14,8,24,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.2' fill='%23F2B705'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5' fill='none' stroke='%23F2B705' stroke-width='2.3'/%3E%3C/svg%3E") center/16px no-repeat;border:1.5px solid rgba(242,183,5,.7)}
+.tk.lk{opacity:.62}.tk.lk::after{top:2px;right:2px;width:18px;height:18px;background-size:10px;border-width:1px}
+.row.lk::after{top:50%;transform:translateY(-50%);right:10px}
+#gotex.lk::after{top:-6px;right:-6px;width:18px;height:18px;background-size:10px}
+.paybn{border:1.5px solid rgba(242,183,5,.75);border-radius:16px;margin:0 0 14px;background:rgba(242,183,5,.08)}
+.paybn .pbico{width:38px;height:38px;flex:none;color:#F2B705;display:grid;place-items:center}.paybn .pbico svg{width:26px;height:26px}
+.paybn>span:nth-child(2){flex:1}.paybn small{display:block}
+.paybn .pbgo{flex:none;background:#F2B705;color:#1A1228;font-weight:800;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.1;text-align:center;max-width:42%}
+.payc ul{margin:0;padding-left:1.2em;line-height:1.5;font-size:17px}
+.payprice{display:grid;justify-items:center;gap:2px;margin:6px 0 12px;text-align:center}.payprice b{font:900 34px/1.1 var(--fa)}.payprice span{color:var(--mut);font-size:15px}
+.paybuy,.payrest{display:block;width:100%;margin:0 0 10px}.paybuy{background:#F2B705;color:#1A1228;font-size:19px;min-height:54px}
+.paymsg{text-align:center;font-weight:700;margin:4px 0 12px}.paymsg.ok{color:var(--grn);font-size:19px}
+.paylater{display:block;margin:6px auto 0;color:var(--fr);border-color:var(--fr)}
+.paylinks{text-align:center;font-size:14px;margin:18px 0 0;color:var(--mut)}.paylinks a{color:var(--mut)}
+.thpn{display:block;font-size:20px}.thps{display:block;color:var(--mut);margin-top:4px}
+.thfree{margin:0 0 12px}.thfree b{color:#F2B705}
+body.rtl .payc ul{padding-left:0;padding-right:1.2em}body.rtl .lk::after{right:auto;left:8px}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="logo" aria-hidden="true"><b>ПДД</b><b>MOSCOW</b><small>2026 by Azmo</small></div>
-  <button class="plate" id="home">ПДД 2026</button>
+  <div class="logo" aria-hidden="true"><b>ПРАВА</b><b>ЛЕГКО</b><small>ПДД · 11 языков</small></div>
+  <button class="plate" id="home">ПДД</button>
   <span class="sp"></span>
   <button class="tbtn" id="langbtn" aria-label="Langue / Language"></button>
   <button class="tbtn" id="lexbtn">Lexique</button>
@@ -949,6 +970,98 @@ lexique(){S={view:'lexique'};
   const draw=()=>{const f=$('#lq').value.trim().toLowerCase();$('#ll').innerHTML=order.filter(i=>!f||G[i][0].toLowerCase().includes(f)||G[i][1].toLowerCase().includes(f)).map(i=>`<li><b>${esc(G[i][0])}</b><span>${esc(G[i][1])}</span><small>${n[i]}</small></li>`).join('')||'<li>Aucun mot trouvé.</li>'};
   $('#lq').oninput=draw;draw()}
 };
+
+/* ---------- version gratuite et achat « Accès à vie » (App Store) ----------
+   Dans l'appli iPhone, le code natif (IAPBridge.swift) expose window.webkit.messageHandlers.iap.
+   Gratuit : billet 1, un examen blanc toujours identique, la révision des erreurs et un thème au choix.
+   Tout le reste reste visible, avec un cadenas, et ouvre l'écran d'achat.
+   Hors de l'appli iPhone (site web), il n'y a pas de pont d'achat : tout reste ouvert, comme avant. */
+if(/[?&]iaptest\b/.test(location.search)&&!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iap)){
+  /* simulation du pont natif, pour tester dans un navigateur : ?iaptest */
+  window.webkit=window.webkit||{};window.webkit.messageHandlers=window.webkit.messageHandlers||{};
+  window.webkit.messageHandlers.iap={postMessage:m=>setTimeout(()=>{const a=m&&m.a;
+    if(a==='status')window.iapUpdate({owned:localStorage.getItem('pdd-iaptest')==='1',price:'1 490 ₽'});
+    else if(a==='buy'){localStorage.setItem('pdd-iaptest','1');window.iapUpdate({owned:true,state:'ok',price:'1 490 ₽'})}
+    else if(a==='restore')window.iapUpdate({owned:localStorage.getItem('pdd-iaptest')==='1',state:localStorage.getItem('pdd-iaptest')==='1'?'restored':'none'})},400)}
+}
+const IAP=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iap||null;
+const PAY={owned:localStorage.getItem('pdd-paid')==='1',price:'',busy:false,msg:'',back:null};
+const paid=()=>!IAP||PAY.owned;
+const FREE_TH_KEY='pdd-freeth';
+const freeTheme=()=>localStorage.getItem(FREE_TH_KEY)||'';
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.3"/></svg>';
+/* examen blanc gratuit : toujours les mêmes 20 questions (ordre fixe calculé à partir du numéro de la question) */
+const fixOrder=p=>p.slice().sort((a,b)=>((Math.imul(a+1,2654435761)>>>0)-(Math.imul(b+1,2654435761)>>>0)));
+const FIXP=()=>[0,1,2,3].map(g=>fixOrder(Q.map((q,k)=>((q.n-1)/5|0)===g?k:-1).filter(k=>k>=0)));
+let FREEQ=null;
+const freeSet=()=>{const s=new Set();Q.forEach((q,k)=>{if(q.t===1)s.add(k)});FIXP().forEach(p=>p.slice(0,15).forEach(k=>s.add(k)));
+  const T=freeTheme()&&THEMES().find(x=>x.id===freeTheme());if(T)T.list.forEach(k=>s.add(k));return s};
+window.iapUpdate=d=>{d=d||{};if(typeof d.owned==='boolean'){PAY.owned=d.owned;try{d.owned?localStorage.setItem('pdd-paid','1'):localStorage.removeItem('pdd-paid')}catch(e){}}
+  if(d.price)PAY.price=d.price;PAY.busy=false;
+  PAY.msg=d.state==='ok'||d.state==='restored'?'Merci ! Tout est débloqué.':d.state==='none'?'Aucun achat à restaurer.':d.state==='pending'?'Achat en attente de validation.':d.state==='error'?'L\'achat n\'a pas abouti. Réessaie plus tard.':'';
+  if(!S)return;
+  if(S.view==='pay'){if(PAY.owned&&(d.state==='ok'||d.state==='restored')){const b=PAY.back;PAY.back=null;setTimeout(()=>{(b||render.home)();scrollTo(0,0)},1100)}render.pay(true)}
+  else if(S.view==='home'||S.view==='tickets'||S.view==='topics')render[S.view]()};
+const iapSend=a=>{if(!IAP)return;try{IAP.postMessage({a})}catch(e){}};
+iapSend('status');
+const paywall=(back)=>{PAY.back=back||null;PAY.msg='';render.pay();scrollTo(0,0)};
+render.pay=function(keep){S={view:'pay'};if(!keep)PAY.msg='';const done=PAY.owned;
+  app.innerHTML=`<div class="guide">${PORT('alina-pouce','Alina, policière')}<div class="gt"><h1>Accès complet</h1></div></div>
+  <p class="sub">Débloque toute l'appli, une seule fois.</p>
+  <div class="card0 payc"><ul>
+   <li>Les 40 billets et les 800 questions</li>
+   <li>Examens blancs illimités, tirés au hasard</li>
+   <li>Tous les thèmes, les pièges et l'examen par thème</li>
+   <li>Défi du jour, vocabulaire, lexique et analyse</li>
+   <li>Les traductions dans toutes les langues de l'appli</li></ul></div>
+  ${done?`<p class="paymsg ok">Merci ! Tout est débloqué.</p>`:`
+  <div class="payprice">${PAY.price?`<b>${esc(PAY.price)}</b>`:''}<span>Paiement unique. Pas d'abonnement.</span></div>
+  <button class="btn paybuy" id="paybuy" ${PAY.busy?'disabled':''}>${PAY.busy?'Achat en cours…':'Débloquer tout'}</button>
+  ${PAY.msg?`<p class="paymsg">${esc(PAY.msg)}</p>`:''}
+  <button class="btn ghost payrest" id="payrest" ${PAY.busy?'disabled':''}>Restaurer mes achats</button>`}
+  <button class="tbtn paylater" id="paylater">${done?'Continuer':'Plus tard'}</button>
+  <p class="paylinks"><a href="privacy.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="terms.html" target="_blank" rel="noopener">Conditions d'utilisation</a></p>`;
+  const b=$('#paybuy');if(b)b.onclick=()=>{PAY.busy=true;PAY.msg='';render.pay(true);iapSend('buy')};
+  const r=$('#payrest');if(r)r.onclick=()=>{PAY.busy=true;PAY.msg='';render.pay(true);iapSend('restore')};
+  $('#paylater').onclick=()=>{const bk=PAY.back;PAY.back=null;(bk||render.home)();scrollTo(0,0)}};
+/* choix du thème gratuit : une seule fois */
+render.thpick=function(id){const T=THEMES().find(x=>x.id===id);if(!T)return render.topics();S={view:'thpick',id};
+  app.innerHTML=`<div class="guide">${PORT('vera-panneau','Vera, policière')}<div class="gt"><h1>Choisis ton thème gratuit</h1></div></div>
+  <p class="sub">Dans la version gratuite, un seul thème est ouvert. Ce choix est définitif.</p>
+  <div class="card0"><b class="thpn">${esc(T.name)}</b><em class="ru">${esc(T.ru)}</em><small class="thps">${T.list.length} questions</small></div>
+  <div class="nav"><button class="btn" id="thok">Choisir ce thème</button><button class="btn ghost" id="thno">Annuler</button></div>
+  <button class="tbtn paylater" id="thall">Tout débloquer</button>`;
+  $('#thok').onclick=()=>{try{localStorage.setItem(FREE_TH_KEY,id)}catch(e){}FREEQ=null;render.theme(id);scrollTo(0,0)};
+  $('#thno').onclick=()=>{render.topics();scrollTo(0,0)};
+  $('#thall').onclick=()=>paywall(()=>render.topics())};
+/* verrous sur les points d'entrée */
+{const oTicket=startTicket;startTicket=function(t,mode){if(!paid()&&+t!==1)return paywall();return oTicket.apply(this,arguments)}}
+{const oThT=startThemeTicket;startThemeTicket=function(id){if(!paid()&&id!==freeTheme())return freeTheme()?paywall():render.thpick(id);return oThT.apply(this,arguments)}}
+{const oExam=startExam;startExam=function(){if(paid())return oExam.apply(this,arguments);
+  LASTX=startExam;const P=FIXP(),blocks=P.map(p=>p.slice(0,5));
+  runExam('Examen blanc',blocks,g=>P[g].filter(k=>!S.list.includes(k)).slice(0,5),GRP)}}
+{const oTE=startThemeExam;startThemeExam=function(){if(!paid())return paywall();return oTE.apply(this,arguments)}}
+{const oD=startDaily;startDaily=function(){if(!paid())return paywall();return oD.apply(this,arguments)}}
+{const oV=startVocab;startVocab=function(){if(!paid())return paywall();return oV.apply(this,arguments)}}
+{const oL=startList;startList=function(list,title){if(!paid()&&!/^(Mes erreurs|Fautes)/.test(title||'')){if(!FREEQ)FREEQ=freeSet();if(!list.every(k=>FREEQ.has(k)))return paywall()}return oL.apply(this,arguments)}}
+for(const v of ['traps','ana','texam','lexique']){const o=render[v];render[v]=function(){if(!paid())return paywall();return o.apply(this,arguments)}}
+{const oTh=render.theme;render.theme=function(id){if(!paid()&&id!==freeTheme())return freeTheme()?paywall(()=>render.topics()):render.thpick(id);return oTh.apply(this,arguments)}}
+/* cadenas visibles */
+{const oH=render.home;render.home=function(){const r=oH.apply(this,arguments);if(!paid()){
+  ['traps','ana','texam','vocab','marathon','lexique'].forEach(g=>{const e=app.querySelector(`[data-go="${g}"]`);if(e)e.classList.add('lk')});
+  const dq=$('#dqgo');if(dq)dq.classList.add('lk');
+  const h=app.querySelector('.hero2');if(h){const p=document.createElement('button');p.className='row paybn';p.id='paybn';
+    p.innerHTML=`<span class="pbico">${LOCK}</span><span><b>Version gratuite</b><small>Billet 1, un examen blanc, tes erreurs et un thème au choix.</small></span><span class="pbgo">Tout débloquer</span>`;
+    h.after(p);p.onclick=()=>paywall()}}
+  return r}}
+{const oT=render.tickets;render.tickets=function(){const r=oT.apply(this,arguments);if(!paid())app.querySelectorAll('.tk').forEach(b=>{if(+b.dataset.t!==1)b.classList.add('lk')});return r}}
+{const oP=render.topics;render.topics=function(){const r=oP.apply(this,arguments);if(!paid()){const f=freeTheme();
+  app.querySelectorAll('[data-th]').forEach(b=>{if(f&&b.dataset.th!==f)b.classList.add('lk')});
+  const tr=app.querySelector('.trrow');if(tr)tr.classList.add('lk');const gx=$('#gotex');if(gx)gx.classList.add('lk');
+  const sub=app.querySelector('p.sub');if(sub){const n=document.createElement('p');n.className='note thfree';const T=f&&THEMES().find(x=>x.id===f);
+    n.innerHTML=T?`<span>Ton thème gratuit :</span> <b>${esc(T.name)}</b>`:`<span>Choisis ton thème gratuit : touche un thème.</span>`;sub.after(n)}}
+  return r}}
+
 function startTicket(t,mode){startList(Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0),(mode==='exam'?'Examen · ':'')+'Billet '+t,mode,t);
   const p=mode==='ticket'&&st.p[t];
   if(p){S.ans={...p.ans};const n=S.list.findIndex(x=>S.ans[x]===undefined);S.i=Number.isInteger(p.i)&&p.i>=0&&p.i<S.list.length?p.i:n<0?S.list.length-1:n;S.resumed=true;renderQuiz()}}
