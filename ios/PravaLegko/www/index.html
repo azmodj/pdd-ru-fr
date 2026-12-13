@@ -623,6 +623,16 @@ body.ru0 .gt h1{overflow-wrap:anywhere;hyphens:auto;font-size:clamp(26px,8vw,44p
 .paylinks{text-align:center;font-size:14px;margin:18px 0 0;color:var(--mut)}.paylinks a{color:var(--mut)}
 .thpn{display:block;font-size:20px}.thps{display:block;color:var(--mut);margin-top:4px}
 .thfree{margin:0 0 12px}.thfree b{color:#F2B705}
+.plans{display:grid;gap:10px;margin:0 0 14px}
+.plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:64px;color:inherit}
+.plan .plt{flex:1;display:grid}.plan .plt b{font-size:19px}.plan .plt small{color:var(--mut);font-size:14px}
+.plan .plp{font:900 22px/1 var(--fa);white-space:nowrap}
+.plan.best{border-color:#F2B705;background:rgba(242,183,5,.1)}.plan.best .plp{color:#F2B705}
+.planbest{position:absolute;top:-10px;right:12px;background:#F2B705;color:#1A1228;font-style:normal;font-weight:800;font-size:12px;border-radius:8px;padding:2px 8px}
+.plan:disabled{opacity:.5}
+.planh{margin:6px 0 10px}
+.paynote{font-size:13px;color:var(--mut);line-height:1.4;margin:4px 0 0;text-align:center}
+body.rtl .plan{text-align:right}body.rtl .planbest{right:auto;left:12px}
 body.rtl .payc ul{padding-left:0;padding-right:1.2em}body.rtl .lk::after{right:auto;left:8px}
 </style>
 </head>
@@ -971,21 +981,28 @@ lexique(){S={view:'lexique'};
   $('#lq').oninput=draw;draw()}
 };
 
-/* ---------- version gratuite et achat « Accès à vie » (App Store) ----------
+/* ---------- version gratuite et achats (App Store) ----------
    Dans l'appli iPhone, le code natif (IAPBridge.swift) expose window.webkit.messageHandlers.iap.
+   Quatre formules : 1 semaine, 1 mois, 3 mois (abonnements) et accès à vie (achat unique).
    Gratuit : billet 1, un examen blanc toujours identique, la révision des erreurs et un thème au choix.
    Tout le reste reste visible, avec un cadenas, et ouvre l'écran d'achat.
    Hors de l'appli iPhone (site web), il n'y a pas de pont d'achat : tout reste ouvert, comme avant. */
+const PLANS=[
+  {id:'com.azmo.pdd.week',t:'1 semaine',s:'Abonnement',p:''},
+  {id:'com.azmo.pdd.month',t:'1 mois',s:'Abonnement',p:'490 ₽'},
+  {id:'com.azmo.pdd.3months',t:'3 mois',s:'Abonnement',p:'990 ₽'},
+  {id:'com.azmo.pdd.life',t:'À vie',s:'Paiement unique',p:'1 490 ₽',best:1}];
 if(/[?&]iaptest\b/.test(location.search)&&!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iap)){
   /* simulation du pont natif, pour tester dans un navigateur : ?iaptest */
+  const own=()=>localStorage.getItem('pdd-iaptest')==='1',prods=[{id:'com.azmo.pdd.week',price:'190 ₽'},{id:'com.azmo.pdd.month',price:'490 ₽'},{id:'com.azmo.pdd.3months',price:'990 ₽'},{id:'com.azmo.pdd.life',price:'1 490 ₽'}];
   window.webkit=window.webkit||{};window.webkit.messageHandlers=window.webkit.messageHandlers||{};
   window.webkit.messageHandlers.iap={postMessage:m=>setTimeout(()=>{const a=m&&m.a;
-    if(a==='status')window.iapUpdate({owned:localStorage.getItem('pdd-iaptest')==='1',price:'1 490 ₽'});
-    else if(a==='buy'){localStorage.setItem('pdd-iaptest','1');window.iapUpdate({owned:true,state:'ok',price:'1 490 ₽'})}
-    else if(a==='restore')window.iapUpdate({owned:localStorage.getItem('pdd-iaptest')==='1',state:localStorage.getItem('pdd-iaptest')==='1'?'restored':'none'})},400)}
+    if(a==='status')window.iapUpdate({owned:own(),products:prods});
+    else if(a==='buy'){localStorage.setItem('pdd-iaptest','1');window.iapUpdate({owned:true,state:'ok',products:prods})}
+    else if(a==='restore')window.iapUpdate({owned:own(),state:own()?'restored':'none',products:prods})},400)}
 }
 const IAP=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iap||null;
-const PAY={owned:localStorage.getItem('pdd-paid')==='1',price:'',busy:false,msg:'',back:null};
+const PAY={owned:localStorage.getItem('pdd-paid')==='1',prices:{},busy:false,msg:'',back:null};
 const paid=()=>!IAP||PAY.owned;
 const FREE_TH_KEY='pdd-freeth';
 const freeTheme=()=>localStorage.getItem(FREE_TH_KEY)||'';
@@ -997,17 +1014,19 @@ let FREEQ=null;
 const freeSet=()=>{const s=new Set();Q.forEach((q,k)=>{if(q.t===1)s.add(k)});FIXP().forEach(p=>p.slice(0,15).forEach(k=>s.add(k)));
   const T=freeTheme()&&THEMES().find(x=>x.id===freeTheme());if(T)T.list.forEach(k=>s.add(k));return s};
 window.iapUpdate=d=>{d=d||{};if(typeof d.owned==='boolean'){PAY.owned=d.owned;try{d.owned?localStorage.setItem('pdd-paid','1'):localStorage.removeItem('pdd-paid')}catch(e){}}
-  if(d.price)PAY.price=d.price;PAY.busy=false;
+  if(Array.isArray(d.products))d.products.forEach(x=>{if(x&&x.id&&x.price)PAY.prices[x.id]=x.price});
+  PAY.busy=false;
   PAY.msg=d.state==='ok'||d.state==='restored'?'Merci ! Tout est débloqué.':d.state==='none'?'Aucun achat à restaurer.':d.state==='pending'?'Achat en attente de validation.':d.state==='error'?'L\'achat n\'a pas abouti. Réessaie plus tard.':'';
   if(!S)return;
   if(S.view==='pay'){if(PAY.owned&&(d.state==='ok'||d.state==='restored')){const b=PAY.back;PAY.back=null;setTimeout(()=>{(b||render.home)();scrollTo(0,0)},1100)}render.pay(true)}
   else if(S.view==='home'||S.view==='tickets'||S.view==='topics')render[S.view]()};
-const iapSend=a=>{if(!IAP)return;try{IAP.postMessage({a})}catch(e){}};
+const iapSend=(a,id)=>{if(!IAP)return;try{IAP.postMessage(id?{a,id}:{a})}catch(e){}};
 iapSend('status');
 const paywall=(back)=>{PAY.back=back||null;PAY.msg='';render.pay();scrollTo(0,0)};
 render.pay=function(keep){S={view:'pay'};if(!keep)PAY.msg='';const done=PAY.owned;
+  const plan=x=>{const pr=PAY.prices[x.id]||x.p;return`<button class="plan${x.best?' best':''}" data-plan="${x.id}" ${PAY.busy?'disabled':''}>${x.best?'<i class="planbest">Le plus avantageux</i>':''}<span class="plt"><b>${x.t}</b><small>${x.s}</small></span>${pr?`<span class="plp">${esc(pr)}</span>`:''}</button>`};
   app.innerHTML=`<div class="guide">${PORT('alina-pouce','Alina, policière')}<div class="gt"><h1>Accès complet</h1></div></div>
-  <p class="sub">Débloque toute l'appli, une seule fois.</p>
+  <p class="sub">Débloque toute l'appli.</p>
   <div class="card0 payc"><ul>
    <li>Les 40 billets et les 800 questions</li>
    <li>Examens blancs illimités, tirés au hasard</li>
@@ -1015,13 +1034,15 @@ render.pay=function(keep){S={view:'pay'};if(!keep)PAY.msg='';const done=PAY.owne
    <li>Défi du jour, vocabulaire, lexique et analyse</li>
    <li>Les traductions dans toutes les langues de l'appli</li></ul></div>
   ${done?`<p class="paymsg ok">Merci ! Tout est débloqué.</p>`:`
-  <div class="payprice">${PAY.price?`<b>${esc(PAY.price)}</b>`:''}<span>Paiement unique. Pas d'abonnement.</span></div>
-  <button class="btn paybuy" id="paybuy" ${PAY.busy?'disabled':''}>${PAY.busy?'Achat en cours…':'Débloquer tout'}</button>
+  <h2 class="planh">Choisis ta formule</h2>
+  <div class="plans">${PLANS.map(plan).join('')}</div>
+  ${PAY.busy?`<p class="paymsg">Achat en cours…</p>`:''}
   ${PAY.msg?`<p class="paymsg">${esc(PAY.msg)}</p>`:''}
-  <button class="btn ghost payrest" id="payrest" ${PAY.busy?'disabled':''}>Restaurer mes achats</button>`}
+  <button class="btn ghost payrest" id="payrest" ${PAY.busy?'disabled':''}>Restaurer mes achats</button>
+  <p class="paynote">Les abonnements se renouvellent automatiquement. Tu peux les résilier à tout moment dans les réglages de ton compte Apple, au moins 24 heures avant la fin de la période.</p>`}
   <button class="tbtn paylater" id="paylater">${done?'Continuer':'Plus tard'}</button>
   <p class="paylinks"><a href="privacy.html" target="_blank" rel="noopener">Confidentialité</a> · <a href="terms.html" target="_blank" rel="noopener">Conditions d'utilisation</a></p>`;
-  const b=$('#paybuy');if(b)b.onclick=()=>{PAY.busy=true;PAY.msg='';render.pay(true);iapSend('buy')};
+  app.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{PAY.busy=true;PAY.msg='';render.pay(true);iapSend('buy',b.dataset.plan)});
   const r=$('#payrest');if(r)r.onclick=()=>{PAY.busy=true;PAY.msg='';render.pay(true);iapSend('restore')};
   $('#paylater').onclick=()=>{const bk=PAY.back;PAY.back=null;(bk||render.home)();scrollTo(0,0)}};
 /* choix du thème gratuit : une seule fois */

@@ -1,12 +1,14 @@
 //  IAPBridge.swift
-//  Права Легко — achat « Accès à vie » via l'App Store (StoreKit 2, iOS 15 et plus).
+//  Права Легко — achats intégrés via l'App Store (StoreKit 2, iOS 15 et plus).
 //
-//  Ce fichier relie la page web de l'appli (index.html) à l'achat intégré d'Apple.
-//  La page envoie {a: "status" | "buy" | "restore"} au message handler "iap".
-//  Le code natif répond en appelant window.iapUpdate({owned, price, state}).
+//  Quatre formules, à créer dans App Store Connect avec exactement ces identifiants :
+//    com.azmo.pdd.week     abonnement 1 semaine
+//    com.azmo.pdd.month    abonnement 1 mois
+//    com.azmo.pdd.3months  abonnement 3 mois
+//    com.azmo.pdd.life     achat unique « accès à vie » (non consommable)
 //
-//  Pour l'utiliser : une seule ligne à ajouter là où le WKWebView est créé :
-//      IAPBridge.shared.attach(to: webView)
+//  La page envoie {a: "status" | "buy" | "restore", id?: "<produit>"} au message handler "iap".
+//  Le code natif répond en appelant window.iapUpdate({owned, products:[{id, price}], state}).
 
 import StoreKit
 import WebKit
@@ -16,22 +18,25 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
 
     static let shared = IAPBridge()
 
-    /// Identifiant du produit, tel qu'il est écrit dans App Store Connect
-    /// (Monétisation > Achats intégrés > life access > « ID du produit »).
-    static let productID = "com.azmo.pdd.life"
+    static let productIDs = [
+        "com.azmo.pdd.week",
+        "com.azmo.pdd.month",
+        "com.azmo.pdd.3months",
+        "com.azmo.pdd.life"
+    ]
 
     private weak var webView: WKWebView?
-    private var product: Product?
+    private var products: [String: Product] = [:]
     private var updatesTask: Task<Void, Never>?
 
-    /// À appeler une fois, juste après la création du WKWebView.
+    /// À appeler une fois, juste après la création du WKWebView et avant de charger la page.
     func attach(to webView: WKWebView) {
         self.webView = webView
         let controller = webView.configuration.userContentController
         controller.removeScriptMessageHandler(forName: "iap")
         controller.add(self, name: "iap")
 
-        // Achats faits ailleurs (autre iPhone, remboursement, achat validé plus tard par un parent…)
+        // Achats faits ailleurs, renouvellements, remboursements, achats validés plus tard…
         if updatesTask == nil {
             updatesTask = Task { [weak self] in
                 for await result in Transaction.updates {
@@ -43,7 +48,6 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
             }
         }
 
-        // Si la page était déjà chargée, on la recharge pour qu'elle voie le pont d'achat.
         if webView.url != nil {
             webView.reload()
         }
@@ -55,9 +59,10 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
                                didReceive message: WKScriptMessage) {
         let body = message.body as? [String: Any]
         let action = body?["a"] as? String ?? "status"
+        let productID = body?["id"] as? String ?? "com.azmo.pdd.life"
         Task {
             switch action {
-            case "buy":     await buy()
+            case "buy":     await buy(productID)
             case "restore": await restore()
             default:        await sendStatus(state: nil)
             }
@@ -66,25 +71,29 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
 
     // MARK: - StoreKit
 
-    private func loadProduct() async -> Product? {
-        if let product { return product }
-        product = try? await Product.products(for: [Self.productID]).first
-        return product
+    private func loadProducts() async {
+        if products.count == Self.productIDs.count { return }
+        if let list = try? await Product.products(for: Self.productIDs) {
+            for product in list {
+                products[product.id] = product
+            }
+        }
     }
 
     private func isOwned() async -> Bool {
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               transaction.productID == Self.productID,
-               transaction.revocationDate == nil {
-                return true
-            }
+            guard case .verified(let transaction) = result,
+                  Self.productIDs.contains(transaction.productID),
+                  transaction.revocationDate == nil else { continue }
+            if let expiration = transaction.expirationDate, expiration < Date() { continue }
+            return true
         }
         return false
     }
 
-    private func buy() async {
-        guard let product = await loadProduct() else {
+    private func buy(_ productID: String) async {
+        await loadProducts()
+        guard let product = products[productID] else {
             await sendStatus(state: "error")
             return
         }
@@ -119,9 +128,13 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
     // MARK: - Réponse à la page
 
     private func sendStatus(state: String?) async {
+        await loadProducts()
         let owned = await isOwned()
-        let price = await loadProduct()?.displayPrice ?? ""
-        var info: [String: Any] = ["owned": owned, "price": price]
+        let list: [[String: String]] = Self.productIDs.compactMap { id in
+            guard let product = products[id] else { return nil }
+            return ["id": id, "price": product.displayPrice]
+        }
+        var info: [String: Any] = ["owned": owned, "products": list]
         if let state { info["state"] = state }
         guard let data = try? JSONSerialization.data(withJSONObject: info),
               let json = String(data: data, encoding: .utf8) else { return }
