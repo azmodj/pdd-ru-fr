@@ -1,0 +1,101 @@
+{
+  "identifier": "5F2A9C31",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1490",
+      "familyShareable": false,
+      "internalID": "70000010",
+      "localizations": [
+        {
+          "description": "Полный доступ навсегда, один платёж",
+          "displayName": "Доступ навсегда",
+          "locale": "ru"
+        }
+      ],
+      "productID": "com.azmo.pdd.life",
+      "referenceName": "Accès à vie",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "ru",
+    "_storefront": "RUS"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "70000000",
+      "localizations": [],
+      "name": "Accès complet",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "190",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "70000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Полный доступ к приложению",
+              "displayName": "1 неделя",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.azmo.pdd.week",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "1 неделя",
+          "subscriptionGroupID": "70000000",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "490",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "70000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Полный доступ к приложению",
+              "displayName": "1 месяц",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.azmo.pdd.month",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "1 месяц",
+          "subscriptionGroupID": "70000000",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "990",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "70000003",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Полный доступ к приложению",
+              "displayName": "3 месяца",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.azmo.pdd.3months",
+          "recurringSubscriptionPeriod": "P3M",
+          "referenceName": "3 месяца",
+          "subscriptionGroupID": "70000000",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
