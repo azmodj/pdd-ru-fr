@@ -1942,6 +1942,7 @@ if(window.claude&&claude.use){
 <script>
 {const N=48;
 async function offStat(){const el=document.getElementById('offst');if(!el)return;
+  if(location.protocol==='pravalegko:'){el.textContent='';return}
   if(!('serviceWorker' in navigator)||!window.caches){el.textContent='Hors ligne : non pris en charge par ce navigateur.';return}
   try{const c=await caches.open('pdd-offline'),n=(await c.keys()).length;
     if(n>=N){el.textContent='Hors ligne : prêt. Tu peux passer en mode avion.';el.style.color='var(--grn)'}
