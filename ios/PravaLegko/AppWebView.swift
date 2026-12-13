@@ -65,7 +65,7 @@ struct AppWebView: UIViewRepresentable {
                 return .allow
             }
             if scheme == "http" || scheme == "https" || scheme == "mailto" || scheme == "tel" {
-                UIApplication.shared.open(url)
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
                 return .cancel
             }
             return .allow
@@ -82,7 +82,7 @@ struct AppWebView: UIViewRepresentable {
                 // Les pages publiques (confidentialité, conditions) sont aussi en ligne.
                 target = URL(string: "https://azmodj.github.io/pdd-ru-fr" + url.path) ?? url
             }
-            UIApplication.shared.open(target)
+            UIApplication.shared.open(target, options: [:], completionHandler: nil)
         }
     }
 }
