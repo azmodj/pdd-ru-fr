@@ -18,7 +18,7 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
 
     /// Identifiant du produit, tel qu'il est écrit dans App Store Connect
     /// (Monétisation > Achats intégrés > life access > « ID du produit »).
-    static let productID = "REMPLACER_PAR_ID_DU_PRODUIT"
+    static let productID = "com.azmo.pdd.life"
 
     private weak var webView: WKWebView?
     private var product: Product?
