@@ -990,12 +990,12 @@ lexique(){S={view:'lexique'};
    mais le paiement se fait dans l'appli iPhone ; le paiement par carte sur le site viendra ensuite. */
 const PLANS=[
   {id:'com.azmo.pdd.w1',t:'1 semaine',s:'Abonnement',p:'190 ₽'},
-  {id:'com.azmo.pdd.m1',t:'1 mois',s:'Abonnement',p:'490 ₽'},
-  {id:'com.azmo.pdd.m3',t:'3 mois',s:'Abonnement',p:'990 ₽'},
-  {id:'com.azmo.pdd.life',t:'À vie',s:'Paiement unique',p:'1 490 ₽',best:1}];
+  {id:'com.azmo.pdd.m1',t:'1 mois',s:'Abonnement',p:'499 ₽'},
+  {id:'com.azmo.pdd.m3',t:'3 mois',s:'Abonnement',p:'999 ₽'},
+  {id:'com.azmo.pdd.life',t:'À vie',s:'Paiement unique',p:'1 499 ₽',best:1}];
 if(/[?&]iaptest\b/.test(location.search)&&!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.iap)){
   /* simulation du pont natif, pour tester dans un navigateur : ?iaptest */
-  const own=()=>localStorage.getItem('pdd-iaptest')==='1',prods=[{id:'com.azmo.pdd.w1',price:'190 ₽'},{id:'com.azmo.pdd.m1',price:'490 ₽'},{id:'com.azmo.pdd.m3',price:'990 ₽'},{id:'com.azmo.pdd.life',price:'1 490 ₽'}];
+  const own=()=>localStorage.getItem('pdd-iaptest')==='1',prods=[{id:'com.azmo.pdd.w1',price:'199 ₽'},{id:'com.azmo.pdd.m1',price:'499 ₽'},{id:'com.azmo.pdd.m3',price:'999 ₽'},{id:'com.azmo.pdd.life',price:'1 499 ₽'}];
   window.webkit=window.webkit||{};window.webkit.messageHandlers=window.webkit.messageHandlers||{};
   window.webkit.messageHandlers.iap={postMessage:m=>setTimeout(()=>{const a=m&&m.a;
     if(a==='status')window.iapUpdate({owned:own(),products:prods});
