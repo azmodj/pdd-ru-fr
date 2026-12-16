@@ -3,7 +3,7 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "1490",
+      "displayPrice": "1499",
       "familyShareable": false,
       "internalID": "70000010",
       "localizations": [
@@ -31,7 +31,7 @@
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "190",
+          "displayPrice": "199",
           "familyShareable": false,
           "groupNumber": 3,
           "internalID": "70000001",
@@ -43,7 +43,7 @@
               "locale": "ru"
             }
           ],
-          "productID": "com.azmo.pdd.week",
+          "productID": "com.azmo.pdd.w1",
           "recurringSubscriptionPeriod": "P1W",
           "referenceName": "1 неделя",
           "subscriptionGroupID": "70000000",
@@ -52,7 +52,7 @@
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "490",
+          "displayPrice": "499",
           "familyShareable": false,
           "groupNumber": 2,
           "internalID": "70000002",
@@ -64,7 +64,7 @@
               "locale": "ru"
             }
           ],
-          "productID": "com.azmo.pdd.month",
+          "productID": "com.azmo.pdd.m1",
           "recurringSubscriptionPeriod": "P1M",
           "referenceName": "1 месяц",
           "subscriptionGroupID": "70000000",
@@ -73,7 +73,7 @@
         {
           "adHocOffers": [],
           "codeOffers": [],
-          "displayPrice": "990",
+          "displayPrice": "999",
           "familyShareable": false,
           "groupNumber": 1,
           "internalID": "70000003",
@@ -85,7 +85,7 @@
               "locale": "ru"
             }
           ],
-          "productID": "com.azmo.pdd.3months",
+          "productID": "com.azmo.pdd.m3",
           "recurringSubscriptionPeriod": "P3M",
           "referenceName": "3 месяца",
           "subscriptionGroupID": "70000000",
