@@ -2,9 +2,9 @@
 //  Права Легко — achats intégrés via l'App Store (StoreKit 2, iOS 15 et plus).
 //
 //  Quatre formules, à créer dans App Store Connect avec exactement ces identifiants :
-//    com.azmo.pdd.week     abonnement 1 semaine
-//    com.azmo.pdd.month    abonnement 1 mois
-//    com.azmo.pdd.3months  abonnement 3 mois
+//    com.azmo.pdd.w1     abonnement 1 semaine
+//    com.azmo.pdd.m1    abonnement 1 mois
+//    com.azmo.pdd.m3  abonnement 3 mois
 //    com.azmo.pdd.life     achat unique « accès à vie » (non consommable)
 //
 //  La page envoie {a: "status" | "buy" | "restore", id?: "<produit>"} au message handler "iap".
@@ -19,9 +19,9 @@ final class IAPBridge: NSObject, WKScriptMessageHandler {
     static let shared = IAPBridge()
 
     static let productIDs = [
-        "com.azmo.pdd.week",
-        "com.azmo.pdd.month",
-        "com.azmo.pdd.3months",
+        "com.azmo.pdd.w1",
+        "com.azmo.pdd.m1",
+        "com.azmo.pdd.m3",
         "com.azmo.pdd.life"
     ]
 
